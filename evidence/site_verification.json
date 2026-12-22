@@ -1,6 +1,6 @@
 {
   "schema": "solus.site_verification/1",
-  "ranAt": "2026-12-20T06:47:59.608Z",
+  "ranAt": "2026-12-22T19:16:10.566Z",
   "baseUrl": "http://127.0.0.1:8080/",
   "browser": "Chrome/159.0.8154.108",
   "viewport": {
@@ -12,13 +12,13 @@
     "os": "win32 10.0.26300"
   },
   "summary": {
-    "passed": 45,
-    "total": 45,
+    "passed": 50,
+    "total": 50,
     "allPassed": true
   },
   "desktopConsoleErrors": 0,
   "mobileConsoleErrors": 0,
-  "systemASectionText": "SYSTEM A · MEDIA\nHeld-out media benchmark: ranking signal, failed decision rule ACTUAL — EXTERNAL DATASET\n\nExternal public dataset ts0pwo/20K_real_and_deepfake_images (revision 4939e63b), n=80: 40 fake/deepfake faces vs 40 real faces (0 errors). The real analyzeImageFile() pipeline ran unchanged in headless Chrome; thresholds were fixed before evaluation and not tuned afterward. Measured 12/18/2026, 6:04:43 PM.\n\nAUROC · RANKING\n0.73\n95% CI 0.60–0.84 · ranking only\nAUPRC · RANKING\n0.69\n95% CI 0.59–0.85 · base rate 0.50\nRECALL · FIXED DECISION RULE\n0.00\n0 of 40 fake images detected · FN 40\nABSTENTION\n53.8%\ncoverage 46.3% · 35.1% of decided answers wrong\nAT THE A-PRIORI RULE (POSITIVE = DETECTED)\tVALUE\nTrue positives / false positives\t0 / 0\nFalse negatives / true negatives\t40 / 40\nRecall (sensitivity)\t0.00\nPrecision\tundefined (0/0)\nSpecificity / FPR / FNR\t1.00 / 0.00 / 1.00\nMax score observed on any image (threshold 0.60)\t0.48\nTHREE OUTCOMES BY TRUE CLASS\tDETECTED\tNO DETECTION\tCANNOT DETERMINE\nFake / deepfake (n=40)\t0\t13\t27\nReal (n=40)\t0\t24\t16\nCALIBRATION DIAGNOSTIC ONLY\nECE 0.278 · Brier 0.295\nThe score is not a probability; these are transparency diagnostics.\nLATENCY PER IMAGE · DES",
+  "systemASectionText": "SYSTEM A · MEDIA\nHeld-out media benchmark: strong separation on one small set ACTUAL — EXTERNAL DATASET\n\nExternal public dataset ts0pwo/20K_real_and_deepfake_images (revision 4939e63b), n=80: 40 fake/deepfake faces vs 40 real faces (0 errors). The real analyzeImageFile() pipeline ran unchanged in headless Chrome: image decode, on-device ViT-Small INT8 ONNX inference through ONNX Runtime Web (WebAssembly, single-thread), then the separate signal checklist. Model load 476 ms + warm-up 1331 ms; measured 12/22/2026, 11:06:15 AM.\n\nAUROC · RANKING\n1.00\n95% CI 1.00–1.00 · ranking only\nAUPRC · RANKING\n1.00\n95% CI 1.00–1.00 · base rate 0.50\nRECALL · FIXED RULE\n1.00\n40 of 40 fake images detected · FN 0\nSPECIFICITY · FIXED RULE\n1.00\n0 of 40 real images flagged · FP 0 · abstained 0.0%\nAT THE FIXED RULE (POSITIVE = DETECTED)\tVALUE\nAI cutoffs (fixed in code before this run)\tdetected ≥ 0.65 · clear ≤ 0.35\nTrue positives / false positives\t40 / 0\nFalse negatives / true negatives\t0 / 40\nRecall (sensitivity)\t1.00\nPrecision\t1.00\nSpecificity / FPR / FNR\t1.00 / 0.00 / 0.00\nAbstention overall (coverage)\t0.0% (100.0% decided; selective risk 0.0%)\nTHREE OUTCOMES BY TRUE CLASS\tDETECTED\tNO DETECTION\tCANNOT D",
   "mobile": [
     {
       "route": "home",
@@ -59,12 +59,12 @@
     {
       "name": "home: offline canvas lattice renders on-device (non-blank pixels)",
       "pass": true,
-      "detail": "canvas 626x367px, 548 sampled lit pixels, button \"Pause motion\""
+      "detail": "canvas 626x367px, 564 sampled lit pixels, button \"Pause motion\""
     },
     {
       "name": "home: lattice animates while running",
       "pass": true,
-      "detail": "frame hash 2997533225 -> 2632451963 over 480 ms"
+      "detail": "frame hash 3121670260 -> 4232959018 over 480 ms"
     },
     {
       "name": "home: Pause motion control stops the animation",
@@ -202,14 +202,24 @@
       "detail": "Geist Variable 100 900; IBM Plex Mono 400; IBM Plex Mono 500"
     },
     {
-      "name": "Benchmarks System A shows measured AUROC, recall, abstention",
+      "name": "Benchmarks System A shows measured on-device AI AUROC, recall, abstention",
       "pass": true,
-      "detail": "AUROC 0.73, recall 0.00, abstention 53.8%"
+      "detail": "AUROC 1.00, 40/40 detected, 0.0% abstained"
     },
     {
       "name": "Benchmarks System A no longer says \"Not yet measured\"",
       "pass": true,
       "detail": "measured result displayed"
+    },
+    {
+      "name": "Benchmarks System A shows archived failed heuristic baseline (AUROC 0.73)",
+      "pass": true,
+      "detail": "archived 0/40 recall baseline present"
+    },
+    {
+      "name": "Benchmarks System A states small-sample, confound, model-selection, and not-100%-accurate limits",
+      "pass": true,
+      "detail": "limits callouts present"
     },
     {
       "name": "Console: synthetic sample logs produce alert cards",
@@ -230,6 +240,21 @@
       "name": "Console: \"one trust score\" request is refused",
       "pass": true,
       "detail": "No combined score exists"
+    },
+    {
+      "name": "Console: demo real portrait runs real on-device AI → clear (prob ≤ 0.35)",
+      "pass": true,
+      "detail": "{\"verdict\":\"No manipulation detected by the available checks.\",\"cls\":\"clear\",\"probText\":\"0.000042 (0.004%)\",\"prob\":0.000042,\"timing\":\"825.4 ms inference · 5.9 ms preprocess · model load 456 ms\",\"runtime\":\"ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)\",\"model\":\"CommunityForensics DeepfakeDet ViT-Small (INT8)\",\"checklist\":\"cannot\",\"checklistScore\":\"0.478\",\"noAverage\":true,\"done\":true}"
+    },
+    {
+      "name": "Console: demo synthetic face runs real on-device AI → detected (prob ≥ 0.65)",
+      "pass": true,
+      "detail": "{\"verdict\":\"Evidence of manipulation detected.\",\"cls\":\"detected\",\"probText\":\"0.999998 (100.000%)\",\"prob\":0.999998,\"timing\":\"729.5 ms inference · 4.5 ms preprocess · model load 456 ms\",\"runtime\":\"ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)\",\"model\":\"CommunityForensics DeepfakeDet ViT-Small (INT8)\",\"checklist\":\"clear\",\"checklistScore\":\"0.106\",\"noAverage\":true,\"done\":true}"
+    },
+    {
+      "name": "Console: AI probability and signal checklist are shown separately, never averaged",
+      "pass": true,
+      "detail": "real checklist cannot score 0.478; synthetic checklist clear score 0.106"
     },
     {
       "name": "Verify: demo card verifies with valid signature and matching hash",

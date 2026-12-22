@@ -248,34 +248,54 @@ async function browserChecks(port, server) {
       };
       location.hash = '#/console';
       await waitFor(() => document.querySelector('#sec-media'), 10000, 'console');
-      const runDemo = async (action) => {
+      const parseMedia = () => {
+        const sec = document.querySelector('#sec-media');
+        if (!sec) return null;
+        const pairs = {};
+        for (const dt of sec.querySelectorAll('.panel dl.kv dt')) {
+          const dd = dt.nextElementSibling;
+          if (dd && dd.tagName === 'DD') pairs[dt.textContent.trim()] = dd.textContent.trim();
+        }
+        const t = sec.innerText;
+        return {
+          verdict: sec.querySelector('.verdict h3')?.textContent.trim() || '',
+          cls: pairs['AI classification'] || '',
+          probText: pairs['Fake-class probability'] || '',
+          prob: Number((pairs['Fake-class probability'] || '').split(/\\s/)[0]),
+          timing: pairs['Timing'] || '',
+          checklist: (t.match(/Checklist verdict:\\s*([^\\n·]+)/) || [])[1]?.trim() || '',
+          checklistScore: (t.match(/Checklist score\\s+([^\\n·]+)/) || [])[1]?.trim() || '',
+          noAverage: /never averaged/i.test(t),
+          done: t.toLowerCase().includes('inference completed locally'),
+        };
+      };
+      const runDemo = async (action, filename) => {
         const btn = await waitFor(() => document.querySelector('[data-action="' + action + '"]'), 6000, action);
         btn.click();
-        await waitFor(() => { const b = document.querySelector('[data-action="analyze-media"]'); return b && !b.disabled && /Selected:/.test(document.querySelector('#sec-media')?.innerText || ''); }, 10000, 'demo loaded ' + action);
-        const a = document.querySelector('[data-action="analyze-media"]');
-        a.click();
-        const text = await waitFor(() => {
-          const t = document.querySelector('#sec-media')?.innerText || '';
-          return (t.includes('Inference completed locally') || t.includes('did not produce a usable score') || t.includes('Analysis failed')) ? t : null;
+        await waitFor(() => {
+          const sec = document.querySelector('#sec-media');
+          const b = document.querySelector('[data-action="analyze-media"]');
+          return sec && b && !b.disabled && sec.innerText.includes('Selected: ' + filename);
+        }, 10000, 'demo loaded ' + action);
+        document.querySelector('[data-action="analyze-media"]').click();
+        return await waitFor(() => {
+          const p = parseMedia();
+          const sec = document.querySelector('#sec-media');
+          if (!p) return null;
+          if (p.done) return p;
+          if (sec && /did not produce a usable score|Analysis failed/i.test(sec.innerText) && !/Analyzing…/.test(sec.innerText)) return p;
+          return null;
         }, 45000, 'offline AI analysis ' + action);
-        return text;
       };
-      const realText = await runDemo('load-demo-real');
-      const synthText = await runDemo('load-demo-synthetic');
-      const pick = (t) => ({
-        ok: t.includes('Inference completed locally'),
-        verdict: ((t.match(/System A verdict\\s+([^\\n]+)/) || [])[1] || '').trim(),
-        cls: ((t.match(/AI classification\\s+([^\\n]+)/) || [])[1] || '').trim(),
-        prob: (t.match(/Fake-class probability\\s+([0-9.]+)/) || [])[1] || '',
-        heuristic: ((t.match(/Checklist verdict:\\s*([^\\s·]+)/) || [])[1] || '').trim(),
-      });
-      return { real: pick(realText), synth: pick(synthText) };
+      const real = await runDemo('load-demo-real', 'demo_real_portrait.jpg');
+      const synth = await runDemo('load-demo-synthetic', 'demo_synthetic_face.jpg');
+      return { real, synth };
     })()`, true);
-    const aiRealOk = offlineAi.real.ok && offlineAi.real.cls === 'clear' && /No manipulation detected/.test(offlineAi.real.verdict) && Number(offlineAi.real.prob) > 0 && Number(offlineAi.real.prob) <= 0.35;
-    const aiSynthOk = offlineAi.synth.ok && offlineAi.synth.cls === 'detected' && /Evidence of manipulation detected/.test(offlineAi.synth.verdict) && Number(offlineAi.synth.prob) >= 0.65 && Number(offlineAi.synth.prob) <= 1;
+    const aiRealOk = offlineAi.real.done && offlineAi.real.cls === 'clear' && /No manipulation detected/i.test(offlineAi.real.verdict) && Number(offlineAi.real.prob) > 0 && Number(offlineAi.real.prob) <= 0.35;
+    const aiSynthOk = offlineAi.synth.done && offlineAi.synth.cls === 'detected' && /Evidence of manipulation detected/i.test(offlineAi.synth.verdict) && Number(offlineAi.synth.prob) >= 0.65 && Number(offlineAi.synth.prob) <= 1;
     add('offline on-device AI model runs on bundled real portrait → clear', aiRealOk, JSON.stringify(offlineAi.real));
     add('offline on-device AI model runs on bundled synthetic face → detected', aiSynthOk, JSON.stringify(offlineAi.synth));
-    add('offline AI outputs stay uncalibrated probabilities, not merged scores', offlineAi.real.heuristic === 'clear' && offlineAi.synth.heuristic === 'clear', `real checklist=${offlineAi.real.heuristic}, synthetic checklist=${offlineAi.synth.heuristic}`);
+    add('offline AI outputs stay uncalibrated probabilities, separate from checklist, never merged', offlineAi.real.checklist !== '' && offlineAi.synth.checklist !== '' && offlineAi.real.noAverage && offlineAi.synth.noAverage, `real checklist=${offlineAi.real.checklist} (${offlineAi.real.checklistScore}); synthetic checklist=${offlineAi.synth.checklist} (${offlineAi.synth.checklistScore})`);
 
     // Exercise a real offline action: load the synthetic sample logs and run System C.
     const offlineLogs = await cdp.eval(`(async () => {

@@ -1,6 +1,6 @@
 {
   "schema": "solus.pwa_offline_test/1",
-  "ranAt": "2026-12-20T06:48:55.955Z",
+  "ranAt": "2026-12-22T19:16:21.345Z",
   "what": "Installable offline web app (PWA): static manifest/service-worker checks, then a headless-Chrome load with a fresh profile, a wait for the service worker to cache the app shell, the local HTTP server shut down AND the page network stack set offline, followed by a reload and offline interactions.",
   "caveat": "Desktop headless Chrome on Windows. Not a physical iPhone, iPad, or Android device; Safari Home Screen install, Android install prompt and phone rendering are not tested here.",
   "browser": "Chrome/159.0.8154.108",
@@ -9,11 +9,11 @@
     "os": "win32 10.0.26300",
     "arch": "x64"
   },
-  "precacheEntries": 24,
+  "precacheEntries": 30,
   "offlineHomeReloaded": true,
   "summary": {
-    "passed": 23,
-    "total": 23,
+    "passed": 27,
+    "total": 27,
     "allPassed": true
   },
   "checks": [
@@ -45,7 +45,7 @@
     {
       "name": "service worker PRECACHE list found",
       "pass": true,
-      "detail": "24 entries"
+      "detail": "30 entries"
     },
     {
       "name": "every precached URL exists on disk",
@@ -53,9 +53,14 @@
       "detail": "all present"
     },
     {
-      "name": "key offline assets are precached",
+      "name": "key offline assets (incl. on-device AI model, ORT WASM runtime, demo samples) are precached",
       "pass": true,
-      "detail": "core shell, fonts, registry, synthetic logs"
+      "detail": "shell, fonts, registry, logs, model, runtime, samples"
+    },
+    {
+      "name": "Content-Security-Policy allows WebAssembly for the local ONNX runtime and no remote scripts",
+      "pass": true,
+      "detail": "script-src 'self' 'wasm-unsafe-eval'"
     },
     {
       "name": "index.html links the web manifest",
@@ -80,12 +85,12 @@
     {
       "name": "service worker is active with a controller",
       "pass": true,
-      "detail": "scope http://127.0.0.1:53694/"
+      "detail": "scope http://127.0.0.1:54957/"
     },
     {
-      "name": "app shell is cached for offline use",
+      "name": "app shell, AI model, and ORT runtime are cached for offline use",
       "pass": true,
-      "detail": "solus-offline-v2 holds 24 cached responses"
+      "detail": "solus-offline-v3 holds 30 cached responses"
     },
     {
       "name": "local test server was shut down before the offline reload",
@@ -105,12 +110,12 @@
     {
       "name": "offline home shows measured System A numbers from cached registry/evidence",
       "pass": true,
-      "detail": "registry value AUROC 0.73 rendered offline"
+      "detail": "registry value AUROC 1.00 rendered offline"
     },
     {
       "name": "cached registry + synthetic logs load while offline",
       "pass": true,
-      "detail": "registry 27 entries; sample logs 67 lines"
+      "detail": "registry 30 entries; sample logs 67 lines"
     },
     {
       "name": "uncached request fails while offline (offline mode is genuine)",
@@ -118,14 +123,29 @@
       "detail": "probe fetch: rejected"
     },
     {
+      "name": "offline on-device AI model runs on bundled real portrait → clear",
+      "pass": true,
+      "detail": "{\"verdict\":\"No manipulation detected by the available checks.\",\"cls\":\"clear\",\"probText\":\"0.000042 (0.004%)\",\"prob\":0.000042,\"timing\":\"713.2 ms inference · 5.2 ms preprocess · model load 382 ms\",\"checklist\":\"cannot\",\"checklistScore\":\"0.478\",\"noAverage\":true,\"done\":true}"
+    },
+    {
+      "name": "offline on-device AI model runs on bundled synthetic face → detected",
+      "pass": true,
+      "detail": "{\"verdict\":\"Evidence of manipulation detected.\",\"cls\":\"detected\",\"probText\":\"0.999998 (100.000%)\",\"prob\":0.999998,\"timing\":\"736.9 ms inference · 4.2 ms preprocess · model load 382 ms\",\"checklist\":\"clear\",\"checklistScore\":\"0.106\",\"noAverage\":true,\"done\":true}"
+    },
+    {
+      "name": "offline AI outputs stay uncalibrated probabilities, separate from checklist, never merged",
+      "pass": true,
+      "detail": "real checklist=cannot (0.478); synthetic checklist=clear (0.106)"
+    },
+    {
       "name": "offline System C run on bundled synthetic logs produces alerts",
       "pass": true,
       "detail": "2 alert card(s) rendered offline"
     },
     {
-      "name": "offline Benchmarks page renders cached System A evidence",
+      "name": "offline Benchmarks page renders cached System A AI evidence, archived baseline, and limits",
       "pass": true,
-      "detail": "rendered 7459 chars"
+      "detail": "rendered 9608 chars: {\"hasA\":true,\"hasVal\":true,\"hasConf\":true,\"hasBaseline\":true,\"hasHonest\":true,\"len\":9608}"
     },
     {
       "name": "no uncaught page exceptions during the test",

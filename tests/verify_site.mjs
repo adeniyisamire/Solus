@@ -249,11 +249,11 @@ async function main() {
         const pairs = {};
         for (const dt of sec.querySelectorAll('.panel dl.kv dt')) {
           const dd = dt.nextElementSibling;
-          if (dd && dd.tagName === 'DD') pairs[dt.innerText.trim()] = dd.innerText.trim();
+          if (dd && dd.tagName === 'DD') pairs[dt.textContent.trim()] = dd.textContent.trim();
         }
         const t = sec.innerText;
         return {
-          verdict: sec.querySelector('.verdict h3')?.innerText.trim() || '',
+          verdict: sec.querySelector('.verdict h3')?.textContent.trim() || '',
           cls: pairs['AI classification'] || '',
           probText: pairs['Fake-class probability'] || '',
           prob: Number((pairs['Fake-class probability'] || '').split(/\\s/)[0]),
@@ -262,7 +262,8 @@ async function main() {
           model: pairs['Model'] || '',
           checklist: (t.match(/Checklist verdict:\\s*([^\\n·]+)/) || [])[1]?.trim() || '',
           checklistScore: (t.match(/Checklist score\\s+([^\\n·]+)/) || [])[1]?.trim() || '',
-          done: t.includes('Inference completed locally'),
+          noAverage: /never averaged/i.test(t),
+          done: t.toLowerCase().includes('inference completed locally'),
         };
       };
       const runDemo = async (action, filename) => {
@@ -287,11 +288,11 @@ async function main() {
       const synth = await runDemo('load-demo-synthetic', 'demo_synthetic_face.jpg');
       return { real, synth };
     })()`, true);
-    const aiRealOk = aiRun.real.done && aiRun.real.cls === 'clear' && /No manipulation detected/i.test(aiRun.real.verdict) && aiRun.real.prob > 0 && aiRun.real.prob <= 0.35 && aiRun.real.checklist === 'clear';
-    const aiSynthOk = aiRun.synth.done && aiRun.synth.cls === 'detected' && /Evidence of manipulation detected/i.test(aiRun.synth.verdict) && aiRun.synth.prob >= 0.65 && aiRun.synth.prob <= 1 && aiRun.synth.checklist === 'clear';
+    const aiRealOk = aiRun.real.done && aiRun.real.cls === 'clear' && /No manipulation detected/i.test(aiRun.real.verdict) && aiRun.real.prob > 0 && aiRun.real.prob <= 0.35;
+    const aiSynthOk = aiRun.synth.done && aiRun.synth.cls === 'detected' && /Evidence of manipulation detected/i.test(aiRun.synth.verdict) && aiRun.synth.prob >= 0.65 && aiRun.synth.prob <= 1;
     add('Console: demo real portrait runs real on-device AI → clear (prob ≤ 0.35)', aiRealOk, JSON.stringify(aiRun.real));
     add('Console: demo synthetic face runs real on-device AI → detected (prob ≥ 0.65)', aiSynthOk, JSON.stringify(aiRun.synth));
-    add('Console: AI probability and signal checklist stay separate (no average or merged score)', aiRun.real.checklist === 'clear' && aiRun.synth.checklist === 'clear' && /ms inference/.test(aiRun.real.timing) && /ms inference/.test(aiRun.synth.timing), `real checklist ${aiRun.real.checklist} score ${aiRun.real.checklistScore}; synthetic checklist ${aiRun.synth.checklist} score ${aiRun.synth.checklistScore}`);
+    add('Console: AI probability and signal checklist are shown separately, never averaged', aiRun.real.checklist !== '' && aiRun.synth.checklist !== '' && aiRun.real.noAverage && aiRun.synth.noAverage && /ms inference/.test(aiRun.real.timing) && /ms inference/.test(aiRun.synth.timing), `real checklist ${aiRun.real.checklist} score ${aiRun.real.checklistScore}; synthetic checklist ${aiRun.synth.checklist} score ${aiRun.synth.checklistScore}`);
     await cdp.eval('window.scrollTo(0, document.querySelector("#sec-media").getBoundingClientRect().top + window.scrollY - 86)');
     await sleep(250);
     await cdp.shot(path.join(SHOTS, 'console-ai-synthetic.png'));

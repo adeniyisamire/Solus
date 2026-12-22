@@ -1,20 +1,20 @@
 {
   "schema": "solus.submission_build/1",
-  "builtAt": "2026-12-20T07:24:38Z",
+  "builtAt": "2026-12-22T19:21:06Z",
   "builder": "python submission/build_submission.py",
   "source": {
     "html": "submission/solus_submission.html",
-    "htmlSha256": "a8e3798aae27e269a7447066a2b8eb83dfd3b277dff7d5af534a1b795ee2a765",
-    "htmlBytes": 63132
+    "htmlSha256": "8a5b52885f6305ebcb03d721ec0a2b35112be802b4172c6115e5fad74054d828",
+    "htmlBytes": 68390
   },
   "pdf": {
     "path": "submission/Solus_2027_Trailblazer_Skyline.pdf",
-    "sha256": "cd7149893e5fea68e9211c9bcfe982d85a20c535fe9539d416466ef6c86ff1bf",
-    "bytes": 428377,
-    "megabytes": 0.409,
-    "pages": 11,
+    "sha256": "3c6876ff684e7e9cc4127975fdc808dffe2597ebcef57aad42b5bc663d97e6a5",
+    "bytes": 448142,
+    "megabytes": 0.427,
+    "pages": 13,
     "titlePages": 1,
-    "contentPages": 10,
+    "contentPages": 12,
     "pageSizePt": [
       612.0,
       792.0
@@ -36,22 +36,22 @@
       "<file-uri-of-submission/solus_submission.html>"
     ],
     "stdoutTail": "",
-    "stderrTail": "428377 bytes written to file C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\submission\\Solus_2027_Trailblazer_Skyline.pdf\n"
+    "stderrTail": "448142 bytes written to file C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\submission\\Solus_2027_Trailblazer_Skyline.pdf\n"
   },
   "wordCounts": {
-    "titlePage": 220,
-    "summary": 432,
+    "titlePage": 225,
+    "summary": 484,
     "objective": 343,
-    "solution": 1964,
-    "safety": 580,
-    "research": 820,
-    "learning": 492,
-    "next": 293,
-    "guide": 425,
+    "solution": 2376,
+    "safety": 660,
+    "research": 884,
+    "learning": 594,
+    "next": 296,
+    "guide": 465,
     "marketing": 221,
-    "references": 590,
-    "contentTotal": 6160,
-    "wholeDocument": 6380
+    "references": 658,
+    "contentTotal": 6981,
+    "wholeDocument": 7206
   },
   "fontSizes": {
     "cssPtDeclared": [
@@ -71,13 +71,13 @@
   "checks": [
     {
       "id": "page-count-11",
-      "ok": true,
-      "detail": "11 page(s) = 1 title page + 10 content page(s); expected 11"
+      "ok": false,
+      "detail": "13 page(s) = 1 title page + 12 content page(s); expected 11"
     },
     {
       "id": "pdf-under-30mb",
       "ok": true,
-      "detail": "428,377 bytes (0.41 MB); limit 30 MB"
+      "detail": "448,142 bytes (0.43 MB); limit 30 MB"
     },
     {
       "id": "page-size-letter",
@@ -102,7 +102,7 @@
     {
       "id": "closing-lines-verbatim-in-order-at-end",
       "ok": true,
-      "detail": "endsWithClosing=True; inOrder=True; eachOnce=True; last line of page 11: 'Solus does not tell you what to trust. It shows you what the evidence supports.'"
+      "detail": "endsWithClosing=True; inOrder=True; eachOnce=True; last line of page 13: 'Solus does not tell you what to trust. It shows you what the evidence supports.'"
     },
     {
       "id": "closing-third-line-followed-by-principle",
@@ -127,7 +127,7 @@
     {
       "id": "section-order-pdf",
       "ok": true,
-      "detail": "01 · Summary=1502; 02 · The objective=4263; 03 · The solution=6432; 04 · Safety=18857; 05 · Research supporting the novel approach=22703; 06 · Learning achievements=28414; 07 · Next steps=31633; 08 · User guide=33550; 09 · Marketing plan=36139; 10 · References and acknowledgements=37659"
+      "detail": "01 · Summary=1528; 02 · The objective=4615; 03 · The solution=6784; 04 · Safety=21843; 05 · Research supporting the novel approach=26276; 06 · Learning achievements=32407; 07 · Next steps=36311; 08 · User guide=38264; 09 · Marketing plan=41045; 10 · References and acknowledgements=42565"
     },
     {
       "id": "takeaway-one-sentence-each-section",
@@ -137,7 +137,7 @@
     {
       "id": "paragraphs-max-4-sentences",
       "ok": true,
-      "detail": "95 paragraphs/list items checked; max 4 sentences; violations: none"
+      "detail": "97 paragraphs/list items checked; max 4 sentences; violations: none"
     },
     {
       "id": "figures-labelled-sourced",
@@ -152,12 +152,12 @@
     {
       "id": "status-labels-only-allowed-six",
       "ok": true,
-      "detail": "15 status labels; counts: BUILT AND VERIFIED=9, BUILT NOT VALIDATED=3, PLANNED=1, NOT IMPLEMENTED=2"
+      "detail": "14 status labels; counts: BUILT AND VERIFIED=9, BUILT NOT VALIDATED=2, PLANNED=1, NOT IMPLEMENTED=2"
     },
     {
       "id": "table-1-every-built-item-labelled",
       "ok": true,
-      "detail": "System A media signal check -> BUILT NOT VALIDATED; System B Trust Card -> BUILT AND VERIFIED; System C log analysis -> BUILT AND VERIFIED; System D explanation layer -> BUILT AND VERIFIED; Separation and report export -> BUILT AND VERIFIED; Offline installable web app -> BUILT AND VERIFIED; Native iOS app ( .ipa ) -> NOT IMPLEMENTED; Android APK -> PLANNED; Public HTTPS deployment -> NOT IMPLEMENTED"
+      "detail": "System A media check (AI + checklist) -> BUILT NOT VALIDATED; System B Trust Card -> BUILT AND VERIFIED; System C log analysis -> BUILT AND VERIFIED; System D explanation layer -> BUILT AND VERIFIED; Separation and report export -> BUILT AND VERIFIED; Offline installable web app -> BUILT AND VERIFIED; Native iOS app ( .ipa ) -> NOT IMPLEMENTED; Android APK -> PLANNED; Public HTTPS deployment -> NOT IMPLEMENTED"
     },
     {
       "id": "solution-subsystems-each-labelled",
@@ -172,17 +172,17 @@
     {
       "id": "evidence-tags-only-allowed",
       "ok": true,
-      "detail": "allowed tag counts: {'ACTUAL': 27, 'FACT': 1, 'ESTIMATE': 3, 'PLANNED': 6, 'SYNTHETIC': 6, 'UNVALIDATED': 5, 'VERIFY': 5}; numeric citations: 29; disallowed: none"
+      "detail": "allowed tag counts: {'ACTUAL': 29, 'FACT': 2, 'ESTIMATE': 3, 'PLANNED': 6, 'SYNTHETIC': 6, 'UNVALIDATED': 7, 'VERIFY': 5}; numeric citations: 34; disallowed: none"
     },
     {
       "id": "numbers-match-registry-and-evidence",
       "ok": true,
-      "detail": "32 expected values/fragments checked against the PDF text; missing: none"
+      "detail": "44 expected values/fragments checked against the PDF text; missing: none"
     },
     {
       "id": "source-receipts-match-document-strings",
       "ok": true,
-      "detail": "23 source assertions; failed: none"
+      "detail": "25 source assertions; failed: none"
     },
     {
       "id": "css-font-sizes-min-12pt",
@@ -192,13 +192,15 @@
     {
       "id": "pdf-observed-min-font-12pt",
       "ok": true,
-      "detail": "smallest observed PDF font units: 16.0 (= 12.00 pt); distribution: {16.0: 41143, 16.66: 283, 17.33: 79, 18.66: 21, 22.0: 162, 25.33: 88}"
+      "detail": "smallest observed PDF font units: 16.0 (= 12.00 pt); distribution: {16.0: 46620, 16.66: 283, 17.33: 79, 18.66: 21, 22.0: 162, 25.33: 88}"
     }
   ],
-  "checksPassed": 25,
+  "checksPassed": 24,
   "checksTotal": 25,
-  "hardChecksPassed": true,
-  "hardFailures": [],
+  "hardChecksPassed": false,
+  "hardFailures": [
+    "page-count-11"
+  ],
   "readiness": {
     "draft": true,
     "readyForSubmission": false,

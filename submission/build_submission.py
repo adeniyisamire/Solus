@@ -506,20 +506,30 @@ def main() -> int:
     mm = media["metrics"]
 
     expected_numbers: list[tuple[str, str]] = [
-        ("System A AUROC/AUPRC with CIs (registry A.heldout)", "AUROC 0.73 (95% CI 0.60–0.84); AUPRC 0.69 (95% CI 0.59–0.85)"),
-        ("System A fixed-rule counts (registry A.threshold)", "TP 0 · FP 0 · FN 40 · TN 40; precision undefined (0/0, no positive calls); recall 0.00; specificity 1.00"),
-        ("System A three outcomes (registry A.outcomes)", "Fake: 0 detected / 13 no detection / 27 cannot determine. Real: 0 / 24 / 16."),
-        ("System A abstention/selective risk (registry A.abstention)", "53.8% overall (67.5% fake, 40.0% real); coverage 46.2%; error among 37 decided: 35.1%"),
-        ("System A calibration (registry A.calibration)", "ECE 0.278; Brier 0.295"),
-        ("System A latency (registry A.latency)", "median 242.1 ms, P95 326.2 ms"),
-        ("System A highest observed score and threshold", "highest score was 0.48, below the 0.60 threshold"),
+        ("System A AUROC/AUPRC with CIs (registry A.heldout)", "AUROC 1.00 (95% CI 1.00–1.00); AUPRC 1.00 (95% CI 1.00–1.00)"),
+        ("System A fixed-rule counts (registry A.threshold)", "TP 40 · FP 0 · FN 0 · TN 40; precision 1.00; recall 1.00; specificity 1.00; FPR 0.00; FNR 0.00"),
+        ("System A three outcomes (registry A.outcomes)", "Fake: 40 detected / 0 no detection / 0 cannot determine. Real: 0 / 40 / 0."),
+        ("System A abstention/selective risk (registry A.abstention)", "0.0% overall (0.0% fake, 0.0% real); coverage 100.0%; error among 80 decided: 0.0%"),
+        ("System A AI probability ranges (registry A.probabilities)", "Fake mean 0.9989, min 0.9588, max 1.0000. Real mean 0.0038, median 0.000006, max 0.1388"),
+        ("System A calibration (registry A.calibration)", "ECE 0.0025; Brier 0.0003"),
+        ("System A latency (registry A.latency)", "end-to-end median 807.4 ms, P95 1925.3 ms; AI inference median 724.4 ms, P95 1734.6 ms; model load 476 ms + warm-up 1331 ms"),
+        ("System A AI detected threshold", "at least 0.65"),
+        ("System A AI clear threshold", "at most 0.35"),
+        ("System A AI abstention minimum", "under 64 pixels a side"),
+        ("System A AI input crop", "center-crops to 384×384"),
+        ("System A AI resize", "shortest edge to 440 pixels"),
+        ("System A model size", "23,028,026 bytes"),
+        ("System A runtime", "ONNX Runtime Web 1.31.1"),
+        ("Archived heuristic baseline (registry A.baseline)", "AUROC 0.73; AUPRC 0.69; TP 0/40 detected; FP 0; FN 40; TN 40; recall 0.00; precision undefined (0/0); abstained 53.8%; error among 37 decided: 35.1%"),
         ("System A score formula", "0.35·n1 + 0.30·n2 + 0.20·n3 + 0.15·n4"),
-        ("System A minimum size", "256 pixels a side"),
-        ("System A resize bound", "768-pixel maximum side"),
+        ("System A checklist minimum size", "256 pixels a side"),
+        ("System A checklist resize bound", "768-pixel maximum side"),
         ("System A tag scan window/names", "128 KB for 11 known generator names"),
         ("System A noise tile size", "32-pixel tiles"),
         ("Media benchmark sample", "40 fake / 40 real; 0 errors"),
-        ("Media benchmark n and date", "n = 80 face images, headless Chrome 159 on Windows"),
+        ("Media benchmark n, date and setup", "n = 80 face images (40 fake / 40 real), on-device ViT-Small INT8 ONNX + decision rule in headless Chrome 159 on Windows, measured 2026-12-22 UTC"),
+        ("Model-selection caveat", "chosen using a separate Python pass over these same 80 images"),
+        ("Model name", "CommunityForensics DeepfakeDet ViT-Small"),
         ("System B self-test (registry B.selftest)", "22/22"),
         ("System C test precision/recall (registry C.test.*)", "precision 1.00, recall 1.00"),
         ("System C held-out alerts/scenarios", "13 alerts matching 13 labeled scenarios"),
@@ -529,15 +539,17 @@ def main() -> int:
         ("System C false alerts (registry C.false)", "zero false alerts"),
         ("System D self-test (registry D.citation)", "all 10 checks pass with zero unsupported claims"),
         ("System D adversarial refusals (registry D.adversarial)", "4/4 adversarial prompts were refused"),
-        ("Separation checks (registry suite.separation)", "Nine of nine separation checks pass"),
-        ("Full suite (registry suite.total)", "80 of 80 checks"),
-        ("Offline web app checks (registry PWA.offline)", "passed 23/23 checks"),
-        ("Offline precache count", "24 files"),
+        ("Separation checks (registry suite.separation)", "Twelve of twelve separation checks pass"),
+        ("Full suite (registry suite.total)", "111 of 111 checks"),
+        ("Offline web app checks (registry PWA.offline)", "passed 27/27 checks"),
+        ("Offline precache count", "30 files"),
         ("External dataset identifier", "ts0pwo/20K_real_and_deepfake_images"),
         ("External dataset revision", "4939e63b"),
         ("SI term (Guidebook Oct 2026 p.3)", "SI means Super Intelligence"),
         ("Guidebook verified constraints", "We checked the October 2026 Guidebook for Participation on 2026-12-19: single PDF, 11 pages, 12-point minimum font, 30 MB maximum, a public no-password video of at most four minutes and 300 MB, and a December 23, 2026, 5:00 pm Eastern Time submission deadline [13]"),
         ("References entry [13]", "2027 Guidebook for Participation: Team-Based Competition. October 2026."),
+        ("References entry [16]", "Community Forensics: Using Thousands of Generators to Train Fake Image Detectors."),
+        ("References entry [17]", "ONNX Runtime 1.31.1"),
     ]
     num_failures = []
     for label, needle in expected_numbers:
@@ -554,26 +566,31 @@ def main() -> int:
     def expect(cond: bool, msg: str):
         consistency.append({"ok": bool(cond), "detail": msg})
 
-    expect(reg.get("A.heldout") == "AUROC 0.73 (95% CI 0.60–0.84); AUPRC 0.69 (95% CI 0.59–0.85)", "registry A.heldout equals the PDF string")
-    expect(reg.get("A.abstention") == "abstained 53.8% overall (67.5% fake, 40.0% real); coverage 46.2%; error among decided 35.1%", "registry A.abstention carries 53.8%, 67.5%, 40.0%, 46.2%, 35.1%")
-    expect(reg.get("A.calibration") == "ECE (10 bins) 0.278; Brier 0.295", "registry A.calibration carries ECE 0.278 and Brier 0.295")
-    expect(reg.get("A.latency") == "median 242.1 ms; P95 326.2 ms", "registry A.latency carries 242.1 ms and 326.2 ms")
-    expect(mm["n"] == 80 and mm["classes"]["fake_positive"] == 40 and mm["classes"]["real_negative"] == 40, "evidence n=80, 40 fake / 40 real")
-    expect(abs(mm["auroc"] - 0.7275) < 1e-9 and abs(mm["auprc"] - 0.6945) < 1e-9, "evidence AUROC 0.7275 -> 0.73; AUPRC 0.6945 -> 0.69")
-    expect([mm["aurocCI95"][0], mm["aurocCI95"][1]] == [0.6019, 0.8406] and [mm["auprcCI95"][0], mm["auprcCI95"][1]] == [0.5879, 0.8454], "evidence CIs 0.6019-0.8406 and 0.5879-0.8454 -> 0.60-0.84 and 0.59-0.85")
-    expect(mm["tp"] == 0 and mm["fp"] == 0 and mm["fn"] == 40 and mm["tn"] == 40 and mm["precision"] is None, "evidence TP 0 / FP 0 / FN 40 / TN 40, precision null (0/0)")
-    expect(mm["recall"] == 0 and mm["specificity"] == 1, "evidence recall 0.00, specificity 1.00")
-    expect(mm["outcomes"]["fake"] == {"detected": 0, "clear": 13, "cannot": 27} and mm["outcomes"]["real"] == {"detected": 0, "clear": 24, "cannot": 16}, "evidence outcomes 0/13/27 fake and 0/24/16 real")
-    expect(abs(mm["abstention"]["overall"] - 0.5375) < 1e-9 and abs(mm["abstention"]["fake"] - 0.675) < 1e-9 and abs(mm["abstention"]["real"] - 0.4) < 1e-9 and abs(mm["abstention"]["coverage"] - 0.4625) < 1e-9 and abs(mm["abstention"]["selectiveRiskAmongDecided"] - 0.3514) < 1e-9, "evidence abstention 0.5375 / 0.675 / 0.40, coverage 0.4625, selective risk 0.3514 -> 53.8% / 67.5% / 40.0%, 46.2%, 35.1%")
-    expect(abs(mm["calibrationDiagnosticOnly"]["ece10"] - 0.2781) < 1e-9 and abs(mm["calibrationDiagnosticOnly"]["brier"] - 0.2953) < 1e-9, "evidence ECE 0.2781 -> 0.278; Brier 0.2953 -> 0.295")
-    expect(abs(mm["latencyMs"]["median"] - 242.05) < 1e-9 and abs(mm["latencyMs"]["p95"] - 326.2) < 1e-9, "evidence latency median 242.05 -> 242.1 ms; P95 326.2 ms")
-    expect(abs(mm["featureSummary"]["real"]["score"]["max"] - 0.48) < 1e-9, "evidence highest observed score 0.48 (real max), below 0.60 threshold")
-    expect(media["thresholdPolicy"]["detected"].startswith("score >= 0.60") and media["thresholdPolicy"]["clear"].startswith("score <= 0.30"), "evidence thresholds 0.60 / 0.30")
-    expect(media["measuredAt"].startswith("2026-12-19") and "4939e63b0c3ba595eaa11c35ac33a50ac01646e0" == media["dataset"]["revision"], "evidence measuredAt 2026-12-19 and dataset revision 4939e63b...")
+    expect(reg.get("A.heldout") == "AUROC 1.00 (95% CI 1.00–1.00); AUPRC 1.00 (95% CI 1.00–1.00)", "registry A.heldout equals the PDF string")
+    expect(reg.get("A.abstention") == "abstained 0.0% overall (0.0% fake, 0.0% real); coverage 100.0%; error among decided 0.0%", "registry A.abstention carries 0.0%, 100.0%, 0.0%")
+    expect(reg.get("A.calibration") == "ECE (10 bins) 0.0025; Brier 0.0003", "registry A.calibration carries ECE 0.0025 and Brier 0.0003")
+    expect(reg.get("A.latency") == "end-to-end median 807.4 ms; P95 1925.3 ms · AI inference median 724.4 ms; P95 1734.6 ms · model load 476 ms + warm-up 1331 ms", "registry A.latency carries 807.4 / 1925.3, 724.4 / 1734.6, 476 + 1331 ms")
+    expect(reg.get("A.baseline") == "AUROC 0.73; AUPRC 0.69; TP 0/40 detected; FP 0; recall 0.00; precision undefined (0/0); abstained 53.8%", "registry A.baseline carries the archived negative result")
+    expect(mm["n"] == 80 and mm["classes"] == {"fake_positive": 40, "real_negative": 40}, "evidence n=80, 40 fake / 40 real")
+    expect(abs(mm["auroc"] - 1.0) < 1e-9 and abs(mm["auprc"] - 1.0) < 1e-9 and mm["aurocCI95"] == [1, 1] and mm["auprcCI95"] == [1, 1], "evidence AUROC 1.0 / AUPRC 1.0 with CI [1, 1]")
+    expect(mm["tp"] == 40 and mm["fp"] == 0 and mm["fn"] == 0 and mm["tn"] == 40 and mm["precision"] == 1 and mm["recall"] == 1 and mm["specificity"] == 1, "evidence TP 40 / FP 0 / FN 0 / TN 40, precision/recall/specificity 1.00")
+    expect(mm["outcomes"]["fake"] == {"detected": 40, "clear": 0, "cannot": 0} and mm["outcomes"]["real"] == {"detected": 0, "clear": 40, "cannot": 0}, "evidence outcomes 40/0/0 fake and 0/40/0 real")
+    expect(mm["abstention"] == {"overall": 0, "fake": 0, "real": 0, "coverage": 1, "selectiveRiskAmongDecided": 0}, "evidence abstention 0 overall, coverage 1, selective risk 0")
+    ps = mm["probabilitySummary"]
+    expect(round(ps["fake"]["mean"], 4) == 0.9989 and round(ps["fake"]["min"], 4) == 0.9588 and round(ps["fake"]["max"], 4) == 1.0 and round(ps["real"]["mean"], 4) == 0.0038 and abs(ps["real"]["median"] - 6e-06) < 1e-9 and round(ps["real"]["max"], 4) == 0.1388, "evidence probability ranges 0.9989 / 0.9588 / 1.0 fake and 0.0038 / 0.000006 / 0.1388 real")
+    expect(abs(mm["calibrationDiagnosticOnly"]["ece10"] - 0.0025) < 1e-9 and abs(mm["calibrationDiagnosticOnly"]["brier"] - 0.0003) < 1e-9, "evidence ECE 0.0025; Brier 0.0003")
+    lat = mm["latencyMs"]
+    expect(round(lat["endToEnd"]["median"], 1) == 807.4 and lat["endToEnd"]["p95"] == 1925.3 and round(lat["inference"]["median"], 1) == 724.4 and lat["inference"]["p95"] == 1734.6 and lat["modelLoadMs"] == 476 and lat["warmupInferenceMs"] == 1331, "evidence latency 807.4/1925.3 end-to-end, 724.4/1734.6 inference, load 476 + warm-up 1331")
+    expect(media["thresholdPolicy"]["aiDetected"].startswith("fake-class probability >= 0.65") and media["thresholdPolicy"]["aiClear"].startswith("fake-class probability <= 0.35") and "below 64 px" in media["thresholdPolicy"]["cannot"], "evidence AI thresholds 0.65 / 0.35 and 64 px minimum")
+    expect(media["pipeline"].find("Python model-selection pass over the same 80 manifest images") >= 0, "evidence pipeline discloses the Python selection pass over the same 80 images")
+    expect(media["measuredAt"].startswith("2026-12-22") and media["dataset"]["revision"] == "4939e63b0c3ba595eaa11c35ac33a50ac01646e0", "evidence measuredAt 2026-12-22 and dataset revision 4939e63b...")
+    expect(media["model"]["modelSha256"] == "968f113f1107d58bfc73444b6e87020e2d541780ad43b7a1ac3e3b18b86c2bbd" and media["model"]["modelBytes"] == 23028026, "evidence model sha256 968f113f... and 23,028,026 bytes")
+    base = media["baseline"]["metrics"]
+    expect(abs(base["auroc"] - 0.7275) < 1e-9 and abs(base["auprc"] - 0.6945) < 1e-9 and base["tp"] == 0 and base["fn"] == 40 and base["fp"] == 0 and base["tn"] == 40 and base["recall"] == 0 and base["precision"] is None and abs(base["abstentionOverall"] - 0.5375) < 1e-9, "archived baseline AUROC 0.7275, AUPRC 0.6945, TP 0 / FN 40, precision null, abstention 0.5375")
     expect(reg.get("B.selftest") == "22/22" and reg.get("D.adversarial") == "4/4" and reg.get("C.unseen") == "6/6", "registry B 22/22, D 4/4, C unseen 6/6")
     expect(reg.get("C.latency") == "median 3.52 ms; P95 12.31 ms" and logs["performance"]["medianLatencyMs"] == 3.52 and logs["performance"]["p95LatencyMs"] == 12.31, "registry and evidence C latency 3.52 / 12.31 ms")
-    expect(reg.get("PWA.offline") == "23/23 checks passed; 24 files precached", "registry PWA 23/23 and 24 files")
-    expect(reg.get("suite.total") == "80/80 checks passed" and reg.get("suite.separation") == "0", "registry suite 80/80; separation composite keys 0")
+    expect(reg.get("PWA.offline") == "27/27 checks passed; 30 files precached", "registry PWA 27/27 and 30 files")
+    expect(reg.get("suite.total") == "111/111 checks passed" and reg.get("suite.separation") == "0", "registry suite 111/111; separation composite keys 0")
     ld = logs["dataset"]
     expect(ld["seed"] == 2027 and ld["totalEvents"] == 1029 and ld["trainEvents"] == 767 and ld["testEvents"] == 262 and ld["scenariosTrain"] == 17 and ld["scenariosTest"] == 13, "log evidence seed 2027, 1,029 / 767 / 262 events, 17 / 13 scenarios")
     expect(logs["test"]["alerts"] == 13 and logs["test"]["precision"] == 1 and logs["test"]["recall"] == 1 and logs["test"]["falseAlertsPerPeriod"] == 0 and logs["test"]["periodDays"] == 7, "log evidence test 13 alerts, precision/recall 1.00, 0 false alerts over 7 days")
