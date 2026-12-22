@@ -1,0 +1,4571 @@
+{
+  "schema": "solus.media_benchmark/2",
+  "measuredAt": "2026-12-22T19:06:15.772Z",
+  "dataSource": "EXTERNAL PUBLIC DATASET (face images)",
+  "tag": "ACTUAL — measured by the real browser pipeline on an external public dataset; not synthetic generation by this team",
+  "resultSummary": "Strong separation on this small held-out face-image set; NOT real-world validation and NOT a claim of 100% accuracy.",
+  "modelVersion": "ai-media/2.0.0-vit-int8",
+  "model": {
+    "id": "communityforensics-vit-int8",
+    "name": "CommunityForensics DeepfakeDet ViT-Small (INT8)",
+    "family": "Vision Transformer (ViT-Small), image classification",
+    "source": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+    "revision": "ac6ee457bea904a373065754107451793b56db00",
+    "license": "MIT",
+    "runtime": "ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)",
+    "input": "384x384 RGB; shortest edge resized to 440 then center crop; CLIP normalization",
+    "output": "one logit -> sigmoid -> fake-class probability",
+    "modelSha256": "968f113f1107d58bfc73444b6e87020e2d541780ad43b7a1ac3e3b18b86c2bbd",
+    "modelBytes": 23028026,
+    "quantized": "INT8 ONNX Runtime quantized weights (model_int8.onnx)"
+  },
+  "pipeline": "assets/js/media.js analyzeImageFile() executed unchanged in headless Chrome: image decode, on-device ViT INT8 ONNX inference via ONNX Runtime Web WASM (single-thread), then separate heuristic checklist. Thresholds 0.65 / 0.35 were fixed in code before this browser benchmark and not tuned afterward; they were chosen after a Python model-selection pass over the same 80 manifest images, so this is not a fully untouched test set relative to model selection.",
+  "codeSha256": {
+    "assets/js/media.js": "d59a3d8ab67646f7975ac7601c9bce62862232d0234c2d477b78eab937149efa",
+    "assets/models/communityforensics-vit-int8.onnx": "968f113f1107d58bfc73444b6e87020e2d541780ad43b7a1ac3e3b18b86c2bbd",
+    "assets/vendor/ort/ort.wasm.min.js": "b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443",
+    "assets/vendor/ort/ort-wasm-simd-threaded.mjs": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+    "assets/vendor/ort/ort-wasm-simd-threaded.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  },
+  "runtime": {
+    "node": "v26.15.1",
+    "browser": "Chrome/159.0.8154.108",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "os": "win32 10.0.26300",
+    "arch": "x64",
+    "host": "SamuelAdeniyi"
+  },
+  "dataset": {
+    "name": "ts0pwo/20K_real_and_deepfake_images",
+    "url": "https://huggingface.co/datasets/ts0pwo/20K_real_and_deepfake_images",
+    "revision": "4939e63b0c3ba595eaa11c35ac33a50ac01646e0",
+    "licenseNote": "No license is declared on the dataset card. Images are not redistributed; they are downloaded only into a local cache excluded from the site. Used for non-commercial research evaluation; verify terms before any redistribution.",
+    "samplingRule": "List fake/ and real/ in path-sorted order; take the first 40 per label whose decoded width and height are >= 256px. No cherry-picking; all kept images are evaluated. Dataset labels: fake = positive class, real = negative class.",
+    "counts": {
+      "total": 80,
+      "fake": 40,
+      "real": 40
+    },
+    "formatsByLabel": {
+      "fake": {
+        "jpeg": 40
+      },
+      "real": {
+        "png": 12,
+        "jpeg": 28
+      }
+    },
+    "resolutionsByLabel": {
+      "fake": {
+        "minSideMin": 1024,
+        "minSideMax": 1024
+      },
+      "real": {
+        "minSideMin": 333,
+        "minSideMax": 1024
+      }
+    },
+    "errors": 0,
+    "errorDetails": []
+  },
+  "thresholdPolicy": {
+    "aiDetected": "fake-class probability >= 0.65",
+    "aiClear": "fake-class probability <= 0.35 and the separate checklist did not flag",
+    "cannot": "fake-class probability between 0.35 and 0.65, AI-clear/checklist-flag conflict, or input below 64 px minimum side",
+    "checklist": "Separate supporting evidence only: 0.35*n1 + 0.30*n2 + 0.20*n3 + 0.15*n4; detected if score >= 0.60 with >= 2 notable checks; clear if score <= 0.30 with 0 notable; never averaged with the AI probability."
+  },
+  "warmup": {
+    "loadMs": 476,
+    "warmupMs": 1331,
+    "error": null
+  },
+  "metrics": {
+    "n": 80,
+    "classes": {
+      "fake_positive": 40,
+      "real_negative": 40
+    },
+    "auroc": 1,
+    "aurocCI95": [
+      1,
+      1
+    ],
+    "auprc": 1,
+    "auprcCI95": [
+      1,
+      1
+    ],
+    "tp": 40,
+    "fn": 0,
+    "fp": 0,
+    "tn": 40,
+    "precision": 1,
+    "recall": 1,
+    "specificity": 1,
+    "fpr": 0,
+    "fnr": 0,
+    "precisionNote": null,
+    "recallCI95": [
+      1,
+      1
+    ],
+    "precisionCI95": [
+      1,
+      1
+    ],
+    "specificityCI95": [
+      1,
+      1
+    ],
+    "abstention": {
+      "overall": 0,
+      "fake": 0,
+      "real": 0,
+      "coverage": 1,
+      "selectiveRiskAmongDecided": 0
+    },
+    "outcomes": {
+      "fake": {
+        "detected": 40,
+        "clear": 0,
+        "cannot": 0
+      },
+      "real": {
+        "detected": 0,
+        "clear": 40,
+        "cannot": 0
+      }
+    },
+    "aiClassCounts": {
+      "fake": {
+        "detected": 40,
+        "clear": 0,
+        "cannot": 0
+      },
+      "real": {
+        "detected": 0,
+        "clear": 40,
+        "cannot": 0
+      }
+    },
+    "probabilitySummary": {
+      "fake": {
+        "n": 40,
+        "mean": 0.998908,
+        "median": 0.999977,
+        "min": 0.95878,
+        "max": 0.999997
+      },
+      "real": {
+        "n": 40,
+        "mean": 0.003826,
+        "median": 0.000006,
+        "min": 0,
+        "max": 0.13884
+      }
+    },
+    "logitSummary": {
+      "fake": {
+        "n": 40,
+        "mean": 10.369389,
+        "median": 10.662816,
+        "min": 3.146735,
+        "max": 12.833818
+      },
+      "real": {
+        "n": 40,
+        "mean": -11.141527,
+        "median": -12.091197,
+        "min": -14.725848,
+        "max": -1.82496
+      }
+    },
+    "calibrationDiagnosticOnly": {
+      "ece10": 0.0025,
+      "brier": 0.0003,
+      "note": "The sigmoid output is an uncalibrated model probability, not a calibrated real-world confidence. ECE and Brier are reported for transparency only."
+    },
+    "latencyMs": {
+      "endToEnd": {
+        "n": 80,
+        "median": 807.35,
+        "p95": 1925.3,
+        "min": 728,
+        "max": 2420.1,
+        "mean": 956.04,
+        "note": "Per-image analyzeImageFile() wall time after model warm-up in headless desktop Chrome, including AI inference, preprocessing, heuristic checklist, JPEG re-encode residual and SHA-256. Not a phone measurement."
+      },
+      "inference": {
+        "n": 80,
+        "median": 724.35,
+        "p95": 1734.6,
+        "min": 656.7,
+        "max": 2312,
+        "mean": 862.56,
+        "note": "session.run() only, single-thread WASM on desktop CPU."
+      },
+      "preprocess": {
+        "n": 80,
+        "median": 4.15,
+        "p95": 13.1,
+        "min": 2.3,
+        "max": 66.5,
+        "mean": 6.53,
+        "note": "Resize to 440 shortest edge, center crop 384, CLIP normalization into NCHW float32."
+      },
+      "modelLoadMs": 476,
+      "warmupInferenceMs": 1331
+    },
+    "featureSummary": {
+      "fake": {
+        "n": 40,
+        "noiseCV": {
+          "mean": 1.996,
+          "median": 2.019
+        },
+        "elaRatio": {
+          "mean": 5.187,
+          "median": 5
+        },
+        "channelDelta": {
+          "mean": 0.0216,
+          "median": 0.0154
+        },
+        "generatorTagFound": 0,
+        "heuristicScore": {
+          "mean": 0.276,
+          "median": 0.366,
+          "min": 0.003,
+          "max": 0.45
+        },
+        "heuristicVerdicts": {
+          "detected": 0,
+          "clear": 13,
+          "cannot": 27
+        }
+      },
+      "real": {
+        "n": 40,
+        "noiseCV": {
+          "mean": 1.297,
+          "median": 1.191
+        },
+        "elaRatio": {
+          "mean": 5.728,
+          "median": 5.1
+        },
+        "channelDelta": {
+          "mean": 0.1546,
+          "median": 0.078
+        },
+        "generatorTagFound": 0,
+        "heuristicScore": {
+          "mean": 0.167,
+          "median": 0.14,
+          "min": 0,
+          "max": 0.48
+        },
+        "heuristicVerdicts": {
+          "detected": 0,
+          "clear": 24,
+          "cannot": 16
+        }
+      }
+    }
+  },
+  "ci": {
+    "method": "stratified bootstrap, 2000 resamples, seed 2027",
+    "auroc": [
+      1,
+      1
+    ],
+    "auprc": [
+      1,
+      1
+    ],
+    "recall": [
+      1,
+      1
+    ],
+    "precision": [
+      1,
+      1
+    ],
+    "specificity": [
+      1,
+      1
+    ]
+  },
+  "baseline": {
+    "file": "evidence/media_benchmark_heuristic_v1.json",
+    "schema": "solus.media_benchmark/1",
+    "modelVersion": "signal-check/0.1.0-prototype",
+    "measuredAt": "2026-12-19T02:04:43.875Z",
+    "note": "Archived heuristic-only pipeline result (pre-AI). Negative result: ranking signal but the fixed heuristic decision rule detected 0 of 40 fakes. Kept unchanged for honest comparison; this is no longer the live System A pipeline.",
+    "metrics": {
+      "auroc": 0.7275,
+      "auprc": 0.6945,
+      "tp": 0,
+      "fn": 40,
+      "fp": 0,
+      "tn": 40,
+      "recall": 0,
+      "precision": null,
+      "abstentionOverall": 0.5375,
+      "latencyMedianMs": 242.05,
+      "latencyP95Ms": 326.2
+    }
+  },
+  "limitations": [
+    "Small single-source external set of face images only (40 fake/deepfake, 40 real). It does not test video, audio, in-the-wild deepfake clips, edited photographs, or document forgery.",
+    "Class confound: every fake image is a 1024x1024 JPEG while real images mix 28 JPEG + 12 PNG with a minimum side of 333–1024 px (a property of the source dataset; no image was altered). The model preprocess resizes the shortest edge to 440 px and center-crops 384 px.",
+    "Model-selection caution: candidate models and the 0.65 / 0.35 thresholds were chosen using a Python evaluation over the same 80 manifest images. The browser run measures the real shipped pipeline, but the set is not untouched relative to model selection and is small (n=80, wide confidence intervals).",
+    "Perfect separation on this set (AUROC 1.00, 40/40 detected, 0 false positives at the fixed rule) is a property of this 80-image benchmark only. It must never be presented as \"100% accurate\", as general deepfake-detection accuracy, or as validation for real-world decisions.",
+    "The dataset card declares no license; images were not redistributed and should be checked before any redistribution.",
+    "The sigmoid output is an uncalibrated fake-class probability; ECE/Brier are diagnostics only. INT8 quantization is documented by the model card as potentially diverging from FP32 on out-of-distribution generators; here INT8 and FP32 both separated the classes, though raw probabilities differed.",
+    "Video detection is not benchmarked: video applies the image model to up to 6 sampled frames and never analyzes audio.",
+    "Latency is from one headless desktop Chrome run on CPU WASM single-thread; no phone latency was measured."
+  ],
+  "perItem": [
+    {
+      "id": "fake_001",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999974,
+      "logit": 10.539934158325195,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.141,
+      "notableCount": 0,
+      "inferenceMs": 695.5,
+      "preprocessMs": 10.9,
+      "elapsedMs": 928.3,
+      "sha256": "da888d819aa43024145a7f012c53bc331d6e3ab2c199427c864cffe20dab8634",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.49295,
+        "elaRatio": 4,
+        "channelDelta": 0.012627,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.49 coefficient of variation",
+          "normalized": 0.4
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.00× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.3% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_002",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999992,
+      "logit": 11.753388404846191,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.169,
+      "notableCount": 0,
+      "inferenceMs": 754,
+      "preprocessMs": 5.8,
+      "elapsedMs": 872.5,
+      "sha256": "ede173a628cfb2206195ee290d0109fcfbc69e3a973cb43586dbc06b7d22839e",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.458811,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.021725,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.46 coefficient of variation",
+          "normalized": 0.36
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.67× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_003",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999994,
+      "logit": 11.983390808105469,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.003,
+      "notableCount": 0,
+      "inferenceMs": 669.1,
+      "preprocessMs": 3.8,
+      "elapsedMs": 753.2,
+      "sha256": "27d71680d1bd200c46fb25187534d714a9bb43769301ceac22ebda4e9414d422",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.157662,
+        "elaRatio": 3.333333,
+        "channelDelta": 0.060779,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.16 coefficient of variation",
+          "normalized": 0.01
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "3.33× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "6.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_004",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999989,
+      "logit": 11.407632827758789,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.4,
+      "notableCount": 1,
+      "inferenceMs": 714.5,
+      "preprocessMs": 4.4,
+      "elapsedMs": 811.1,
+      "sha256": "afea36f0fe7652520c3faa1ea0c5d37ddff1052fcb3f3f03cc82d33d592f7d54",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.14012,
+        "elaRatio": 6,
+        "channelDelta": 0.01017,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.14 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.00× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.0% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_005",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999638,
+      "logit": 7.923018455505371,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.408,
+      "notableCount": 1,
+      "inferenceMs": 711.5,
+      "preprocessMs": 4.4,
+      "elapsedMs": 801,
+      "sha256": "df7134b51ec8113eaafb4aba8a2e1646d15c381381140c3cbde6b6433d84d3a1",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 3.136546,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.011435,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "3.14 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.33× p99.5 / median",
+          "normalized": 0.19
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_006",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999949,
+      "logit": 9.883577346801758,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.45,
+      "notableCount": 1,
+      "inferenceMs": 739.8,
+      "preprocessMs": 3.9,
+      "elapsedMs": 814.1,
+      "sha256": "3c52e27d300d538b64ffdf93bdeb9cc299af412255430d93e1329a746652c77b",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 3.008205,
+        "elaRatio": 8,
+        "channelDelta": 0.011411,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "3.01 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "8.00× p99.5 / median",
+          "normalized": 0.33
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_007",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999974,
+      "logit": 10.555841445922852,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.383,
+      "notableCount": 1,
+      "inferenceMs": 798.8,
+      "preprocessMs": 5.2,
+      "elapsedMs": 879.9,
+      "sha256": "dcba1d70868e7649a86c15542fe96205ee84db2679b0aa472c892d6472bf8a7b",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.831568,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.016409,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.83 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.33× p99.5 / median",
+          "normalized": 0.11
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_008",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999898,
+      "logit": 9.185951232910156,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.392,
+      "notableCount": 1,
+      "inferenceMs": 782,
+      "preprocessMs": 6.5,
+      "elapsedMs": 916.3,
+      "sha256": "5e5aa43fff67120a91ddf9a3ca8380691c97d28d58e4e4122908f99249ea4b0c",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.624279,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.011903,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.62 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.67× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_009",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999997,
+      "logit": 12.833818435668945,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.375,
+      "notableCount": 1,
+      "inferenceMs": 711.3,
+      "preprocessMs": 4.2,
+      "elapsedMs": 789.7,
+      "sha256": "b15500ef0256bb6a1999d87059e2dba50b34f2a2d1fb686865c81f34bb9c2e9d",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 3.468905,
+        "elaRatio": 5,
+        "channelDelta": 0.014425,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "3.47 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.4% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_010",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999976,
+      "logit": 10.656797409057617,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.083,
+      "notableCount": 0,
+      "inferenceMs": 737.6,
+      "preprocessMs": 7.5,
+      "elapsedMs": 826.6,
+      "sha256": "e1fa200e7c860a26331a738de89bf6ffa1b976b157e2270188fde1cbd2ffe3d5",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.352586,
+        "elaRatio": 4,
+        "channelDelta": 0.034581,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.35 coefficient of variation",
+          "normalized": 0.24
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.00× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "3.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_011",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999971,
+      "logit": 10.463796615600586,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.367,
+      "notableCount": 1,
+      "inferenceMs": 782.1,
+      "preprocessMs": 4.4,
+      "elapsedMs": 898.1,
+      "sha256": "dd13619a50416493555f8df6dd1503415c69676c242df66bec8af56fd1826e81",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.100738,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.081771,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.10 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.67× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "8.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_012",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999921,
+      "logit": 9.449217796325684,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.392,
+      "notableCount": 1,
+      "inferenceMs": 740.4,
+      "preprocessMs": 3.5,
+      "elapsedMs": 830,
+      "sha256": "0883b6d728352a2bdaa33748458ca1d4deb1d563aca8515e112458d427701aeb",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.446064,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.014627,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.45 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.67× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_013",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999991,
+      "logit": 11.639877319335938,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.042,
+      "notableCount": 0,
+      "inferenceMs": 801.3,
+      "preprocessMs": 4,
+      "elapsedMs": 893.4,
+      "sha256": "35657417f687a9b1d3e78053b0b56e4824b8502cba6c6b83fa8c602e2503e716",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.094205,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.008572,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.09 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.67× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.9% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_014",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999996,
+      "logit": 12.553048133850098,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.381,
+      "notableCount": 1,
+      "inferenceMs": 701.2,
+      "preprocessMs": 6.6,
+      "elapsedMs": 790.7,
+      "sha256": "e5b2bdc2d21f6ebbc67e0207a66d51b59a8ad687ea39a443cfe657e0a487574a",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.954968,
+        "elaRatio": 6,
+        "channelDelta": 0.005824,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.95 coefficient of variation",
+          "normalized": 0.95
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.00× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_015",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999923,
+      "logit": 9.471122741699219,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.355,
+      "notableCount": 1,
+      "inferenceMs": 704.3,
+      "preprocessMs": 3.6,
+      "elapsedMs": 796,
+      "sha256": "bbbf522310220969fd69e6440941e90131e6f4db45a2496410db0b0530a0f68d",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.97172,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.033474,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.97 coefficient of variation",
+          "normalized": 0.97
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.67× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "3.3% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_016",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999931,
+      "logit": 9.576529502868652,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.408,
+      "notableCount": 1,
+      "inferenceMs": 704.5,
+      "preprocessMs": 3.5,
+      "elapsedMs": 776.1,
+      "sha256": "00d1b9eef1acc4e24ac8d2814135fc746687ce6e2228c79012914b7217a7155d",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.294418,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.003292,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.29 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.33× p99.5 / median",
+          "normalized": 0.19
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.3% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_017",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.99999,
+      "logit": 11.502206802368164,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.123,
+      "notableCount": 0,
+      "inferenceMs": 722.2,
+      "preprocessMs": 4.2,
+      "elapsedMs": 803.1,
+      "sha256": "1cb92dbace7b9900a31d9428bb09454634811663af1b5c9a9db0f6e29ff16021",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.38849,
+        "elaRatio": 5,
+        "channelDelta": 0.015398,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.39 coefficient of variation",
+          "normalized": 0.28
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_018",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999977,
+      "logit": 10.699478149414062,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.4,
+      "notableCount": 1,
+      "inferenceMs": 709,
+      "preprocessMs": 3.9,
+      "elapsedMs": 784.2,
+      "sha256": "b383c329f7e3bd562f881b13fcbe4b7672e61fc6a1fa505dfeddd68fd630ab63",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.685744,
+        "elaRatio": 6,
+        "channelDelta": 0.010652,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.69 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.00× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_019",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.99999,
+      "logit": 11.531139373779297,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.218,
+      "notableCount": 1,
+      "inferenceMs": 698.6,
+      "preprocessMs": 3.9,
+      "elapsedMs": 793.9,
+      "sha256": "7eed8de9ea317678f78dd8e4ddb860fca0efc42912d3dba464482ddb0a5cee14",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.619667,
+        "elaRatio": 5,
+        "channelDelta": 0.019624,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.62 coefficient of variation",
+          "normalized": 0.55
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.0% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_020",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999992,
+      "logit": 11.731301307678223,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.15,
+      "notableCount": 0,
+      "inferenceMs": 702.6,
+      "preprocessMs": 6.8,
+      "elapsedMs": 794.2,
+      "sha256": "12d23cecc1b71292abc109a1bdd0342983057013e890cc906c951abd3d8d7cc5",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.467602,
+        "elaRatio": 4.75,
+        "channelDelta": 0.025485,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.47 coefficient of variation",
+          "normalized": 0.37
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.75× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_021",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999994,
+      "logit": 12.089242935180664,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.375,
+      "notableCount": 1,
+      "inferenceMs": 727.7,
+      "preprocessMs": 4.1,
+      "elapsedMs": 802.6,
+      "sha256": "6146061559c4522d7fc0aa4cf18c63eb27944dff5c73e87d8e7995aef68cd864",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.424043,
+        "elaRatio": 5,
+        "channelDelta": 0.006011,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.42 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_022",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999977,
+      "logit": 10.668834686279297,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.108,
+      "notableCount": 0,
+      "inferenceMs": 727.4,
+      "preprocessMs": 4,
+      "elapsedMs": 817.3,
+      "sha256": "613b2186af6503984d383a3e30cb268533f8b6ec92b0cc9a94900b263dd53d53",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.351495,
+        "elaRatio": 5,
+        "channelDelta": 0.029126,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.35 coefficient of variation",
+          "normalized": 0.24
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.9% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_023",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999968,
+      "logit": 10.35954475402832,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.07,
+      "notableCount": 0,
+      "inferenceMs": 703.6,
+      "preprocessMs": 3.8,
+      "elapsedMs": 791.4,
+      "sha256": "af6d32b59e250d571a2cb4c1342f5a8a0ad2be730d2252c8458f5a700fbd5717",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.275253,
+        "elaRatio": 4.75,
+        "channelDelta": 0.007569,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.28 coefficient of variation",
+          "normalized": 0.15
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.75× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.8% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_024",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999849,
+      "logit": 8.800036430358887,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.375,
+      "notableCount": 1,
+      "inferenceMs": 705,
+      "preprocessMs": 3.8,
+      "elapsedMs": 778.5,
+      "sha256": "71677245b491cabe6f3ac4f431770fc90da309dc7b3d9c96c33b27e4111e7aa9",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.06094,
+        "elaRatio": 5,
+        "channelDelta": 0.00493,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.06 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_025",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999994,
+      "logit": 12.05648136138916,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.097,
+      "notableCount": 0,
+      "inferenceMs": 693.8,
+      "preprocessMs": 3.9,
+      "elapsedMs": 777.7,
+      "sha256": "999a280fef6206dc0a46e635792fe79155581977b7f6236820da7cf820f6fca9",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.345709,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.021627,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.35 coefficient of variation",
+          "normalized": 0.23
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.67× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_026",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999993,
+      "logit": 11.804780960083008,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.197,
+      "notableCount": 1,
+      "inferenceMs": 707.2,
+      "preprocessMs": 6.4,
+      "elapsedMs": 801.4,
+      "sha256": "e4344fa0de1d0974b67c77c30e8973016f1c165468c8a7fe0e9669dc75b4277e",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.607768,
+        "elaRatio": 4.333333,
+        "channelDelta": 0.020201,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.61 coefficient of variation",
+          "normalized": 0.54
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.33× p99.5 / median",
+          "normalized": 0.03
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.0% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_027",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.99998,
+      "logit": 10.824085235595703,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.35,
+      "notableCount": 1,
+      "inferenceMs": 725,
+      "preprocessMs": 3.9,
+      "elapsedMs": 805,
+      "sha256": "45ac28cf73fe2e48a83ca680ef7917ca1b91507b6a869206a28d7ada9e2161c9",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.215515,
+        "elaRatio": 3.666667,
+        "channelDelta": 0.054816,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.22 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "3.67× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "5.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_028",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999995,
+      "logit": 12.193273544311523,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.375,
+      "notableCount": 1,
+      "inferenceMs": 707.7,
+      "preprocessMs": 4.8,
+      "elapsedMs": 780.5,
+      "sha256": "975abeff8ad452c2d9c22d3494c4668338cb610c74a4c8cf5fecbcb355019566",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.497512,
+        "elaRatio": 5,
+        "channelDelta": 0.006009,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.50 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_029",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999966,
+      "logit": 10.27658748626709,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.392,
+      "notableCount": 1,
+      "inferenceMs": 704.1,
+      "preprocessMs": 4.1,
+      "elapsedMs": 784.8,
+      "sha256": "94fa27c38c8f140345586013f7f6f403650f7ad5c26a1521256a65ae646472ea",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.271994,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.014283,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.27 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.67× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.4% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_030",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999809,
+      "logit": 8.562686920166016,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.365,
+      "notableCount": 1,
+      "inferenceMs": 703.2,
+      "preprocessMs": 3.9,
+      "elapsedMs": 774.2,
+      "sha256": "190e7f94156c10a78fd959f4295ab04da5373ea05aec1a04a00406f9591a2217",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.976788,
+        "elaRatio": 5,
+        "channelDelta": 0.022092,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.98 coefficient of variation",
+          "normalized": 0.97
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_031",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999884,
+      "logit": 9.059110641479492,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.375,
+      "notableCount": 1,
+      "inferenceMs": 689.5,
+      "preprocessMs": 4.4,
+      "elapsedMs": 771.5,
+      "sha256": "87e2a21207ec14b459777b65c39924b5f0de2d3b599abe30c3551fe7572cb6c8",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.923159,
+        "elaRatio": 5,
+        "channelDelta": 0.017223,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.92 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.7% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_032",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999982,
+      "logit": 10.918577194213867,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.22,
+      "notableCount": 1,
+      "inferenceMs": 664.2,
+      "preprocessMs": 6.1,
+      "elapsedMs": 752.5,
+      "sha256": "8110f7ecc5cc1aa904d296ce1c18914a80deb69472b09b69253f2115f8f41621",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.624351,
+        "elaRatio": 5,
+        "channelDelta": 0.011643,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.62 coefficient of variation",
+          "normalized": 0.56
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_033",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999504,
+      "logit": 7.608345031738281,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.408,
+      "notableCount": 1,
+      "inferenceMs": 667.3,
+      "preprocessMs": 3.5,
+      "elapsedMs": 737.5,
+      "sha256": "7a39cfbdfeac3b16fe613ff423f20a6a692d7df11af9968b0ced38bb0b7e5fa5",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.246742,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.061089,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.25 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.33× p99.5 / median",
+          "normalized": 0.19
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "6.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_034",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999983,
+      "logit": 10.95947551727295,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.375,
+      "notableCount": 1,
+      "inferenceMs": 925.5,
+      "preprocessMs": 4.7,
+      "elapsedMs": 994.6,
+      "sha256": "d78f70ca559bfc23268eeec4e4cb6edf9ec004dc711afc6c2143987622b58a38",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.285272,
+        "elaRatio": 5,
+        "channelDelta": 0.015384,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.29 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_035",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999735,
+      "logit": 8.236928939819336,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.383,
+      "notableCount": 1,
+      "inferenceMs": 1734.6,
+      "preprocessMs": 20.6,
+      "elapsedMs": 2002.4,
+      "sha256": "e1a452824d6aabffe7c5c44a8d962185c999ec547cf2045f86361c258f735327",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.091464,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.028747,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.09 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.33× p99.5 / median",
+          "normalized": 0.11
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.9% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_036",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999978,
+      "logit": 10.714218139648438,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.047,
+      "notableCount": 0,
+      "inferenceMs": 1720.1,
+      "preprocessMs": 7.6,
+      "elapsedMs": 1864.6,
+      "sha256": "d5397df2d20654ebb102db4d85e6c7cabb62d7c4e2b02392ab3dcbd751108b12",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.183795,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.018542,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.18 coefficient of variation",
+          "normalized": 0.04
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.33× p99.5 / median",
+          "normalized": 0.11
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.9% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_037",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999988,
+      "logit": 11.294150352478027,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.104,
+      "notableCount": 0,
+      "inferenceMs": 1544.1,
+      "preprocessMs": 12.7,
+      "elapsedMs": 1736,
+      "sha256": "04a56fcc8fed7f217a22f312bc1f4274b533e65da7fd7109e7c77f55a6a6ad4f",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.320485,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.015027,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.32 coefficient of variation",
+          "normalized": 0.2
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.33× p99.5 / median",
+          "normalized": 0.11
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_038",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999972,
+      "logit": 10.47622299194336,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.408,
+      "notableCount": 1,
+      "inferenceMs": 1549.5,
+      "preprocessMs": 66.5,
+      "elapsedMs": 1858.1,
+      "sha256": "04ce23e3e4c5132c0689c7875d43ad5580a7029d10143db64a882d5b2771924e",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.251897,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.006386,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.25 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.33× p99.5 / median",
+          "normalized": 0.19
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_039",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.999916,
+      "logit": 9.385184288024902,
+      "aiClass": "detected",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.116,
+      "notableCount": 0,
+      "inferenceMs": 1662.7,
+      "preprocessMs": 13.1,
+      "elapsedMs": 1878.5,
+      "sha256": "5db9aa35c681709a847ab2684839de98c663978067e28d74009064d266687a93",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.350373,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.018283,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.35 coefficient of variation",
+          "normalized": 0.24
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.33× p99.5 / median",
+          "normalized": 0.11
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.8% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "fake_040",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "detected",
+      "probability": 0.95878,
+      "logit": 3.146735191345215,
+      "aiClass": "detected",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.276,
+      "notableCount": 1,
+      "inferenceMs": 1755.7,
+      "preprocessMs": 9.5,
+      "elapsedMs": 1925.3,
+      "sha256": "226567ef52d2deef5bbcf5180933643fcad70081c590ea009e1b6a49bd19db8f",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.821162,
+        "elaRatio": 3.333333,
+        "channelDelta": 0.0605,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.82 coefficient of variation",
+          "normalized": 0.79
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "3.33× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "6.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_001",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000027,
+      "logit": -10.532736778259277,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.278,
+      "notableCount": 0,
+      "inferenceMs": 2035.6,
+      "preprocessMs": 26.8,
+      "elapsedMs": 2395.5,
+      "sha256": "507a0258ba2a04e6dd7dc1fc565ef770cb7ba91668cb54acfcd420468d541f7a",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.522414,
+        "elaRatio": 5,
+        "channelDelta": 0.354997,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.52 coefficient of variation",
+          "normalized": 0.44
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "35.5% relative difference",
+          "normalized": 0.5
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_002",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 478,
+      "verdict": "clear",
+      "probability": 0.000006,
+      "logit": -12.106033325195312,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.05,
+      "notableCount": 0,
+      "inferenceMs": 754.3,
+      "preprocessMs": 13.1,
+      "elapsedMs": 813.1,
+      "sha256": "526df49ce9b64e895b0989004a0eef749a1256e3f80fbb931bf518ba5b71b4dd",
+      "analyzedWidth": 640,
+      "analyzedHeight": 478,
+      "rawFeatures": {
+        "noiseCV": 0.96832,
+        "elaRatio": 6,
+        "channelDelta": 0.105082,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.97 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.00× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "10.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_003",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "clear",
+      "probability": 0.000001,
+      "logit": -13.615030288696289,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.309,
+      "notableCount": 1,
+      "inferenceMs": 792,
+      "preprocessMs": 6.4,
+      "elapsedMs": 851.4,
+      "sha256": "3f51ace8da239c332eded5a92577023bd7fef10bc2625f68f8a0f9388646128b",
+      "analyzedWidth": 640,
+      "analyzedHeight": 480,
+      "rawFeatures": {
+        "noiseCV": 1.430434,
+        "elaRatio": 11.75,
+        "channelDelta": 0.08849,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.43 coefficient of variation",
+          "normalized": 0.33
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "11.75× p99.5 / median",
+          "normalized": 0.65
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "8.8% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_004",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 444,
+      "height": 849,
+      "verdict": "clear",
+      "probability": 0.000031,
+      "logit": -10.391560554504395,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.064,
+      "notableCount": 0,
+      "inferenceMs": 783.4,
+      "preprocessMs": 19.6,
+      "elapsedMs": 845.2,
+      "sha256": "e91a120bc74eef2b4d62a8ca2991fad0d57ba4d22b5993ef6fa85383ca74853c",
+      "analyzedWidth": 444,
+      "analyzedHeight": 849,
+      "rawFeatures": {
+        "noiseCV": 1.306236,
+        "elaRatio": 3,
+        "channelDelta": 0.054767,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.31 coefficient of variation",
+          "normalized": 0.18
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "3.00× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "5.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_005",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 480,
+      "height": 640,
+      "verdict": "clear",
+      "probability": 0.000002,
+      "logit": -12.907773971557617,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.127,
+      "notableCount": 0,
+      "inferenceMs": 825.4,
+      "preprocessMs": 3.2,
+      "elapsedMs": 875.2,
+      "sha256": "ba49d85da6e4a383b5d401789ed7278f56320b77f98a5df529704b161628a1b9",
+      "analyzedWidth": 480,
+      "analyzedHeight": 640,
+      "rawFeatures": {
+        "noiseCV": 1.348552,
+        "elaRatio": 5.8,
+        "channelDelta": 0.069762,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.35 coefficient of variation",
+          "normalized": 0.23
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.80× p99.5 / median",
+          "normalized": 0.15
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "7.0% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_006",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000006,
+      "logit": -12.076360702514648,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0,
+      "notableCount": 0,
+      "inferenceMs": 781.9,
+      "preprocessMs": 4.5,
+      "elapsedMs": 886.9,
+      "sha256": "8505cb7bc1774be13ba2186c28b9c23c1c176de6a8b84daebd5bcc4f69a278b3",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.100479,
+        "elaRatio": 3.6,
+        "channelDelta": 0.055778,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.10 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "3.60× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "5.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_007",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "clear",
+      "probability": 0.000005,
+      "logit": -12.283233642578125,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.175,
+      "notableCount": 1,
+      "inferenceMs": 747,
+      "preprocessMs": 6.1,
+      "elapsedMs": 812.8,
+      "sha256": "7a34bbc2aecedbb0558623f8f1d3ba8b387452ff245dad35f7f1070e4c6c23f5",
+      "analyzedWidth": 640,
+      "analyzedHeight": 480,
+      "rawFeatures": {
+        "noiseCV": 1.063333,
+        "elaRatio": 6.714286,
+        "channelDelta": 0.367462,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.06 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.71× p99.5 / median",
+          "normalized": 0.23
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "36.7% relative difference",
+          "normalized": 0.54
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_008",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 500,
+      "height": 333,
+      "verdict": "clear",
+      "probability": 0.000029,
+      "logit": -10.458635330200195,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.043,
+      "notableCount": 0,
+      "inferenceMs": 774.1,
+      "preprocessMs": 3.9,
+      "elapsedMs": 812.7,
+      "sha256": "af28a4e5d57875ce0bffda6e2ae43c6d189018ebf31d82b4e832b0e9189c4f3f",
+      "analyzedWidth": 500,
+      "analyzedHeight": 333,
+      "rawFeatures": {
+        "noiseCV": 0.943063,
+        "elaRatio": 5.714286,
+        "channelDelta": 0.010599,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.94 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.71× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_009",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 458,
+      "verdict": "clear",
+      "probability": 0.000495,
+      "logit": -7.6112589836120605,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.091,
+      "notableCount": 0,
+      "inferenceMs": 1175,
+      "preprocessMs": 3.2,
+      "elapsedMs": 1223.1,
+      "sha256": "0ccf0334dab69d4ae4f720a85766b39f6c3395d3054109a08c11daee17791721",
+      "analyzedWidth": 640,
+      "analyzedHeight": 458,
+      "rawFeatures": {
+        "noiseCV": 1.281024,
+        "elaRatio": 5.5,
+        "channelDelta": 0.020947,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.28 coefficient of variation",
+          "normalized": 0.15
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.50× p99.5 / median",
+          "normalized": 0.13
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.1% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_010",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 425,
+      "verdict": "clear",
+      "probability": 0.000001,
+      "logit": -13.657638549804688,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.48,
+      "notableCount": 2,
+      "inferenceMs": 2312,
+      "preprocessMs": 11.7,
+      "elapsedMs": 2420.1,
+      "sha256": "b0c0d62b5e8f082c5714ba91503b006100e832f110efe8109022a532d5cf8b2e",
+      "analyzedWidth": 640,
+      "analyzedHeight": 425,
+      "rawFeatures": {
+        "noiseCV": 1.648512,
+        "elaRatio": 15,
+        "channelDelta": 0.024742,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.65 coefficient of variation",
+          "normalized": 0.59
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "15.00× p99.5 / median",
+          "normalized": 0.92
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_011",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 906,
+      "height": 903,
+      "verdict": "clear",
+      "probability": 0.004889,
+      "logit": -5.315916061401367,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.323,
+      "notableCount": 1,
+      "inferenceMs": 2183.8,
+      "preprocessMs": 12.7,
+      "elapsedMs": 2319.8,
+      "sha256": "f5471730bb9c9894fa54c964ee729d1f38f2161ce3030969817d1db76b2ba9d3",
+      "analyzedWidth": 906,
+      "analyzedHeight": 903,
+      "rawFeatures": {
+        "noiseCV": 1.692516,
+        "elaRatio": 8,
+        "channelDelta": 0,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.69 coefficient of variation",
+          "normalized": 0.64
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "8.00× p99.5 / median",
+          "normalized": 0.33
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.0% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_012",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000002,
+      "logit": -13.310796737670898,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.197,
+      "notableCount": 0,
+      "inferenceMs": 891.5,
+      "preprocessMs": 9.8,
+      "elapsedMs": 1139.7,
+      "sha256": "5352673c6e597cc4f94397fbe190748e7f0a5c100452d9d1b7fccb607e94cbaf",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.388327,
+        "elaRatio": 4.75,
+        "channelDelta": 0.319951,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.39 coefficient of variation",
+          "normalized": 0.28
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.75× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "32.0% relative difference",
+          "normalized": 0.4
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_013",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000003,
+      "logit": -12.580329895019531,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.139,
+      "notableCount": 1,
+      "inferenceMs": 726.1,
+      "preprocessMs": 6.6,
+      "elapsedMs": 833,
+      "sha256": "48a52172322b511e7d3093f94d5357df8bcd0a81ae30b3ddb74c75e791f60ac4",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 0.733125,
+        "elaRatio": 4,
+        "channelDelta": 0.422749,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.73 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.00× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "42.3% relative difference",
+          "normalized": 0.69
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_014",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000023,
+      "logit": -10.698752403259277,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.111,
+      "notableCount": 0,
+      "inferenceMs": 723.9,
+      "preprocessMs": 3.6,
+      "elapsedMs": 821.4,
+      "sha256": "178a0d013f15c685ed3038daa9a49c02b3916a99c4f1607dbe78e0cf9a3cc287",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.15784,
+        "elaRatio": 5,
+        "channelDelta": 0.325641,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.16 coefficient of variation",
+          "normalized": 0.01
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "32.6% relative difference",
+          "normalized": 0.42
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_015",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 427,
+      "verdict": "clear",
+      "probability": 0.000001,
+      "logit": -14.31944751739502,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.341,
+      "notableCount": 1,
+      "inferenceMs": 709,
+      "preprocessMs": 6.8,
+      "elapsedMs": 757.9,
+      "sha256": "b1826547149f25c13c1af7f793440801c047297caa46bf2fc98127de49164de5",
+      "analyzedWidth": 640,
+      "analyzedHeight": 427,
+      "rawFeatures": {
+        "noiseCV": 1.855531,
+        "elaRatio": 6,
+        "channelDelta": 0.17544,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.86 coefficient of variation",
+          "normalized": 0.83
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.00× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "17.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_016",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 376,
+      "height": 500,
+      "verdict": "clear",
+      "probability": 0.000004,
+      "logit": -12.500048637390137,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.011,
+      "notableCount": 0,
+      "inferenceMs": 717.9,
+      "preprocessMs": 2.8,
+      "elapsedMs": 750.1,
+      "sha256": "92984c0c97b1c68cec0291bb656b511095c7a50f1761db957cb073e22dd8a598",
+      "analyzedWidth": 376,
+      "analyzedHeight": 500,
+      "rawFeatures": {
+        "noiseCV": 1.080738,
+        "elaRatio": 4.428571,
+        "channelDelta": 0.034453,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.08 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.43× p99.5 / median",
+          "normalized": 0.04
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "3.4% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_017",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000064,
+      "logit": -9.657550811767578,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.037,
+      "notableCount": 0,
+      "inferenceMs": 726.8,
+      "preprocessMs": 5.1,
+      "elapsedMs": 813.5,
+      "sha256": "63796812ea82e30806c8d907d8e421e138b5849d845fd9035251d474a12d535a",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.178041,
+        "elaRatio": 5,
+        "channelDelta": 0.093997,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.18 coefficient of variation",
+          "normalized": 0.03
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "9.4% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_018",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 546,
+      "height": 733,
+      "verdict": "clear",
+      "probability": 0.000025,
+      "logit": -10.615434646606445,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.033,
+      "notableCount": 0,
+      "inferenceMs": 930.8,
+      "preprocessMs": 3.9,
+      "elapsedMs": 970.6,
+      "sha256": "80bb3bdef6b45b0442d31b3d1f2ffd82ddac483682f0d7551d864150fcad35df",
+      "analyzedWidth": 546,
+      "analyzedHeight": 733,
+      "rawFeatures": {
+        "noiseCV": 1.136589,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.121942,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.14 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.33× p99.5 / median",
+          "normalized": 0.11
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "12.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_019",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "clear",
+      "probability": 0,
+      "logit": -14.725848197937012,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.014,
+      "notableCount": 0,
+      "inferenceMs": 770.4,
+      "preprocessMs": 4.8,
+      "elapsedMs": 849.5,
+      "sha256": "642aaa7e5e4a8ddf0a6a41d88e4f6a39b3479f0118f4e89d65089ac20e414486",
+      "analyzedWidth": 640,
+      "analyzedHeight": 480,
+      "rawFeatures": {
+        "noiseCV": 1.110924,
+        "elaRatio": 4.555556,
+        "channelDelta": 0.001971,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.11 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.56× p99.5 / median",
+          "normalized": 0.05
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "0.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_020",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 425,
+      "verdict": "clear",
+      "probability": 0.000059,
+      "logit": -9.734827041625977,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.272,
+      "notableCount": 1,
+      "inferenceMs": 714.9,
+      "preprocessMs": 2.9,
+      "elapsedMs": 760.5,
+      "sha256": "b6d13470f4f828f08b319d1c407062a4326c5cffd52866507560d1451d100f79",
+      "analyzedWidth": 640,
+      "analyzedHeight": 425,
+      "rawFeatures": {
+        "noiseCV": 1.084316,
+        "elaRatio": 6.9,
+        "channelDelta": 0.708367,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.08 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.90× p99.5 / median",
+          "normalized": 0.24
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "70.8% relative difference",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_021",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 333,
+      "height": 500,
+      "verdict": "clear",
+      "probability": 0.000003,
+      "logit": -12.661311149597168,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.149,
+      "notableCount": 0,
+      "inferenceMs": 736,
+      "preprocessMs": 5.2,
+      "elapsedMs": 774.2,
+      "sha256": "6ee273ef3cd730776fa18f18732ffa8524328cf589ee253d43bc7e44b8cffe18",
+      "analyzedWidth": 333,
+      "analyzedHeight": 500,
+      "rawFeatures": {
+        "noiseCV": 1.459657,
+        "elaRatio": 4.875,
+        "channelDelta": 0.125211,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.46 coefficient of variation",
+          "normalized": 0.36
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.88× p99.5 / median",
+          "normalized": 0.07
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "12.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_022",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 906,
+      "height": 903,
+      "verdict": "clear",
+      "probability": 0.13884,
+      "logit": -1.824960470199585,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.231,
+      "notableCount": 1,
+      "inferenceMs": 732.8,
+      "preprocessMs": 5.4,
+      "elapsedMs": 817.7,
+      "sha256": "fadc0cbc40cc38d3e8337cc1aab15d355270a805e388caa9e0c814454c82454e",
+      "analyzedWidth": 906,
+      "analyzedHeight": 903,
+      "rawFeatures": {
+        "noiseCV": 1.711484,
+        "elaRatio": 3,
+        "channelDelta": 0.054047,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.71 coefficient of variation",
+          "normalized": 0.66
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "3.00× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "5.4% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_023",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000005,
+      "logit": -12.277643203735352,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.479,
+      "notableCount": 2,
+      "inferenceMs": 717,
+      "preprocessMs": 7.2,
+      "elapsedMs": 811,
+      "sha256": "10b20c0b9e7d486588abefbbea752663b76c2ee13651e723bb60cde9cd1d3517",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.78293,
+        "elaRatio": 6,
+        "channelDelta": 0.47532,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.78 coefficient of variation",
+          "normalized": 0.74
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.00× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "47.5% relative difference",
+          "normalized": 0.84
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_024",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 425,
+      "verdict": "clear",
+      "probability": 0.000005,
+      "logit": -12.18722152709961,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.173,
+      "notableCount": 0,
+      "inferenceMs": 719.7,
+      "preprocessMs": 2.7,
+      "elapsedMs": 765.6,
+      "sha256": "43e3aedcb91c715dd26d5e3842bf9fdc247658d5af282491917d16c28fdfa16f",
+      "analyzedWidth": 640,
+      "analyzedHeight": 425,
+      "rawFeatures": {
+        "noiseCV": 1.433616,
+        "elaRatio": 6.25,
+        "channelDelta": 0.048151,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.43 coefficient of variation",
+          "normalized": 0.33
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.25× p99.5 / median",
+          "normalized": 0.19
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "4.8% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_025",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000003,
+      "logit": -12.688655853271484,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.327,
+      "notableCount": 1,
+      "inferenceMs": 698.5,
+      "preprocessMs": 3.1,
+      "elapsedMs": 788.4,
+      "sha256": "9bf6d28d06e2abb3ce1c587924568d5813e21b7123adafa7da60108386a67076",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.72674,
+        "elaRatio": 5.2,
+        "channelDelta": 0.283521,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.73 coefficient of variation",
+          "normalized": 0.68
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.20× p99.5 / median",
+          "normalized": 0.1
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "28.4% relative difference",
+          "normalized": 0.3
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_026",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.001023,
+      "logit": -6.883968830108643,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.355,
+      "notableCount": 1,
+      "inferenceMs": 704,
+      "preprocessMs": 4,
+      "elapsedMs": 809.7,
+      "sha256": "e7e648bcf8bfe798d547b362478740ac25ea406bc9b638ff2f6ec68b43546b44",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 2.173599,
+        "elaRatio": 4.2,
+        "channelDelta": 0.011856,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.17 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.20× p99.5 / median",
+          "normalized": 0.02
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "1.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_027",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 401,
+      "verdict": "clear",
+      "probability": 0.00007,
+      "logit": -9.5670747756958,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.14,
+      "notableCount": 0,
+      "inferenceMs": 700,
+      "preprocessMs": 3.7,
+      "elapsedMs": 738.8,
+      "sha256": "c28d4365356af27710071f472a1a513d1fa7c6dd6b1fa77a5f433851fef39607",
+      "analyzedWidth": 640,
+      "analyzedHeight": 401,
+      "rawFeatures": {
+        "noiseCV": 1.095067,
+        "elaRatio": 8.25,
+        "channelDelta": 0.238457,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.10 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "8.25× p99.5 / median",
+          "normalized": 0.35
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "23.8% relative difference",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_028",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 500,
+      "height": 375,
+      "verdict": "clear",
+      "probability": 0.000017,
+      "logit": -11.010781288146973,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0,
+      "notableCount": 0,
+      "inferenceMs": 708.6,
+      "preprocessMs": 3.1,
+      "elapsedMs": 737.4,
+      "sha256": "728fb7a3766c96907564525abb251738947172ef05bb1bad95eac69ce86b6d7d",
+      "analyzedWidth": 500,
+      "analyzedHeight": 375,
+      "rawFeatures": {
+        "noiseCV": 1.136251,
+        "elaRatio": 4,
+        "channelDelta": 0.046032,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.14 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.00× p99.5 / median",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "4.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_029",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 375,
+      "height": 500,
+      "verdict": "clear",
+      "probability": 0.000006,
+      "logit": -12.019003868103027,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.28,
+      "notableCount": 1,
+      "inferenceMs": 696.1,
+      "preprocessMs": 3.1,
+      "elapsedMs": 728,
+      "sha256": "e932b688a1baad7fb52de21be7356b22993edb5545a101f7fb05b25ba63c33c9",
+      "analyzedWidth": 375,
+      "analyzedHeight": 500,
+      "rawFeatures": {
+        "noiseCV": 1.728325,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.023353,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.73 coefficient of variation",
+          "normalized": 0.68
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.67× p99.5 / median",
+          "normalized": 0.14
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "2.3% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_030",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 424,
+      "height": 640,
+      "verdict": "clear",
+      "probability": 0.000003,
+      "logit": -12.749342918395996,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.023,
+      "notableCount": 0,
+      "inferenceMs": 715.3,
+      "preprocessMs": 2.8,
+      "elapsedMs": 772.8,
+      "sha256": "038ff0d50d2307e3b50cede5f529eeece798d8ccd10e0fe9c62f434d939d3c23",
+      "analyzedWidth": 424,
+      "analyzedHeight": 640,
+      "rawFeatures": {
+        "noiseCV": 0.430662,
+        "elaRatio": 4.9375,
+        "channelDelta": 0.064917,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.43 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.94× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "6.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_031",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "clear",
+      "probability": 0.000005,
+      "logit": -12.171547889709473,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.299,
+      "notableCount": 1,
+      "inferenceMs": 713.7,
+      "preprocessMs": 2.5,
+      "elapsedMs": 757.1,
+      "sha256": "149744db8fec1fbcd793e613bf14bc4d7edd6684fc9029f875e576a6af01d81b",
+      "analyzedWidth": 640,
+      "analyzedHeight": 480,
+      "rawFeatures": {
+        "noiseCV": 1.864879,
+        "elaRatio": 4.2,
+        "channelDelta": 0.058742,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.86 coefficient of variation",
+          "normalized": 0.84
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.20× p99.5 / median",
+          "normalized": 0.02
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "5.9% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_032",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000001,
+      "logit": -13.829340934753418,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.087,
+      "notableCount": 0,
+      "inferenceMs": 736.3,
+      "preprocessMs": 3.6,
+      "elapsedMs": 828.9,
+      "sha256": "03516e3bec1ffac6e6aaeff3938332de12ad11e7ceb369918ef10616021d2fe1",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.155927,
+        "elaRatio": 5,
+        "channelDelta": 0.284021,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.16 coefficient of variation",
+          "normalized": 0.01
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.00× p99.5 / median",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "28.4% relative difference",
+          "normalized": 0.3
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_033",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "clear",
+      "probability": 0.000002,
+      "logit": -13.200894355773926,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.266,
+      "notableCount": 1,
+      "inferenceMs": 746.3,
+      "preprocessMs": 3.2,
+      "elapsedMs": 793.1,
+      "sha256": "f6e8aa408fa6a66354f54c49d44487b87a68c6b0036e386ef0fc0b6651015fdd",
+      "analyzedWidth": 640,
+      "analyzedHeight": 480,
+      "rawFeatures": {
+        "noiseCV": 1.590466,
+        "elaRatio": 7.4,
+        "channelDelta": 0.05234,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.59 coefficient of variation",
+          "normalized": 0.52
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "7.40× p99.5 / median",
+          "normalized": 0.28
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "5.2% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_034",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.000549,
+      "logit": -7.506774425506592,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.006,
+      "notableCount": 0,
+      "inferenceMs": 724.8,
+      "preprocessMs": 3.9,
+      "elapsedMs": 812.9,
+      "sha256": "e76b1418638daa23d6be24c4b5a4af113eae2e9224b566b78d769e5ade57708d",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 0.941676,
+        "elaRatio": 4.25,
+        "channelDelta": 0.035349,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.94 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.25× p99.5 / median",
+          "normalized": 0.02
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "3.5% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_035",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 428,
+      "verdict": "clear",
+      "probability": 0.000061,
+      "logit": -9.71251106262207,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.474,
+      "notableCount": 1,
+      "inferenceMs": 712.5,
+      "preprocessMs": 3.4,
+      "elapsedMs": 757.1,
+      "sha256": "2d3710e650b36481da2875cd941a3e3083f48b13facd5935a308267bef95a669",
+      "analyzedWidth": 640,
+      "analyzedHeight": 428,
+      "rawFeatures": {
+        "noiseCV": 2.290853,
+        "elaRatio": 8.333333,
+        "channelDelta": 0.208108,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "2.29 coefficient of variation",
+          "normalized": 1
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "8.33× p99.5 / median",
+          "normalized": 0.36
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "20.8% relative difference",
+          "normalized": 0.08
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_036",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "probability": 0.006761,
+      "logit": -4.989770889282227,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.035,
+      "notableCount": 0,
+      "inferenceMs": 656.7,
+      "preprocessMs": 3,
+      "elapsedMs": 737.8,
+      "sha256": "0b854601b03fe4a9503bc9910103b37e88614862165326acda95003d1e078a05",
+      "analyzedWidth": 1024,
+      "analyzedHeight": 1024,
+      "rawFeatures": {
+        "noiseCV": 1.204114,
+        "elaRatio": 4.5,
+        "channelDelta": 0.086314,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.20 coefficient of variation",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.50× p99.5 / median",
+          "normalized": 0.04
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "8.6% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_037",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 507,
+      "height": 640,
+      "verdict": "clear",
+      "probability": 0.000002,
+      "logit": -13.356712341308594,
+      "aiClass": "clear",
+      "heuristicVerdict": "cannot",
+      "heuristicScore": 0.16,
+      "notableCount": 1,
+      "inferenceMs": 712.6,
+      "preprocessMs": 2.3,
+      "elapsedMs": 756.9,
+      "sha256": "daf04515f54fcaa42f73e27a7686198819bc80c47ef269294a498a9a1176be8c",
+      "analyzedWidth": 507,
+      "analyzedHeight": 640,
+      "rawFeatures": {
+        "noiseCV": 0.455531,
+        "elaRatio": 4.833333,
+        "channelDelta": 0.423521,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.46 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.83× p99.5 / median",
+          "normalized": 0.07
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "42.4% relative difference",
+          "normalized": 0.7
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_038",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 477,
+      "verdict": "clear",
+      "probability": 0.000011,
+      "logit": -11.395296096801758,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.036,
+      "notableCount": 0,
+      "inferenceMs": 716.5,
+      "preprocessMs": 4.8,
+      "elapsedMs": 776.9,
+      "sha256": "7d7f83ad4594d4ccf7b2c10ffcfe063cd84cbda30713368b594ae31aa4992b6d",
+      "analyzedWidth": 640,
+      "analyzedHeight": 477,
+      "rawFeatures": {
+        "noiseCV": 0.874595,
+        "elaRatio": 5.444444,
+        "channelDelta": 0.038081,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.87 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "5.44× p99.5 / median",
+          "normalized": 0.12
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "3.8% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_039",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 480,
+      "height": 640,
+      "verdict": "clear",
+      "probability": 0.000007,
+      "logit": -11.896993637084961,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.065,
+      "notableCount": 0,
+      "inferenceMs": 715.3,
+      "preprocessMs": 3,
+      "elapsedMs": 780.6,
+      "sha256": "a65b7cf1df4852f0746433d8c65f29910164af7b00d78c45f22c8b3b800dfa69",
+      "analyzedWidth": 480,
+      "analyzedHeight": 640,
+      "rawFeatures": {
+        "noiseCV": 1.048134,
+        "elaRatio": 6.066667,
+        "channelDelta": 0.203635,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "1.05 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "6.07× p99.5 / median",
+          "normalized": 0.17
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "20.4% relative difference",
+          "normalized": 0.07
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    },
+    {
+      "id": "real_040",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 500,
+      "height": 376,
+      "verdict": "clear",
+      "probability": 0,
+      "logit": -14.632064819335938,
+      "aiClass": "clear",
+      "heuristicVerdict": "clear",
+      "heuristicScore": 0.017,
+      "notableCount": 0,
+      "inferenceMs": 768.4,
+      "preprocessMs": 2.9,
+      "elapsedMs": 799.5,
+      "sha256": "4a2ea8e682e12d49de76b8cc72067a7fbaece520d054fa937f6a6511ab05d957",
+      "analyzedWidth": 500,
+      "analyzedHeight": 376,
+      "rawFeatures": {
+        "noiseCV": 0.729279,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.064148,
+        "generatorTag": null
+      },
+      "signatures": [
+        {
+          "id": "A-EV-1",
+          "key": "noise",
+          "value": "0.73 coefficient of variation",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-2",
+          "key": "ela",
+          "value": "4.67× p99.5 / median",
+          "normalized": 0.06
+        },
+        {
+          "id": "A-EV-3",
+          "key": "channel",
+          "value": "6.4% relative difference",
+          "normalized": 0
+        },
+        {
+          "id": "A-EV-4",
+          "key": "meta",
+          "value": "none found",
+          "normalized": 0
+        }
+      ]
+    }
+  ]
+}

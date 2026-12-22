@@ -1,0 +1,734 @@
+{
+  "schema": "solus.prior_art_search/1",
+  "searchedAt": "2026-12-20T06:33:38Z",
+  "searchedBy": "Solus team (AI coding agent executed the queries; team must review)",
+  "protocol": {
+    "databases": [
+      "OpenAlex",
+      "arXiv",
+      "targeted web pages"
+    ],
+    "dateWindow": "all years; recency noted in the report",
+    "inclusion": "Any work that combines two or more of: media-manipulation detection, content provenance, security-log analysis, evidence-bound explanation, or a trust/risk score.",
+    "exclusion": "Works with no accessible title/abstract and no primary page.",
+    "limits": "5 hits per query per database; not a full systematic review; no snowballing beyond the recorded nearest hits."
+  },
+  "openalex": [
+    {
+      "database": "OpenAlex",
+      "query": "deepfake detection provenance explanation",
+      "url": "https://api.openalex.org/works?search=deepfake+detection+provenance+explanation&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 1948,
+      "hits": [
+        {
+          "title": "Cryptographic Deepfake Provenance Verification System",
+          "year": 2026,
+          "doi": "https://doi.org/10.62311/nesx/rb95-978-81-17475-05-8",
+          "type": "reference-entry",
+          "citedBy": 0,
+          "venue": null,
+          "openAccess": "gold",
+          "openAlexId": "https://openalex.org/W7216272071",
+          "abstractChars": 182
+        },
+        {
+          "title": "GBDF: Gender Balanced DeepFake Dataset Towards Fair DeepFake Detection",
+          "year": 2023,
+          "doi": "https://doi.org/10.1007/978-3-031-37742-6_25",
+          "type": "conference-paper",
+          "citedBy": 91,
+          "venue": "Lecture notes in computer science",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W4385466340",
+          "abstractChars": 0
+        },
+        {
+          "title": "Explainable Multimodal Deepfake Detection with Blockchain-based Forensic Provenance",
+          "year": 2026,
+          "doi": "https://doi.org/10.7753/ijsea1504.1006",
+          "type": "article",
+          "citedBy": 0,
+          "venue": "International Journal of Science and Engineering Applications",
+          "openAccess": "bronze",
+          "openAlexId": "https://openalex.org/W7149548245",
+          "abstractChars": 118
+        },
+        {
+          "title": "Explainable Multimodal Deepfake Detection with Blockchain-based Forensic Provenance",
+          "year": 2026,
+          "doi": "https://doi.org/10.7753/ijsea1504.1007",
+          "type": "article",
+          "citedBy": 0,
+          "venue": "International Journal of Science and Engineering Applications",
+          "openAccess": "bronze",
+          "openAlexId": "https://openalex.org/W7151112041",
+          "abstractChars": 0
+        },
+        {
+          "title": "Deepfake detection using deep learning methods: A systematic and comprehensive review",
+          "year": 2023,
+          "doi": "https://doi.org/10.1002/widm.1520",
+          "type": "article",
+          "citedBy": 604,
+          "venue": "Wiley Interdisciplinary Reviews Data Mining and Knowledge Discovery",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4388851105",
+          "abstractChars": 219
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "media authenticity provenance trust score",
+      "url": "https://api.openalex.org/works?search=media+authenticity+provenance+trust+score&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 5987,
+      "hits": [
+        {
+          "title": "Generative artificial intelligence and synthetic media: A multimodal framework for detection, trust, and authenticity",
+          "year": 2026,
+          "doi": "https://doi.org/10.70593/deepsci.0203012",
+          "type": "article",
+          "citedBy": 1,
+          "venue": "International Journal of Applied Resilience and Sustainability",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W7163826327",
+          "abstractChars": 171
+        },
+        {
+          "title": "Examining the Impact of Provenance-Enabled Media on Trust and Accuracy Perceptions",
+          "year": 2023,
+          "doi": "https://doi.org/10.1145/3610061",
+          "type": "article",
+          "citedBy": 87,
+          "venue": "Proceedings of the ACM on Human-Computer Interaction",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4387328591",
+          "abstractChars": 148
+        },
+        {
+          "title": "Trust Adaptive Provenance Watermarking for Synthetic News Broadcasting",
+          "year": 2026,
+          "doi": "https://doi.org/10.68012/beam.v2i1.265",
+          "type": "article",
+          "citedBy": 0,
+          "venue": "Bridging of Emerging AI and Media Broadcasting (BEAM)",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W7225855198",
+          "abstractChars": 142
+        },
+        {
+          "title": "AMP: authentication of media via provenance",
+          "year": 2021,
+          "doi": "https://doi.org/10.1145/3458305.3459599",
+          "type": "conference-paper",
+          "citedBy": 46,
+          "venue": "ACM Multimedia Systems Conference (MMSys)",
+          "openAccess": "bronze",
+          "openAlexId": "https://openalex.org/W3179962773",
+          "abstractChars": 161
+        },
+        {
+          "title": "Content Authenticity and Watermarking Techniques for Generative Media",
+          "year": 2025,
+          "doi": null,
+          "type": "article",
+          "citedBy": 0,
+          "venue": "Journal of Generative Intelligence E: 3117-6429 P: 3117-6437",
+          "openAccess": "diamond",
+          "openAlexId": "https://openalex.org/W7220048474",
+          "abstractChars": 182
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "content credentials C2PA deepfake",
+      "url": "https://api.openalex.org/works?search=content+credentials+C2PA+deepfake&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 498,
+      "hits": [
+        {
+          "title": "Blockchain + AI in Combating Deepfake Content Circulation",
+          "year": 2024,
+          "doi": "https://doi.org/10.63345/sjaibt.v1.i2.102",
+          "type": "article",
+          "citedBy": 2,
+          "venue": "Scientific Journal of Artificial Intelligence and Blockchain Technologies",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4415530201",
+          "abstractChars": 200
+        },
+        {
+          "title": "Generative AI and deepfakes: a human rights approach to tackling harmful content",
+          "year": 2024,
+          "doi": "https://doi.org/10.1080/13600869.2024.2324540",
+          "type": "article",
+          "citedBy": 271,
+          "venue": "International Review of Law Computers & Technology",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4393308240",
+          "abstractChars": 150
+        },
+        {
+          "title": "C2PA and eIDAS 2.0 - a Reference Framework for Content Verification and Protection in the EU",
+          "year": 2026,
+          "doi": null,
+          "type": "conference-paper",
+          "citedBy": 1,
+          "venue": "CEUR Workshop Proceedings",
+          "openAccess": "diamond",
+          "openAlexId": "https://openalex.org/W7239700423",
+          "abstractChars": 71
+        },
+        {
+          "title": "Proposing CITRA-Based Design Ethics Guidelines for Deepfakes: A Comparative Analysis of the United States, European Union, and Japan",
+          "year": 2025,
+          "doi": "https://doi.org/10.30693/smj.2025.14.9.63",
+          "type": "article",
+          "citedBy": 0,
+          "venue": "Korean Institute of Smart Media",
+          "openAccess": "closed",
+          "openAlexId": "https://openalex.org/W4415065293",
+          "abstractChars": 112
+        },
+        {
+          "title": "Deepfake detection in generative AI: A legal framework proposal to protect human rights",
+          "year": 2025,
+          "doi": "https://doi.org/10.1016/j.clsr.2025.106162",
+          "type": "article",
+          "citedBy": 90,
+          "venue": "Computer law & security review",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4411535300",
+          "abstractChars": 160
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "selective classification abstention deepfake",
+      "url": "https://api.openalex.org/works?search=selective+classification+abstention+deepfake&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 151,
+      "hits": [
+        {
+          "title": "Selective Omniprediction and Fair Abstention",
+          "year": 2025,
+          "doi": "https://doi.org/10.52202/085713-1316",
+          "type": "conference-paper",
+          "citedBy": 9,
+          "venue": "neural information processing systems",
+          "openAccess": "diamond",
+          "openAlexId": "https://openalex.org/W7196929718",
+          "abstractChars": 131
+        },
+        {
+          "title": "Selective omniprediction and fair abstention",
+          "year": 2025,
+          "doi": null,
+          "type": "conference-paper",
+          "citedBy": 0,
+          "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7235812408",
+          "abstractChars": 132
+        },
+        {
+          "title": "Do (Microtargeted) Deepfakes Have Real Effects on Political Attitudes?",
+          "year": 2020,
+          "doi": "https://doi.org/10.1177/1940161220944364",
+          "type": "article",
+          "citedBy": 422,
+          "venue": "The International Journal of Press/Politics",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4248879889",
+          "abstractChars": 95
+        },
+        {
+          "title": "Overcoming Common Flaws in the Evaluation of Selective Classification Systems",
+          "year": 2024,
+          "doi": "https://doi.org/10.52202/079017-0076",
+          "type": "conference-paper",
+          "citedBy": 119,
+          "venue": "neural information processing systems",
+          "openAccess": "diamond",
+          "openAlexId": "https://openalex.org/W4415799134",
+          "abstractChars": 114
+        },
+        {
+          "title": "A Review of Tools and Technologies to Combat Deepfakes",
+          "year": 2026,
+          "doi": "https://doi.org/10.3390/info17040347",
+          "type": "review",
+          "citedBy": 8,
+          "venue": "Information",
+          "openAccess": "gold",
+          "openAlexId": "https://openalex.org/W7149940992",
+          "abstractChars": 151
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "security log analysis alert triage false positive",
+      "url": "https://api.openalex.org/works?search=security+log+analysis+alert+triage+false+positive&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 7355,
+      "hits": [
+        {
+          "title": "LLM Assistants for Security Operations: A Review of Alert Triage, Log Analysis, and Incident Response Challenges",
+          "year": 2026,
+          "doi": "https://doi.org/10.5281/zenodo.25379360",
+          "type": "preprint",
+          "citedBy": 0,
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7252878052",
+          "abstractChars": 130
+        },
+        {
+          "title": "CORTEX: Collaborative LLM Agents for High-Stakes Alert Triage",
+          "year": 2025,
+          "doi": "https://doi.org/10.48550/arxiv.2510.00311",
+          "type": "preprint",
+          "citedBy": 61,
+          "venue": "arXiv",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W4414806448",
+          "abstractChars": 129
+        },
+        {
+          "title": "NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage",
+          "year": 2019,
+          "doi": "https://doi.org/10.14722/ndss.2019.23349",
+          "type": "conference-paper",
+          "citedBy": 647,
+          "venue": "Network and Distributed System Security Symposium",
+          "openAccess": "bronze",
+          "openAlexId": "https://openalex.org/W2947745012",
+          "abstractChars": 172
+        },
+        {
+          "title": "Automation of Log Collection and Incident Triage for Security Operations: A Review",
+          "year": 2019,
+          "doi": "https://doi.org/10.64388/irev3i5-1722629",
+          "type": "article",
+          "citedBy": 22,
+          "venue": "Iconic Research and Engineering Journals",
+          "openAccess": "bronze",
+          "openAlexId": "https://openalex.org/W7212001943",
+          "abstractChars": 162
+        },
+        {
+          "title": "Alert or Noise? Reducing False Positives with ActiveBehavioral Analysis for Cloud Security",
+          "year": 2026,
+          "doi": "https://doi.org/10.1145/3797823.3797850",
+          "type": "article",
+          "citedBy": 2,
+          "venue": "ACM SIGMETRICS Performance Evaluation Review",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7147501165",
+          "abstractChars": 150
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "evidence grounded explanation forensic",
+      "url": "https://api.openalex.org/works?search=evidence+grounded+explanation+forensic&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 58834,
+      "hits": [
+        {
+          "title": "EviForensics: Do Forensic Reasoners Check the Image? Evidence-Grounded Detection, Localization, and Explanation",
+          "year": 2026,
+          "doi": "https://doi.org/10.48550/arxiv.2612.26038",
+          "type": "preprint",
+          "citedBy": 0,
+          "venue": "arXiv",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7252632812",
+          "abstractChars": 194
+        },
+        {
+          "title": "GRIDEX: Region-Grounded Forensic Explanations for Vocoder-Based Synthetic Speech",
+          "year": 2026,
+          "doi": "https://doi.org/10.48550/arxiv.2606.18738",
+          "type": "preprint",
+          "citedBy": 0,
+          "venue": "arXiv",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7165198535",
+          "abstractChars": 154
+        },
+        {
+          "title": "FORGE: Forensic Reasoning with Grounded Evidence",
+          "year": 2026,
+          "doi": "https://doi.org/10.18653/2026.findings-emnlp.2054",
+          "type": "conference-paper",
+          "citedBy": 22,
+          "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4417408784",
+          "abstractChars": 176
+        },
+        {
+          "title": "Evidence-Guided Detection, Localization and Explanation for Text-Centric Image Forensics",
+          "year": 2026,
+          "doi": "https://doi.org/10.1145/3767308.3837699",
+          "type": "conference-paper",
+          "citedBy": 2,
+          "venue": "ACM International Conference on Multimedia (ACM MM)",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W7207701630",
+          "abstractChars": 133
+        },
+        {
+          "title": "FREM: An Evidence-Grounded Conceptual Model for Forensic Readiness in Software Systems",
+          "year": 2026,
+          "doi": "https://doi.org/10.5281/zenodo.25106298",
+          "type": "preprint",
+          "citedBy": 1,
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7250367022",
+          "abstractChars": 186
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "on-device deepfake detection browser",
+      "url": "https://api.openalex.org/works?search=on-device+deepfake+detection+browser&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 2074,
+      "hits": [
+        {
+          "title": "Towards Deepfake Detection for Everyone: A Lightweight Deepfake Detection Algorithm (LiDD)",
+          "year": 2025,
+          "doi": "https://doi.org/10.1109/cai64502.2025.00293",
+          "type": "conference-paper",
+          "citedBy": 2,
+          "venue": "IEEE Conference on Artificial Intelligence (CAI)",
+          "openAccess": "closed",
+          "openAlexId": "https://openalex.org/W4412082197",
+          "abstractChars": 125
+        },
+        {
+          "title": "Detecting Audio Deepfakes on the Edge: Lightweight SSL-Based Detection in a Browser Plugin",
+          "year": 2025,
+          "doi": "https://doi.org/10.1109/sped67700.2025.11252312",
+          "type": "conference-paper",
+          "citedBy": 1,
+          "venue": "International Conference on Speech Technology and Human-Computer Dialogue (SpeD)",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W4416771697",
+          "abstractChars": 103
+        },
+        {
+          "title": "Deepfakes generation and detection: state-of-the-art, open challenges, countermeasures, and way forward",
+          "year": 2022,
+          "doi": "https://doi.org/10.1007/s10489-022-03766-z",
+          "type": "article",
+          "citedBy": 928,
+          "venue": "Applied Intelligence",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W3135809943",
+          "abstractChars": 0
+        },
+        {
+          "title": "Human Performance in Deepfake Detection: A Systematic Review",
+          "year": 2025,
+          "doi": "https://doi.org/10.1155/hbe2/1833228",
+          "type": "review",
+          "citedBy": 63,
+          "venue": "Human Behavior and Emerging Technologies",
+          "openAccess": "gold",
+          "openAlexId": "https://openalex.org/W4412881967",
+          "abstractChars": 164
+        },
+        {
+          "title": "Deepfakes: current and future trends",
+          "year": 2024,
+          "doi": "https://doi.org/10.1007/s10462-023-10679-x",
+          "type": "article",
+          "citedBy": 245,
+          "venue": "Artificial Intelligence Review",
+          "openAccess": "hybrid",
+          "openAlexId": "https://openalex.org/W4391931465",
+          "abstractChars": 130
+        }
+      ]
+    },
+    {
+      "database": "OpenAlex",
+      "query": "composite score digital trust evidence",
+      "url": "https://api.openalex.org/works?search=composite+score+digital+trust+evidence&per-page=5&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Ctype%2Copen_access%2Cprimary_location%2Cabstract_inverted_index",
+      "count": 95730,
+      "hits": [
+        {
+          "title": "Trust in AI Chatbots and Perceived Consumer Protection in Digital Commerce: Evidence from Bangladesh",
+          "year": 2026,
+          "doi": "https://doi.org/10.64907/xkmf.v6i4.amr.1",
+          "type": "article",
+          "citedBy": 0,
+          "venue": "Asian Microeconomic Review",
+          "openAccess": "bronze",
+          "openAlexId": "https://openalex.org/W7223062204",
+          "abstractChars": 201
+        },
+        {
+          "title": "Privacy Concerns, Perceived Privacy Control, and Trust in Google Digital Services: Evidence on Continued Use Intention among Young Users in Bangladesh",
+          "year": 2026,
+          "doi": "https://doi.org/10.20944/preprints202610.2157.v1",
+          "type": "preprint",
+          "citedBy": 0,
+          "venue": "Preprints.org",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7223184547",
+          "abstractChars": 179
+        },
+        {
+          "title": "PERCEIVED SAFEGUARDS AND DIGITAL BANKING CONTINUANCE THROUGH TRUST AND SATISFACTION",
+          "year": 2026,
+          "doi": "https://doi.org/10.62441/actainnovations.vi.2633",
+          "type": "article",
+          "citedBy": 0,
+          "venue": "Acta Innovations",
+          "openAccess": "diamond",
+          "openAlexId": "https://openalex.org/W7224228779",
+          "abstractChars": 147
+        },
+        {
+          "title": "Digital Trust and Consumer Adoption of AI-Enabled Services Offered by Global Technology Companies in Bangladesh: An Empirical Analysis",
+          "year": 2026,
+          "doi": "https://doi.org/10.2139/ssrn.7576519",
+          "type": "preprint",
+          "citedBy": 0,
+          "venue": "SSRN Electronic Journal",
+          "openAccess": "green",
+          "openAlexId": "https://openalex.org/W7221165493",
+          "abstractChars": 0
+        },
+        {
+          "title": "Predictive digital twin driven trust model for cloud service providers with Fuzzy inferred trust score calculation",
+          "year": 2024,
+          "doi": "https://doi.org/10.1186/s13677-024-00694-w",
+          "type": "article",
+          "citedBy": 26,
+          "venue": "Journal of Cloud Computing Advances Systems and Applications",
+          "openAccess": "gold",
+          "openAlexId": "https://openalex.org/W4401759820",
+          "abstractChars": 122
+        }
+      ]
+    }
+  ],
+  "arxiv": [
+    {
+      "database": "arXiv",
+      "query": "all:\"deepfake\" AND all:\"provenance\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22deepfake%22+AND+all%3A%22provenance%22&start=0&max_results=5",
+      "count": 49,
+      "hits": [
+        {
+          "title": "FakeTagger: Robust Safeguards against DeepFake Dissemination via Provenance Tracking",
+          "id": "http://arxiv.org/abs/2009.09869v3",
+          "published": "2020-09-21T13:41:24Z",
+          "updated": "2021-09-26T11:45:47Z",
+          "summary": "In recent years, DeepFake is becoming a common threat to our society, due to the remarkable progress of generative adversarial networks (GAN) in image synthesis. Unfortunately, existing studies that propose various approaches, in fighting against DeepFake and determining if the facial image is real or fake, is still at an early stage. Obviously, the current DeepFake detection method struggles to catch the rapid progress of GANs, especially in the adversarial scenarios where attackers can evade t"
+        },
+        {
+          "title": "SEED: A Large-Scale Benchmark for Provenance Tracing in Sequential Deepfake Facial Edits",
+          "id": "http://arxiv.org/abs/2604.10522v1",
+          "published": "2026-04-12T08:27:17Z",
+          "updated": "2026-04-12T08:27:17Z",
+          "summary": "Deepfake content on social networks is increasingly produced through multiple \\emph{sequential} edits to biometric data such as facial imagery. Consequently, the final appearance of an image often reflects a latent chain of operations rather than a single manipulation. Recovering these editing histories is essential for visual provenance analysis, misinformation auditing, and forensic or platform moderation workflows that must trace the origin and evolution of AI-generated media. However, existi"
+        },
+        {
+          "title": "Are Watermarks Bugs for Deepfake Detectors? Rethinking Proactive Forensics",
+          "id": "http://arxiv.org/abs/2404.17867v1",
+          "published": "2024-04-27T11:20:49Z",
+          "updated": "2024-04-27T11:20:49Z",
+          "summary": "AI-generated content has accelerated the topic of media synthesis, particularly Deepfake, which can manipulate our portraits for positive or malicious purposes. Before releasing these threatening face images, one promising forensics solution is the injection of robust watermarks to track their own provenance. However, we argue that current watermarking models, originally devised for genuine images, may harm the deployed Deepfake detectors when directly applied to forged images, since the waterma"
+        },
+        {
+          "title": "Phoneme-Level Analysis for Person-of-Interest Speech Deepfake Detection",
+          "id": "http://arxiv.org/abs/2507.08626v1",
+          "published": "2025-07-11T14:27:57Z",
+          "updated": "2025-07-11T14:27:57Z",
+          "summary": "Recent advances in generative AI have made the creation of speech deepfakes widely accessible, posing serious challenges to digital trust. To counter this, various speech deepfake detection strategies have been proposed, including Person-of-Interest (POI) approaches, which focus on identifying impersonations of specific individuals by modeling and analyzing their unique vocal traits. Despite their excellent performance, the existing methods offer limited granularity and lack interpretability. In"
+        },
+        {
+          "title": "SAiW: Source-Attributable Invisible Watermarking for Proactive Deepfake Defense",
+          "id": "http://arxiv.org/abs/2603.23178v1",
+          "published": "2026-03-24T13:26:52Z",
+          "updated": "2026-03-24T13:26:52Z",
+          "summary": "Deepfakes generated by modern generative models pose a serious threat to information integrity, digital identity, and public trust. Existing detection methods are largely reactive, attempting to identify manipulations after they occur and often failing to generalize across evolving generation techniques. This motivates the need for proactive mechanisms that secure media authenticity at the time of creation. In this work, we introduce SAiW, a Source-Attributed Invisible watermarking Framework for"
+        }
+      ]
+    },
+    {
+      "database": "arXiv",
+      "query": "all:\"deepfake\" AND all:\"selective classification\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22deepfake%22+AND+all%3A%22selective+classification%22&start=0&max_results=5",
+      "count": 0,
+      "hits": []
+    },
+    {
+      "database": "arXiv",
+      "query": "all:\"forensic\" AND all:\"evidence\" AND all:\"explanation\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22forensic%22+AND+all%3A%22evidence%22+AND+all%3A%22explanation%22&start=0&max_results=5",
+      "count": 47,
+      "hits": [
+        {
+          "title": "Evidence-Guided Detection, Localization and Explanation for Text-Centric Image Forensics",
+          "id": "http://arxiv.org/abs/2609.02097v1",
+          "published": "2026-09-02T04:37:32Z",
+          "updated": "2026-09-02T04:37:32Z",
+          "summary": "The rapid progress of AIGC has made text-centric image manipulation increasingly accessible, creating new forensic challenges that require not only authenticity detection but also spatial grounding and evidence-based explanation. This paper presents our solution to the GenText-Forensics Challenge at ACM Multimedia 2026. We propose an evidence-guided detector-localizer-reasoner system, where an image-level detector provides a global authenticity prior, a dedicated localizer extracts tampered regi"
+        },
+        {
+          "title": "GRIDEX: Region-Grounded Forensic Explanations for Vocoder-Based Synthetic Speech",
+          "id": "http://arxiv.org/abs/2606.18738v2",
+          "published": "2026-06-17T06:32:15Z",
+          "updated": "2026-11-10T10:22:21Z",
+          "summary": "The advancement of speech generation technologies has made artificial speech increasingly realistic. Although modern classifiers achieve high accuracy in deepfake detection, they do not indicate where spoof cues appear in the spectrogram and what they imply acoustically, limiting their usefulness in forensic settings. Manual analysis of full spectrograms is resource-intensive, so evidence should narrow attention to the most diagnostic regions. Moreover, existing explainability methods have limit"
+        },
+        {
+          "title": "REVEAL: Reasoning-Enhanced Forensic Evidence Analysis for Explainable AI-Generated Image Detection",
+          "id": "http://arxiv.org/abs/2511.23158v2",
+          "published": "2025-11-28T13:11:08Z",
+          "updated": "2026-04-08T07:23:49Z",
+          "summary": "The rapid progress of visual generative models has made AI-generated images increasingly difficult to distinguish from authentic ones, posing growing risks to social trust and information integrity. This motivates detectors that are not only accurate but also forensically explainable. While recent multimodal approaches improve interpretability, many rely on post-hoc rationalizations or coarse visual cues, without constructing verifiable chains of evidence, thus often leading to poor generalizati"
+        },
+        {
+          "title": "Evidence-Grounded Forensic Reasoning for Detecting and Grounding Multi-Modal Media Manipulation",
+          "id": "http://arxiv.org/abs/2608.08009v1",
+          "published": "2026-08-08T08:41:26Z",
+          "updated": "2026-08-08T08:41:26Z",
+          "summary": "Fake news increasingly relies on cross-modal image-text forgeries, making transparent and verifiable reasoning chains an urgent need for Detecting and Grounding Multi-Modal Media Manipulation (DGM4). Existing methods produce black-box detection results without any decision rationale, limiting their reliability in forensic practice. Multi-modal Large Language Models (MLLMs) offer a natural path toward explainability, but applying them to DGM4 raises two difficulties. First, models tend to generat"
+        },
+        {
+          "title": "Trustworthy Image Authentication using Forensic Knowledge Graphs",
+          "id": "http://arxiv.org/abs/2606.23917v1",
+          "published": "2026-06-22T20:29:21Z",
+          "updated": "2026-06-22T20:29:21Z",
+          "summary": "Advances in generative AI have made image falsification highly realistic, demanding trustworthy authentication systems. Existing forensic detectors can target certain forgery types but lack interpretability, while vision-language models (VLMs) provide explanations but cannot exploit forensic traces for reliable detection. We propose Forensic Knowledge Graphs (FKGs), a unified framework that integrates forensic evidence extraction, structured reasoning, and human-interpretable explanation. Our FK"
+        }
+      ]
+    },
+    {
+      "database": "arXiv",
+      "query": "all:\"security alerts\" AND all:\"false positives\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22security+alerts%22+AND+all%3A%22false+positives%22&start=0&max_results=5",
+      "count": 5,
+      "hits": [
+        {
+          "title": "Precision over Noise: Tailoring S3 Public Access Detection to Reduce False Positives in Cloud Security Platforms",
+          "id": "http://arxiv.org/abs/2508.14402v1",
+          "published": "2025-08-20T03:55:19Z",
+          "updated": "2025-08-20T03:55:19Z",
+          "summary": "Excessive and spurious alert generation by cloud security solutions is a root cause of analyst fatigue and operational inefficiencies. In this study, the long-standing issue of false positives from publicly accessible alerts in Amazon S3, as generated by a licensed cloud-native security solution, is examined. In a simulated production test environment, which consisted of over 1,000 Amazon S3 buckets with diverse access configurations, it was discovered that over 80\\% of the alerts generated by d"
+        },
+        {
+          "title": "STRAL: What Adaptation Gains, Loses, and Costs in SOC Alert Screening",
+          "id": "http://arxiv.org/abs/2605.22324v2",
+          "published": "2026-05-21T11:11:39Z",
+          "updated": "2026-10-18T09:14:54Z",
+          "summary": "Security-alert screening must balance false-alert burden against missed important events, yet adaptation can change which events are detected. We investigate this trade-off using STRAL, a score-triggered active-learning controller combining ADWIN monitoring, selective label acquisition, and bounded model updates, with an optional historical validation Guard. Across four chronological alert-stream settings, we compare adaptive screening with a fixed, non-adapting baseline (Frozen), measuring reca"
+        },
+        {
+          "title": "AlertBERT: A noise-robust alert grouping framework for simultaneous cyber attacks",
+          "id": "http://arxiv.org/abs/2602.06534v1",
+          "published": "2026-02-06T09:39:47Z",
+          "updated": "2026-02-06T09:39:47Z",
+          "summary": "Automated detection of cyber attacks is a critical capability to counteract the growing volume and sophistication of cyber attacks. However, the high numbers of security alerts issued by intrusion detection systems lead to alert fatigue among analysts working in security operations centres (SOC), which in turn causes slow reaction time and incorrect decision making. Alert grouping, which refers to clustering of security alerts according to their underlying causes, can significantly reduce the nu"
+        },
+        {
+          "title": "ContextBuddy: AI-Enhanced Contextual Insights for Security Alert Investigation (Applied to Intrusion Detection)",
+          "id": "http://arxiv.org/abs/2506.09365v1",
+          "published": "2025-06-11T03:24:18Z",
+          "updated": "2025-06-11T03:24:18Z",
+          "summary": "Modern Security Operations Centres (SOCs) integrate diverse tools, such as SIEM, IDS, and XDR systems, offering rich contextual data, including alert enrichments, flow features, and similar case histories. Yet, analysts must still manually determine which of these contextual cues are most relevant when validating specific alerts. We introduce ContextBuddy, an AI assistant that learns from analysts' prior investigations to help them identify the most relevant context for new alerts. Rather than p"
+        },
+        {
+          "title": "Advancing Autonomous Incident Response: Leveraging LLMs and Cyber Threat Intelligence",
+          "id": "http://arxiv.org/abs/2508.10677v1",
+          "published": "2025-08-14T14:20:34Z",
+          "updated": "2025-08-14T14:20:34Z",
+          "summary": "Effective incident response (IR) is critical for mitigating cyber threats, yet security teams are overwhelmed by alert fatigue, high false-positive rates, and the vast volume of unstructured Cyber Threat Intelligence (CTI) documents. While CTI holds immense potential for enriching security operations, its extensive and fragmented nature makes manual analysis time-consuming and resource-intensive. To bridge this gap, we introduce a novel Retrieval-Augmented Generation (RAG)-based framework that l"
+        }
+      ]
+    },
+    {
+      "database": "arXiv",
+      "query": "all:\"content credentials\"",
+      "url": "http://export.arxiv.org/api/query?search_query=all%3A%22content+credentials%22&start=0&max_results=5",
+      "count": 5,
+      "hits": [
+        {
+          "title": "Human-AI Collaboration Mechanism Study on AIGC Assisted Image Production for Special Coverage",
+          "id": "http://arxiv.org/abs/2512.13739v1",
+          "published": "2025-12-14T16:05:14Z",
+          "updated": "2025-12-14T16:05:14Z",
+          "summary": "Artificial Intelligence Generated Content (AIGC) assisting image production triggers controversy in journalism while attracting attention from media agencies. Key issues involve misinformation, authenticity, semantic fidelity, and interpretability. Most AIGC tools are opaque \"black boxes,\" hindering the dual demands of content accuracy and semantic alignment and creating ethical, sociotechnical, and trust dilemmas. This paper explores pathways for controllable image production in journalism's sp"
+        },
+        {
+          "title": "GPT-Image-2 in the Wild: A Twitter Dataset of Self-Reported AI-Generated Images from the First Week of Deployment",
+          "id": "http://arxiv.org/abs/2604.25370v3",
+          "published": "2026-04-28T08:35:51Z",
+          "updated": "2026-10-25T01:57:08Z",
+          "summary": "The release of GPT-image-2 by OpenAI marks a watershed moment in AI-generated imagery: the boundary between photographic reality and synthetic content has never been more difficult to discern. We introduce the GPT-Image-2 Twitter Dataset, the first published dataset of GPT-image-2 generated images, sourced from publicly available Twitter/X posts in the immediate aftermath of the model's April 21, 2026 release. Leveraging the Twitter API v2 and a multi-stage curation pipeline spanning multilingua"
+        },
+        {
+          "title": "Enhanced image forensics through partial C2PA-based provenance information",
+          "id": "http://arxiv.org/abs/2610.38639v1",
+          "published": "2026-10-28T10:53:05Z",
+          "updated": "2026-10-28T10:53:05Z",
+          "summary": "Cryptographically verifiable C2PA-based Content Credentials (CCs) can be attached to freshly acquired or generated digital images but also to already existing ones with no previous provenance information, for instance after processing through trusted C2PA-enabled software tools. The latter case leads to images with so-called partial CCs, which capture only the last operations applied, while prior provenance remains unknown and can be investigated through signal forensics. This paper addresses th"
+        },
+        {
+          "title": "Can You Trust What You See? Human and AI Detection of Synthetic Legal Evidence",
+          "id": "http://arxiv.org/abs/2606.07613v1",
+          "published": "2026-05-29T16:47:14Z",
+          "updated": "2026-05-29T16:47:14Z",
+          "summary": "Visual evidence has long been treated as a reliable form of legal proof, but advances in artificial intelligence (AI) are undermining that assumption. This article asks how well humans and frontier multimodal large language models (MLLMs) can distinguish authentic evidentiary photographs from AI-generated counterparts in the object-centric scenarios typical of civil disputes. We built Synthetic Legal Evidence Detection (SLED-1400), a dataset of 200 authentic evidence images paired with 1,200 syn"
+        },
+        {
+          "title": "A Data-Driven Analysis of Infostealer Malware Victims",
+          "id": "http://arxiv.org/abs/2609.30070v1",
+          "published": "2026-09-24T16:27:39Z",
+          "updated": "2026-09-24T16:27:39Z",
+          "summary": "Infostealer malware infects devices worldwide and harvests their most sensitive contents: credentials, browser sessions, private keys, and access certificates. Yet its impact on victims remains difficult to study without an ethical, legal, and curated research dataset. To close this gap, we build a privacy-preserving pipeline that turns illicitly sourced infostealer logs into a reproducible research artifact, minimizing sensitive data while preserving measurement utility, and use it to construct"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "arxiv-2512.16614",
+      "title": "Don't Guess, Escalate: Towards Explainable Uncertainty-Calibrated AI Forensic Agents",
+      "url": "https://arxiv.org/abs/2512.16614",
+      "why": "Position paper proposing forensic agents that select and combine detectors with uncertainty; closest conceptual neighbour for combining heterogeneous forensic evidence."
+    },
+    {
+      "id": "sealverity",
+      "title": "SealVerity: deepfake and forgery detection with C2PA provenance and SIEM integration",
+      "url": "https://sealverity.ai/",
+      "why": "Commercial product that combines provenance, in-house detection, and SIEM integration; check whether it exposes separate verdicts or one decision."
+    },
+    {
+      "id": "devpost-deepfake-agentic",
+      "title": "deepfake-agentic-ai (Devpost project)",
+      "url": "https://devpost.com/software/deepfake-detection-1wgli6",
+      "why": "Student project with independent services, reliability ratings, and a weighted aggregator; an example of the aggregation pattern Solus refuses."
+    },
+    {
+      "id": "ijsea-1504-1006",
+      "title": "Explainable Multimodal Deepfake Detection with Blockchain-based Forensic Provenance",
+      "url": "https://doi.org/10.7753/ijsea1504.1006",
+      "why": "Peer-reviewed 2026 paper combining multimodal detection, explainable reasoning, and blockchain evidence logging; nearest technical overlap with provenance plus explanation."
+    }
+  ],
+  "caveats": [
+    "OpenAlex full-text search is broad and can return false positives; only the nearest hits are interpreted.",
+    "The search records what was found on 2026-12-19; a later search could find a closer system.",
+    "No claim of priority or exhaustive coverage is made."
+  ]
+}

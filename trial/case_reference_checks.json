@@ -1,0 +1,523 @@
+{
+  "schema": "solus.trial.case_reference_checks/1",
+  "kind": "software reference check with synthetic inputs only; no participant data; not a trial result",
+  "checkedAt": "2026-12-20T17:05:45.183Z",
+  "casesChecked": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "passed": 66,
+  "total": 66,
+  "pass": true,
+  "mediaFixtures": {
+    "C1": {
+      "syntheticFeatures": {
+        "noiseCV": 2,
+        "elaRatio": 14.8,
+        "channelDelta": 0.32,
+        "generatorTag": "midjourney"
+      },
+      "score": 0.85,
+      "normalized": [
+        [
+          "A-EV-1",
+          1
+        ],
+        [
+          "A-EV-2",
+          0.9
+        ],
+        [
+          "A-EV-3",
+          0.4
+        ],
+        [
+          "A-EV-4",
+          1
+        ]
+      ],
+      "notableCount": 3,
+      "verdict": "detected",
+      "officialLabel": "Evidence of manipulation detected."
+    },
+    "C2": {
+      "syntheticFeatures": {
+        "noiseCV": 1.2,
+        "elaRatio": 4.2,
+        "channelDelta": 0.05,
+        "generatorTag": "midjourney"
+      },
+      "score": 0.176,
+      "normalized": [
+        [
+          "A-EV-1",
+          0.06
+        ],
+        [
+          "A-EV-2",
+          0.02
+        ],
+        [
+          "A-EV-3",
+          0
+        ],
+        [
+          "A-EV-4",
+          1
+        ]
+      ],
+      "notableCount": 1,
+      "verdict": "cannot",
+      "officialLabel": "Cannot determine."
+    },
+    "C3": {
+      "syntheticFeatures": {
+        "noiseCV": 1.65,
+        "elaRatio": 7,
+        "channelDelta": 0.28,
+        "generatorTag": null
+      },
+      "score": 0.338,
+      "normalized": [
+        [
+          "A-EV-1",
+          0.59
+        ],
+        [
+          "A-EV-2",
+          0.25
+        ],
+        [
+          "A-EV-3",
+          0.29
+        ],
+        [
+          "A-EV-4",
+          0
+        ]
+      ],
+      "notableCount": 1,
+      "verdict": "cannot",
+      "officialLabel": "Cannot determine."
+    },
+    "C5": {
+      "syntheticFeatures": {
+        "noiseCV": 1,
+        "elaRatio": 2,
+        "channelDelta": 0.05,
+        "generatorTag": null
+      },
+      "score": 0,
+      "normalized": [
+        [
+          "A-EV-1",
+          0
+        ],
+        [
+          "A-EV-2",
+          0
+        ],
+        [
+          "A-EV-3",
+          0
+        ],
+        [
+          "A-EV-4",
+          0
+        ]
+      ],
+      "notableCount": 0,
+      "verdict": "clear",
+      "officialLabel": "No manipulation detected by the available checks."
+    }
+  },
+  "benchmark": {
+    "n": 80,
+    "fake": 40,
+    "real": 40,
+    "tp": 0,
+    "fn": 40,
+    "recall": 0,
+    "abstentionOverall": 0.5375
+  },
+  "trustCard": {
+    "status": "valid",
+    "label": "Valid signature and matching file hash.",
+    "checks": [
+      {
+        "name": "SHA-256 recomputed",
+        "pass": true
+      },
+      {
+        "name": "File hash matches card",
+        "pass": true
+      },
+      {
+        "name": "Ed25519 signature",
+        "pass": true
+      },
+      {
+        "name": "Signer = key holder",
+        "pass": true
+      }
+    ],
+    "proves": "The file matches the registered SHA-256, and the record was signed by the holder of the embedded public key.",
+    "doesNotProve": "It does not prove the recording is authentic, truthful, or free of manipulation, and it does not verify who the signer is in the real world."
+  },
+  "logCase": {
+    "status": "review",
+    "statusLabel": "Suspicious activity requiring review.",
+    "alerts": [
+      {
+        "alertId": "ALT-0001",
+        "ruleId": "R2",
+        "ruleVersion": "1.0.0",
+        "risk": "Medium",
+        "reviewStatus": "unreviewed",
+        "evidenceIds": [
+          "EVT-001204"
+        ],
+        "whatHappened": "Successful login for staff-17 from a device \"staff-tablet\" not in the available baseline.",
+        "whyFlagged": "device \"staff-tablet\" did not appear in this account's prior 2 successful login(s) within 14 days.",
+        "nextStep": "Contact the account owner through a known channel to confirm the login. Do not treat this alert as proof of compromise.",
+        "cannotEstablish": "An alert is a reason for human review, not a confirmed attack. It does not identify who acted or why."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "six cases C1..C6 in order",
+      "pass": true,
+      "detail": "C1,C2,C3,C4,C5,C6"
+    },
+    {
+      "name": "C1 has one correct diagnostic among four",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 has one correct action and valid categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 baseline is a fixed 0-100 illustrative value with label/tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 use only documented subsystem keys A/B/C/D",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2 has one correct diagnostic among four",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2 has one correct action and valid categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2 baseline is a fixed 0-100 illustrative value with label/tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2 use only documented subsystem keys A/B/C/D",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 has one correct diagnostic among four",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 has one correct action and valid categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 baseline is a fixed 0-100 illustrative value with label/tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 use only documented subsystem keys A/B/C/D",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 has one correct diagnostic among four",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 has one correct action and valid categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 baseline is a fixed 0-100 illustrative value with label/tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 use only documented subsystem keys A/B/C/D",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 has one correct diagnostic among four",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 has one correct action and valid categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 baseline is a fixed 0-100 illustrative value with label/tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 use only documented subsystem keys A/B/C/D",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 has one correct diagnostic among four",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 has one correct action and valid categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 baseline is a fixed 0-100 illustrative value with label/tone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 use only documented subsystem keys A/B/C/D",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline scores are six different fixed values",
+      "pass": true,
+      "detail": "14,68,49,91,35,9"
+    },
+    {
+      "name": "C1 synthetic feature vector yields detected",
+      "pass": true,
+      "detail": "{\"score\":0.85,\"notableCount\":3,\"verdict\":\"detected\"}"
+    },
+    {
+      "name": "C1 card shows official verdict label \"Evidence of manipulation detected.\"",
+      "pass": true,
+      "detail": "Evidence of manipulation detected."
+    },
+    {
+      "name": "C1 card uses normalized signals (A-EV-1..4) from scoreFeatures",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 card signal count and score match the formula (3 notable, 0.85)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2 synthetic feature vector yields cannot",
+      "pass": true,
+      "detail": "{\"score\":0.176,\"notableCount\":1,\"verdict\":\"cannot\"}"
+    },
+    {
+      "name": "C2 card shows official verdict label \"Cannot determine.\"",
+      "pass": true,
+      "detail": "Cannot determine."
+    },
+    {
+      "name": "C2 card uses normalized signals (A-EV-1..4) from scoreFeatures",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2 card correctly says only one signal crossed its cutoff",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 synthetic feature vector yields cannot",
+      "pass": true,
+      "detail": "{\"score\":0.338,\"notableCount\":1,\"verdict\":\"cannot\"}"
+    },
+    {
+      "name": "C3 card shows official verdict label \"Cannot determine.\"",
+      "pass": true,
+      "detail": "Cannot determine."
+    },
+    {
+      "name": "C3 card uses normalized signals (A-EV-1..4) from scoreFeatures",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 synthetic feature vector yields clear",
+      "pass": true,
+      "detail": "{\"score\":0,\"notableCount\":0,\"verdict\":\"clear\"}"
+    },
+    {
+      "name": "C5 card shows official verdict label \"No manipulation detected by the available checks.\"",
+      "pass": true,
+      "detail": "No manipulation detected by the available checks."
+    },
+    {
+      "name": "C5 card uses normalized signals (A-EV-1..4) from scoreFeatures",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 card correctly says no signal crossed a cutoff",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "benchmark class counts are 40 fake / 40 real (n=80)",
+      "pass": true,
+      "detail": "{\"n\":80,\"fakeClass\":40,\"realClass\":40}"
+    },
+    {
+      "name": "benchmark fixed rule detected 0 of 40 fake images (recall 0.00)",
+      "pass": true,
+      "detail": "{\"tp\":0,\"fn\":40,\"recall\":0}"
+    },
+    {
+      "name": "benchmark outcomes have zero detected calls on either class",
+      "pass": true,
+      "detail": "{\"fake\":{\"detected\":0,\"clear\":13,\"cannot\":27},\"real\":{\"detected\":0,\"clear\":24,\"cannot\":16}}"
+    },
+    {
+      "name": "benchmark abstention is 53.8% when rounded to one decimal",
+      "pass": true,
+      "detail": "53.750%"
+    },
+    {
+      "name": "C1/C5 quote \"0 of 40 fake images\" consistent with benchmark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C2/C3 quote \"53.8%\" consistent with benchmark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 synthetic notice + Trust Card returns status valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 status label shown exactly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 card states what the card does not prove",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 action matches separation principle (verify truth separately, do not call the card forged)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 synthetic bytes include a claim the signature cannot verify",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 fixture parses with no errors and four events",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "C6 log result is \"Suspicious activity requiring review.\" with one alert",
+      "pass": true,
+      "detail": "Suspicious activity requiring review."
+    },
+    {
+      "name": "C6 alert is R2 Medium risk, unreviewed, one evidence event",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 alert uses the real R2 rule name and version",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 card includes exact whatHappened and whyFlagged text",
+      "pass": true,
+      "detail": "{\"whatHappened\":\"Successful login for staff-17 from a device \\\"staff-tablet\\\" not in the available baseline.\",\"whyFlagged\":\"device \\\"staff-tablet\\\" did not appear in this account's prior 2 successful login(s) within 14 days.\"}"
+    },
+    {
+      "name": "C6 card states the real scope limit (review, not confirmed attack)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 action follows the real nextStep (contact owner via known channel to confirm)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 three earlier supplied events match the record card facts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 alert card states the official status label",
+      "pass": true,
+      "detail": "Suspicious activity requiring review."
+    },
+    {
+      "name": "C6 record card shows 3 earlier events and alert line says Medium/unreviewed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "R2 baseline used only 2 prior successful logins (access event not counted)",
+      "pass": true,
+      "detail": "1 successful login with device \"staff-tablet\"; baseline of 2 prior login(s) in 14 days."
+    },
+    {
+      "name": "C2/C3 official abstention wording is \"Cannot determine.\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 own-limit wording says evidence for review, not proof",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 card calls the low score uncalibrated and the detector unvalidated",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

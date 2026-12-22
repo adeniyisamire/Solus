@@ -1,0 +1,1641 @@
+{
+  "schema": "solus.media_benchmark/1",
+  "measuredAt": "2026-12-19T02:04:43.875Z",
+  "dataSource": "EXTERNAL PUBLIC DATASET (face images)",
+  "tag": "ACTUAL — measured on an external public dataset; not synthetic generation by this team",
+  "modelVersion": "signal-check/0.1.0-prototype",
+  "pipeline": "assets/js/media.js analyzeImageFile() executed unchanged in headless Chrome; thresholds fixed a priori, not tuned on this set",
+  "codeSha256": {
+    "assets/js/media.js": "71b4556b8a8c8fed2126ecd09324e2434ad4b52ed1986c1f865fe8162cd8f9be"
+  },
+  "runtime": {
+    "node": "v26.15.1",
+    "browser": "Chrome/159.0.8154.108",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "os": "win32 10.0.26300",
+    "arch": "x64",
+    "host": "SamuelAdeniyi"
+  },
+  "dataset": {
+    "name": "ts0pwo/20K_real_and_deepfake_images",
+    "url": "https://huggingface.co/datasets/ts0pwo/20K_real_and_deepfake_images",
+    "revision": "4939e63b0c3ba595eaa11c35ac33a50ac01646e0",
+    "licenseNote": "No license is declared on the dataset card. Images are not redistributed; they are downloaded only into a local cache excluded from the site. Used for non-commercial research evaluation; verify terms before any redistribution.",
+    "samplingRule": "List fake/ and real/ in path-sorted order; take the first 40 per label whose decoded width and height are >= 256px. No cherry-picking; all kept images are evaluated. Dataset labels: fake = positive class, real = negative class.",
+    "counts": {
+      "total": 80,
+      "fake": 40,
+      "real": 40
+    },
+    "formatsByLabel": {
+      "fake": {
+        "jpeg": 40
+      },
+      "real": {
+        "png": 12,
+        "jpeg": 28
+      }
+    },
+    "resolutionsByLabel": {
+      "fake": {
+        "minSideMin": 1024,
+        "minSideMax": 1024
+      },
+      "real": {
+        "minSideMin": 333,
+        "minSideMax": 1024
+      }
+    },
+    "errors": 0,
+    "errorDetails": []
+  },
+  "thresholdPolicy": {
+    "detected": "score >= 0.60 AND >= 2 notable signals",
+    "clear": "score <= 0.30 AND 0 notable signals",
+    "cannot": "everything else, or input below 256x256"
+  },
+  "metrics": {
+    "n": 80,
+    "classes": {
+      "fake_positive": 40,
+      "real_negative": 40
+    },
+    "auroc": 0.7275,
+    "aurocCI95": [
+      0.6019,
+      0.8406
+    ],
+    "auprc": 0.6945,
+    "auprcCI95": [
+      0.5879,
+      0.8454
+    ],
+    "tp": 0,
+    "fn": 40,
+    "fp": 0,
+    "tn": 40,
+    "precision": null,
+    "recall": 0,
+    "specificity": 1,
+    "fpr": 0,
+    "fnr": 1,
+    "precisionNote": "Undefined (0/0): the fixed decision rule made no positive (detected) call on this evaluation set.",
+    "recallCI95": [
+      0,
+      0
+    ],
+    "precisionCI95": null,
+    "specificityCI95": [
+      1,
+      1
+    ],
+    "abstention": {
+      "overall": 0.5375,
+      "fake": 0.675,
+      "real": 0.4,
+      "coverage": 0.4625,
+      "selectiveRiskAmongDecided": 0.3514
+    },
+    "outcomes": {
+      "fake": {
+        "detected": 0,
+        "clear": 13,
+        "cannot": 27
+      },
+      "real": {
+        "detected": 0,
+        "clear": 24,
+        "cannot": 16
+      }
+    },
+    "calibrationDiagnosticOnly": {
+      "ece10": 0.2781,
+      "brier": 0.2953,
+      "note": "The raw prototype score is not a calibrated probability. ECE and Brier are reported for transparency only."
+    },
+    "latencyMs": {
+      "median": 242.05,
+      "p95": 326.2,
+      "min": 87.3,
+      "max": 457.4,
+      "note": "Per-image end-to-end analysis in headless desktop Chrome, including fetch, decode, canvas statistics, JPEG re-encode residual and SHA-256. Not a phone measurement."
+    },
+    "featureSummary": {
+      "fake": {
+        "n": 40,
+        "noiseCV": {
+          "mean": 1.996,
+          "median": 2.019
+        },
+        "elaRatio": {
+          "mean": 5.187,
+          "median": 5
+        },
+        "channelDelta": {
+          "mean": 0.0216,
+          "median": 0.0154
+        },
+        "generatorTagFound": 0,
+        "score": {
+          "mean": 0.276,
+          "median": 0.366,
+          "min": 0.003,
+          "max": 0.45
+        }
+      },
+      "real": {
+        "n": 40,
+        "noiseCV": {
+          "mean": 1.297,
+          "median": 1.191
+        },
+        "elaRatio": {
+          "mean": 5.728,
+          "median": 5.1
+        },
+        "channelDelta": {
+          "mean": 0.1546,
+          "median": 0.078
+        },
+        "generatorTagFound": 0,
+        "score": {
+          "mean": 0.167,
+          "median": 0.14,
+          "min": 0,
+          "max": 0.48
+        }
+      }
+    }
+  },
+  "ci": {
+    "method": "stratified bootstrap, 2000 resamples, seed 2027",
+    "auroc": [
+      0.6019,
+      0.8406
+    ],
+    "auprc": [
+      0.5879,
+      0.8454
+    ],
+    "recall": [
+      0,
+      0
+    ],
+    "precision": null,
+    "specificity": [
+      1,
+      1
+    ]
+  },
+  "limitations": [
+    "External dataset of face images only (40 fake/deepfake face images vs 40 real faces). It does not test video, audio, in-the-wild deepfake clips, edited photographs, or document forgery.",
+    "Class confound: every fake image is a 1024x1024 JPEG while real images mix PNG and JPEG with a minimum side of 333–1024 px (a property of the source dataset; no image was altered). The pipeline resizes to a 768 px maximum side.",
+    "The dataset card declares no license; images were not redistributed and should be checked before any redistribution.",
+    "The prototype score is uncalibrated and was not fitted on this data; thresholds were fixed a priori. AUROC/AUPRC describe ranking only; ECE/Brier are diagnostics.",
+    "Pipeline uses a-priori signal heuristics, not a trained classifier. The generator metadata check had no positive examples unless noted in featureSummary.",
+    "n=80 with wide bootstrap confidence intervals; single run on one desktop browser; no phone latency measured.",
+    "Held-out means these 80 images were never used to choose thresholds or modify the pipeline after seeing the results."
+  ],
+  "perItem": [
+    {
+      "id": "fake_001",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.141,
+      "notableCount": 0,
+      "elapsedMs": 457.4,
+      "rawFeatures": {
+        "noiseCV": 1.49295,
+        "elaRatio": 4,
+        "channelDelta": 0.012627,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_002",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.169,
+      "notableCount": 0,
+      "elapsedMs": 321,
+      "rawFeatures": {
+        "noiseCV": 1.458811,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.021725,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_003",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.003,
+      "notableCount": 0,
+      "elapsedMs": 242.7,
+      "rawFeatures": {
+        "noiseCV": 1.157662,
+        "elaRatio": 3.333333,
+        "channelDelta": 0.060779,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_004",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.4,
+      "notableCount": 1,
+      "elapsedMs": 241.4,
+      "rawFeatures": {
+        "noiseCV": 2.14012,
+        "elaRatio": 6,
+        "channelDelta": 0.01017,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_005",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.408,
+      "notableCount": 1,
+      "elapsedMs": 212.8,
+      "rawFeatures": {
+        "noiseCV": 3.136546,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.011435,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_006",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.45,
+      "notableCount": 1,
+      "elapsedMs": 219.2,
+      "rawFeatures": {
+        "noiseCV": 3.008205,
+        "elaRatio": 8,
+        "channelDelta": 0.011411,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_007",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.383,
+      "notableCount": 1,
+      "elapsedMs": 289.5,
+      "rawFeatures": {
+        "noiseCV": 2.831568,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.016409,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_008",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.392,
+      "notableCount": 1,
+      "elapsedMs": 295,
+      "rawFeatures": {
+        "noiseCV": 2.624279,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.011903,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_009",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.375,
+      "notableCount": 1,
+      "elapsedMs": 224.3,
+      "rawFeatures": {
+        "noiseCV": 3.468905,
+        "elaRatio": 5,
+        "channelDelta": 0.014425,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_010",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.083,
+      "notableCount": 0,
+      "elapsedMs": 238.9,
+      "rawFeatures": {
+        "noiseCV": 1.352586,
+        "elaRatio": 4,
+        "channelDelta": 0.034581,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_011",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.367,
+      "notableCount": 1,
+      "elapsedMs": 275.9,
+      "rawFeatures": {
+        "noiseCV": 2.100738,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.081771,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_012",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.392,
+      "notableCount": 1,
+      "elapsedMs": 279.2,
+      "rawFeatures": {
+        "noiseCV": 2.446064,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.014627,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_013",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.042,
+      "notableCount": 0,
+      "elapsedMs": 273.2,
+      "rawFeatures": {
+        "noiseCV": 1.094205,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.008572,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_014",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.381,
+      "notableCount": 1,
+      "elapsedMs": 218,
+      "rawFeatures": {
+        "noiseCV": 1.954968,
+        "elaRatio": 6,
+        "channelDelta": 0.005824,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_015",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.355,
+      "notableCount": 1,
+      "elapsedMs": 272.1,
+      "rawFeatures": {
+        "noiseCV": 1.97172,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.033474,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_016",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.408,
+      "notableCount": 1,
+      "elapsedMs": 251.7,
+      "rawFeatures": {
+        "noiseCV": 2.294418,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.003292,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_017",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.123,
+      "notableCount": 0,
+      "elapsedMs": 276.7,
+      "rawFeatures": {
+        "noiseCV": 1.38849,
+        "elaRatio": 5,
+        "channelDelta": 0.015398,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_018",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.4,
+      "notableCount": 1,
+      "elapsedMs": 288.3,
+      "rawFeatures": {
+        "noiseCV": 2.685744,
+        "elaRatio": 6,
+        "channelDelta": 0.010652,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_019",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.218,
+      "notableCount": 1,
+      "elapsedMs": 227.9,
+      "rawFeatures": {
+        "noiseCV": 1.619667,
+        "elaRatio": 5,
+        "channelDelta": 0.019624,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_020",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.15,
+      "notableCount": 0,
+      "elapsedMs": 319.8,
+      "rawFeatures": {
+        "noiseCV": 1.467602,
+        "elaRatio": 4.75,
+        "channelDelta": 0.025485,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_021",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.375,
+      "notableCount": 1,
+      "elapsedMs": 268.1,
+      "rawFeatures": {
+        "noiseCV": 2.424043,
+        "elaRatio": 5,
+        "channelDelta": 0.006011,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_022",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.108,
+      "notableCount": 0,
+      "elapsedMs": 245.3,
+      "rawFeatures": {
+        "noiseCV": 1.351495,
+        "elaRatio": 5,
+        "channelDelta": 0.029126,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_023",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.07,
+      "notableCount": 0,
+      "elapsedMs": 290,
+      "rawFeatures": {
+        "noiseCV": 1.275253,
+        "elaRatio": 4.75,
+        "channelDelta": 0.007569,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_024",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.375,
+      "notableCount": 1,
+      "elapsedMs": 326.2,
+      "rawFeatures": {
+        "noiseCV": 2.06094,
+        "elaRatio": 5,
+        "channelDelta": 0.00493,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_025",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.097,
+      "notableCount": 0,
+      "elapsedMs": 261.8,
+      "rawFeatures": {
+        "noiseCV": 1.345709,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.021627,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_026",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.197,
+      "notableCount": 1,
+      "elapsedMs": 227.3,
+      "rawFeatures": {
+        "noiseCV": 1.607768,
+        "elaRatio": 4.333333,
+        "channelDelta": 0.020201,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_027",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.35,
+      "notableCount": 1,
+      "elapsedMs": 248.1,
+      "rawFeatures": {
+        "noiseCV": 2.215515,
+        "elaRatio": 3.666667,
+        "channelDelta": 0.054816,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_028",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.375,
+      "notableCount": 1,
+      "elapsedMs": 251.1,
+      "rawFeatures": {
+        "noiseCV": 2.497512,
+        "elaRatio": 5,
+        "channelDelta": 0.006009,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_029",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.392,
+      "notableCount": 1,
+      "elapsedMs": 221,
+      "rawFeatures": {
+        "noiseCV": 2.271994,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.014283,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_030",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.365,
+      "notableCount": 1,
+      "elapsedMs": 262.1,
+      "rawFeatures": {
+        "noiseCV": 1.976788,
+        "elaRatio": 5,
+        "channelDelta": 0.022092,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_031",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.375,
+      "notableCount": 1,
+      "elapsedMs": 232.9,
+      "rawFeatures": {
+        "noiseCV": 2.923159,
+        "elaRatio": 5,
+        "channelDelta": 0.017223,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_032",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.22,
+      "notableCount": 1,
+      "elapsedMs": 228.8,
+      "rawFeatures": {
+        "noiseCV": 1.624351,
+        "elaRatio": 5,
+        "channelDelta": 0.011643,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_033",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.408,
+      "notableCount": 1,
+      "elapsedMs": 268.4,
+      "rawFeatures": {
+        "noiseCV": 2.246742,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.061089,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_034",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.375,
+      "notableCount": 1,
+      "elapsedMs": 244.3,
+      "rawFeatures": {
+        "noiseCV": 2.285272,
+        "elaRatio": 5,
+        "channelDelta": 0.015384,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_035",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.383,
+      "notableCount": 1,
+      "elapsedMs": 217,
+      "rawFeatures": {
+        "noiseCV": 2.091464,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.028747,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_036",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.047,
+      "notableCount": 0,
+      "elapsedMs": 271.9,
+      "rawFeatures": {
+        "noiseCV": 1.183795,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.018542,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_037",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.104,
+      "notableCount": 0,
+      "elapsedMs": 274.6,
+      "rawFeatures": {
+        "noiseCV": 1.320485,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.015027,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_038",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.408,
+      "notableCount": 1,
+      "elapsedMs": 264.1,
+      "rawFeatures": {
+        "noiseCV": 2.251897,
+        "elaRatio": 6.333333,
+        "channelDelta": 0.006386,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_039",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.116,
+      "notableCount": 0,
+      "elapsedMs": 262.2,
+      "rawFeatures": {
+        "noiseCV": 1.350373,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.018283,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "fake_040",
+      "label": "fake",
+      "class": 1,
+      "format": "jpeg",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.276,
+      "notableCount": 1,
+      "elapsedMs": 253.8,
+      "rawFeatures": {
+        "noiseCV": 1.821162,
+        "elaRatio": 3.333333,
+        "channelDelta": 0.0605,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_001",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.278,
+      "notableCount": 0,
+      "elapsedMs": 252.3,
+      "rawFeatures": {
+        "noiseCV": 1.522414,
+        "elaRatio": 5,
+        "channelDelta": 0.354997,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_002",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 478,
+      "verdict": "clear",
+      "score": 0.05,
+      "notableCount": 0,
+      "elapsedMs": 157.1,
+      "rawFeatures": {
+        "noiseCV": 0.96832,
+        "elaRatio": 6,
+        "channelDelta": 0.105082,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_003",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "cannot",
+      "score": 0.309,
+      "notableCount": 1,
+      "elapsedMs": 134.8,
+      "rawFeatures": {
+        "noiseCV": 1.430434,
+        "elaRatio": 11.75,
+        "channelDelta": 0.08849,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_004",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 444,
+      "height": 849,
+      "verdict": "clear",
+      "score": 0.064,
+      "notableCount": 0,
+      "elapsedMs": 102.7,
+      "rawFeatures": {
+        "noiseCV": 1.306236,
+        "elaRatio": 3,
+        "channelDelta": 0.054767,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_005",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 480,
+      "height": 640,
+      "verdict": "clear",
+      "score": 0.127,
+      "notableCount": 0,
+      "elapsedMs": 135.6,
+      "rawFeatures": {
+        "noiseCV": 1.348552,
+        "elaRatio": 5.8,
+        "channelDelta": 0.069762,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_006",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0,
+      "notableCount": 0,
+      "elapsedMs": 260.7,
+      "rawFeatures": {
+        "noiseCV": 1.100479,
+        "elaRatio": 3.6,
+        "channelDelta": 0.055778,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_007",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "cannot",
+      "score": 0.175,
+      "notableCount": 1,
+      "elapsedMs": 158.3,
+      "rawFeatures": {
+        "noiseCV": 1.063333,
+        "elaRatio": 6.714286,
+        "channelDelta": 0.367462,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_008",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 500,
+      "height": 333,
+      "verdict": "clear",
+      "score": 0.043,
+      "notableCount": 0,
+      "elapsedMs": 87.3,
+      "rawFeatures": {
+        "noiseCV": 0.943063,
+        "elaRatio": 5.714286,
+        "channelDelta": 0.010599,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_009",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 458,
+      "verdict": "clear",
+      "score": 0.091,
+      "notableCount": 0,
+      "elapsedMs": 115.9,
+      "rawFeatures": {
+        "noiseCV": 1.281024,
+        "elaRatio": 5.5,
+        "channelDelta": 0.020947,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_010",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 425,
+      "verdict": "cannot",
+      "score": 0.48,
+      "notableCount": 2,
+      "elapsedMs": 105.8,
+      "rawFeatures": {
+        "noiseCV": 1.648512,
+        "elaRatio": 15,
+        "channelDelta": 0.024742,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_011",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 906,
+      "height": 903,
+      "verdict": "cannot",
+      "score": 0.323,
+      "notableCount": 1,
+      "elapsedMs": 131.3,
+      "rawFeatures": {
+        "noiseCV": 1.692516,
+        "elaRatio": 8,
+        "channelDelta": 0,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_012",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.197,
+      "notableCount": 0,
+      "elapsedMs": 285.6,
+      "rawFeatures": {
+        "noiseCV": 1.388327,
+        "elaRatio": 4.75,
+        "channelDelta": 0.319951,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_013",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.139,
+      "notableCount": 1,
+      "elapsedMs": 257.7,
+      "rawFeatures": {
+        "noiseCV": 0.733125,
+        "elaRatio": 4,
+        "channelDelta": 0.422749,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_014",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.111,
+      "notableCount": 0,
+      "elapsedMs": 344.8,
+      "rawFeatures": {
+        "noiseCV": 1.15784,
+        "elaRatio": 5,
+        "channelDelta": 0.325641,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_015",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 427,
+      "verdict": "cannot",
+      "score": 0.341,
+      "notableCount": 1,
+      "elapsedMs": 138.7,
+      "rawFeatures": {
+        "noiseCV": 1.855531,
+        "elaRatio": 6,
+        "channelDelta": 0.17544,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_016",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 376,
+      "height": 500,
+      "verdict": "clear",
+      "score": 0.011,
+      "notableCount": 0,
+      "elapsedMs": 102.5,
+      "rawFeatures": {
+        "noiseCV": 1.080738,
+        "elaRatio": 4.428571,
+        "channelDelta": 0.034453,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_017",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.037,
+      "notableCount": 0,
+      "elapsedMs": 263.5,
+      "rawFeatures": {
+        "noiseCV": 1.178041,
+        "elaRatio": 5,
+        "channelDelta": 0.093997,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_018",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 546,
+      "height": 733,
+      "verdict": "clear",
+      "score": 0.033,
+      "notableCount": 0,
+      "elapsedMs": 154.7,
+      "rawFeatures": {
+        "noiseCV": 1.136589,
+        "elaRatio": 5.333333,
+        "channelDelta": 0.121942,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_019",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "clear",
+      "score": 0.014,
+      "notableCount": 0,
+      "elapsedMs": 176.1,
+      "rawFeatures": {
+        "noiseCV": 1.110924,
+        "elaRatio": 4.555556,
+        "channelDelta": 0.001971,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_020",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 425,
+      "verdict": "cannot",
+      "score": 0.272,
+      "notableCount": 1,
+      "elapsedMs": 130.3,
+      "rawFeatures": {
+        "noiseCV": 1.084316,
+        "elaRatio": 6.9,
+        "channelDelta": 0.708367,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_021",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 333,
+      "height": 500,
+      "verdict": "clear",
+      "score": 0.149,
+      "notableCount": 0,
+      "elapsedMs": 93.9,
+      "rawFeatures": {
+        "noiseCV": 1.459657,
+        "elaRatio": 4.875,
+        "channelDelta": 0.125211,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_022",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 906,
+      "height": 903,
+      "verdict": "cannot",
+      "score": 0.231,
+      "notableCount": 1,
+      "elapsedMs": 237.9,
+      "rawFeatures": {
+        "noiseCV": 1.711484,
+        "elaRatio": 3,
+        "channelDelta": 0.054047,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_023",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.479,
+      "notableCount": 2,
+      "elapsedMs": 258.3,
+      "rawFeatures": {
+        "noiseCV": 1.78293,
+        "elaRatio": 6,
+        "channelDelta": 0.47532,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_024",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 425,
+      "verdict": "clear",
+      "score": 0.173,
+      "notableCount": 0,
+      "elapsedMs": 146.9,
+      "rawFeatures": {
+        "noiseCV": 1.433616,
+        "elaRatio": 6.25,
+        "channelDelta": 0.048151,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_025",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.327,
+      "notableCount": 1,
+      "elapsedMs": 327,
+      "rawFeatures": {
+        "noiseCV": 1.72674,
+        "elaRatio": 5.2,
+        "channelDelta": 0.283521,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_026",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "cannot",
+      "score": 0.355,
+      "notableCount": 1,
+      "elapsedMs": 254.2,
+      "rawFeatures": {
+        "noiseCV": 2.173599,
+        "elaRatio": 4.2,
+        "channelDelta": 0.011856,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_027",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 401,
+      "verdict": "clear",
+      "score": 0.14,
+      "notableCount": 0,
+      "elapsedMs": 108.8,
+      "rawFeatures": {
+        "noiseCV": 1.095067,
+        "elaRatio": 8.25,
+        "channelDelta": 0.238457,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_028",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 500,
+      "height": 375,
+      "verdict": "clear",
+      "score": 0,
+      "notableCount": 0,
+      "elapsedMs": 91.6,
+      "rawFeatures": {
+        "noiseCV": 1.136251,
+        "elaRatio": 4,
+        "channelDelta": 0.046032,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_029",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 375,
+      "height": 500,
+      "verdict": "cannot",
+      "score": 0.28,
+      "notableCount": 1,
+      "elapsedMs": 92.2,
+      "rawFeatures": {
+        "noiseCV": 1.728325,
+        "elaRatio": 5.666667,
+        "channelDelta": 0.023353,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_030",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 424,
+      "height": 640,
+      "verdict": "clear",
+      "score": 0.023,
+      "notableCount": 0,
+      "elapsedMs": 176.4,
+      "rawFeatures": {
+        "noiseCV": 0.430662,
+        "elaRatio": 4.9375,
+        "channelDelta": 0.064917,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_031",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "cannot",
+      "score": 0.299,
+      "notableCount": 1,
+      "elapsedMs": 162.3,
+      "rawFeatures": {
+        "noiseCV": 1.864879,
+        "elaRatio": 4.2,
+        "channelDelta": 0.058742,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_032",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.087,
+      "notableCount": 0,
+      "elapsedMs": 336.6,
+      "rawFeatures": {
+        "noiseCV": 1.155927,
+        "elaRatio": 5,
+        "channelDelta": 0.284021,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_033",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 480,
+      "verdict": "cannot",
+      "score": 0.266,
+      "notableCount": 1,
+      "elapsedMs": 141.5,
+      "rawFeatures": {
+        "noiseCV": 1.590466,
+        "elaRatio": 7.4,
+        "channelDelta": 0.05234,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_034",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.006,
+      "notableCount": 0,
+      "elapsedMs": 325,
+      "rawFeatures": {
+        "noiseCV": 0.941676,
+        "elaRatio": 4.25,
+        "channelDelta": 0.035349,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_035",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 428,
+      "verdict": "cannot",
+      "score": 0.474,
+      "notableCount": 1,
+      "elapsedMs": 123.3,
+      "rawFeatures": {
+        "noiseCV": 2.290853,
+        "elaRatio": 8.333333,
+        "channelDelta": 0.208108,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_036",
+      "label": "real",
+      "class": 0,
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "verdict": "clear",
+      "score": 0.035,
+      "notableCount": 0,
+      "elapsedMs": 305.3,
+      "rawFeatures": {
+        "noiseCV": 1.204114,
+        "elaRatio": 4.5,
+        "channelDelta": 0.086314,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_037",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 507,
+      "height": 640,
+      "verdict": "cannot",
+      "score": 0.16,
+      "notableCount": 1,
+      "elapsedMs": 157.8,
+      "rawFeatures": {
+        "noiseCV": 0.455531,
+        "elaRatio": 4.833333,
+        "channelDelta": 0.423521,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_038",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 640,
+      "height": 477,
+      "verdict": "clear",
+      "score": 0.036,
+      "notableCount": 0,
+      "elapsedMs": 149.9,
+      "rawFeatures": {
+        "noiseCV": 0.874595,
+        "elaRatio": 5.444444,
+        "channelDelta": 0.038081,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_039",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 480,
+      "height": 640,
+      "verdict": "clear",
+      "score": 0.065,
+      "notableCount": 0,
+      "elapsedMs": 180.8,
+      "rawFeatures": {
+        "noiseCV": 1.048134,
+        "elaRatio": 6.066667,
+        "channelDelta": 0.203635,
+        "generatorTag": null
+      }
+    },
+    {
+      "id": "real_040",
+      "label": "real",
+      "class": 0,
+      "format": "jpeg",
+      "width": 500,
+      "height": 376,
+      "verdict": "clear",
+      "score": 0.017,
+      "notableCount": 0,
+      "elapsedMs": 117.1,
+      "rawFeatures": {
+        "noiseCV": 0.729279,
+        "elaRatio": 4.666667,
+        "channelDelta": 0.064148,
+        "generatorTag": null
+      }
+    }
+  ]
+}

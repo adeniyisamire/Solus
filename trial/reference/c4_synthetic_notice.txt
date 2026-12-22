@@ -1,0 +1,4 @@
+SYNTHETIC STUDY DOCUMENT - NOT A REAL NOTICE.
+Constructed for the Solus display-comparison trial case C4.
+Claim under test: "Classes are cancelled Friday."
+The signature on a Trust Card proves file integrity, not whether this claim is true.

@@ -1,0 +1,136 @@
+{
+  "schema": "solus.pwa_offline_test/1",
+  "ranAt": "2026-12-20T06:48:55.955Z",
+  "what": "Installable offline web app (PWA): static manifest/service-worker checks, then a headless-Chrome load with a fresh profile, a wait for the service worker to cache the app shell, the local HTTP server shut down AND the page network stack set offline, followed by a reload and offline interactions.",
+  "caveat": "Desktop headless Chrome on Windows. Not a physical iPhone, iPad, or Android device; Safari Home Screen install, Android install prompt and phone rendering are not tested here.",
+  "browser": "Chrome/159.0.8154.108",
+  "runtime": {
+    "node": "v26.15.1",
+    "os": "win32 10.0.26300",
+    "arch": "x64"
+  },
+  "precacheEntries": 24,
+  "offlineHomeReloaded": true,
+  "summary": {
+    "passed": 23,
+    "total": 23,
+    "allPassed": true
+  },
+  "checks": [
+    {
+      "name": "manifest parses as JSON",
+      "pass": true,
+      "detail": "Solus — Evidence, not assurances."
+    },
+    {
+      "name": "manifest display is standalone",
+      "pass": true,
+      "detail": "standalone"
+    },
+    {
+      "name": "manifest start_url and scope are set",
+      "pass": true,
+      "detail": "./#/home / ./"
+    },
+    {
+      "name": "all manifest icons exist",
+      "pass": true,
+      "detail": "4 icon entries, 192 and 512 px, any + maskable"
+    },
+    {
+      "name": "manifest declares 192 and 512 px icons",
+      "pass": true,
+      "detail": "192x192, 512x512"
+    },
+    {
+      "name": "service worker PRECACHE list found",
+      "pass": true,
+      "detail": "24 entries"
+    },
+    {
+      "name": "every precached URL exists on disk",
+      "pass": true,
+      "detail": "all present"
+    },
+    {
+      "name": "key offline assets are precached",
+      "pass": true,
+      "detail": "core shell, fonts, registry, synthetic logs"
+    },
+    {
+      "name": "index.html links the web manifest",
+      "pass": true,
+      "detail": "manifest.webmanifest"
+    },
+    {
+      "name": "iOS standalone meta tags present",
+      "pass": true,
+      "detail": "capable, status bar style, touch icon"
+    },
+    {
+      "name": "theme-color and viewport-fit present",
+      "pass": true,
+      "detail": "#06070a"
+    },
+    {
+      "name": "service worker registration present in app.js",
+      "pass": true,
+      "detail": "navigator.serviceWorker.register('sw.js')"
+    },
+    {
+      "name": "service worker is active with a controller",
+      "pass": true,
+      "detail": "scope http://127.0.0.1:53694/"
+    },
+    {
+      "name": "app shell is cached for offline use",
+      "pass": true,
+      "detail": "solus-offline-v2 holds 24 cached responses"
+    },
+    {
+      "name": "local test server was shut down before the offline reload",
+      "pass": true,
+      "detail": "no HTTP server is reachable"
+    },
+    {
+      "name": "page network stack is also in offline mode (navigator.onLine === false)",
+      "pass": true,
+      "detail": "navigator.onLine = false"
+    },
+    {
+      "name": "offline reload boots the app from the service worker cache",
+      "pass": true,
+      "detail": "hero heading: \"Evidence,not assurances.\""
+    },
+    {
+      "name": "offline home shows measured System A numbers from cached registry/evidence",
+      "pass": true,
+      "detail": "registry value AUROC 0.73 rendered offline"
+    },
+    {
+      "name": "cached registry + synthetic logs load while offline",
+      "pass": true,
+      "detail": "registry 27 entries; sample logs 67 lines"
+    },
+    {
+      "name": "uncached request fails while offline (offline mode is genuine)",
+      "pass": true,
+      "detail": "probe fetch: rejected"
+    },
+    {
+      "name": "offline System C run on bundled synthetic logs produces alerts",
+      "pass": true,
+      "detail": "2 alert card(s) rendered offline"
+    },
+    {
+      "name": "offline Benchmarks page renders cached System A evidence",
+      "pass": true,
+      "detail": "rendered 7459 chars"
+    },
+    {
+      "name": "no uncaught page exceptions during the test",
+      "pass": true,
+      "detail": "0 exceptions"
+    }
+  ]
+}

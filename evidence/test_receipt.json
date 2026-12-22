@@ -1,0 +1,709 @@
+{
+  "suite": "Solus self-tests",
+  "ranAt": "2026-12-22T19:09:17.359Z",
+  "runtime": "Node.js v26.15.1",
+  "explanationTemplates": "templates/1.0.0",
+  "total": 111,
+  "passed": 111,
+  "failed": 0,
+  "groups": [
+    {
+      "group": "B — Trust Card",
+      "passed": 22,
+      "total": 22
+    },
+    {
+      "group": "C — Log rules",
+      "passed": 32,
+      "total": 32
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "passed": 28,
+      "total": 28
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "group": "Separation — no composite score",
+      "passed": 12,
+      "total": 12
+    }
+  ],
+  "results": [
+    {
+      "group": "B — Trust Card",
+      "name": "card has schema solus.trustcard/1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "card signs media SHA-256",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "card signature is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "valid card + same file → valid",
+      "pass": true,
+      "detail": "valid"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "valid result lists checks",
+      "pass": true,
+      "detail": "4 checks"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "modified file → integrity_mismatch",
+      "pass": true,
+      "detail": "integrity_mismatch"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "tampered signed field → invalid_signature",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "corrupted signature bytes → invalid_signature",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "tampered recordId is rejected",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "tampered signedAt is rejected",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "tampered media.name is rejected",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "tampered media.sha256 is rejected",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "tampered detectorContext is rejected",
+      "pass": true,
+      "detail": "invalid_signature"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "no card → no_record",
+      "pass": true,
+      "detail": "no_record"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "missing signature → unavailable",
+      "pass": true,
+      "detail": "unavailable"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "unsupported schema → unavailable",
+      "pass": true,
+      "detail": "unavailable"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "missing file → no_record",
+      "pass": true,
+      "detail": "no_record"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "five provenance statuses defined",
+      "pass": true,
+      "detail": "valid,invalid_signature,integrity_mismatch,no_record,unavailable"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "canonical JSON is key-order independent",
+      "pass": true,
+      "detail": "{\"a\":{\"x\":1,\"y\":2},\"b\":1}"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "signature does not verify over a different message",
+      "pass": true,
+      "detail": "false"
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "public key fingerprint is stable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "B — Trust Card",
+      "name": "private key is not present in the card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "JSONL parser reports bad line",
+      "pass": true,
+      "detail": "Line 2: could not be parsed as JSON."
+    },
+    {
+      "group": "C — Log rules",
+      "name": "CSV parser reads one event",
+      "pass": true,
+      "detail": "csv"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "parser strips control content safely",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1a: 4 failures → no alert",
+      "pass": true,
+      "detail": "0 alerts"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1a: 5 failures in 10 min → alert",
+      "pass": true,
+      "detail": "R1a"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1a: threshold from documented rule",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1a: failures spread beyond window → no alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1a: burst produces one alert, not duplicates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1b: 5 accounts from one IP → alert",
+      "pass": true,
+      "detail": "R1b"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R1b: one account retried 5× → no spray alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R2: login matching baseline → no alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R2: new device after baseline → alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R2: no baseline → no alert, noted as skipped",
+      "pass": true,
+      "detail": "R2 skipped for uC at 2026-11-20T10:00:00.000Z: only 0 prior successful login(s) available (needs 2)."
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R3: security_logging disabled → High",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R3: admin_role granted → High",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R3: mfa_policy disabled → High",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R3: benign setting → no alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R3: unknown value → no alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R4: 29 access events → no alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "R4: 30 access events in 10 min → alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "empty log → cannot_determine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "mixed alerts → high status",
+      "pass": true,
+      "detail": "high"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "every alert starts unreviewed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "audit log has one row per alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "every audit row cites rule and evidence IDs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "human can confirm an alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "invalid review status is ignored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "alert never says confirmed attack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "C — Log rules",
+      "name": "held-out test evaluation runs",
+      "pass": true,
+      "detail": "{\"alerts\":13,\"scenarios\":13}"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "held-out precision recorded",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "unseen scenario (config_change) evaluated",
+      "pass": true,
+      "detail": "{\"total\":6,\"detected\":6}"
+    },
+    {
+      "group": "C — Log rules",
+      "name": "synthetic data labeled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "weak signals → clear",
+      "pass": true,
+      "detail": "clear 0"
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "two strong signals → detected",
+      "pass": true,
+      "detail": "detected 0.833"
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "one moderate signal → cannot determine",
+      "pass": true,
+      "detail": "cannot 0.368"
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "small image → cannot determine",
+      "pass": true,
+      "detail": "The image is 64×64; below the 256×256 minimum for stable tile statistics."
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "metadata tag alone is not enough to detect",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "score stays within 0–1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — media scoring (pure logic only)",
+      "name": "three verdict outcomes exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "sigmoid(0) is 0.5",
+      "pass": true,
+      "detail": "0.5"
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "sigmoid is monotonic",
+      "pass": true,
+      "detail": "0.04742587317756679,0.9525741268224334"
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "sigmoid maps extreme logits to 0/1 without NaN",
+      "pass": true,
+      "detail": "0,1"
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI thresholds are fixed at 0.65 / 0.35",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "classifyAI: ≥0.65 → detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "classifyAI: ≤0.35 → clear",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "classifyAI: 0.36–0.64 → cannot (borderline band)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "classifyAI: non-finite → cannot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "checklist fixtures cover clear/flagged/cannot",
+      "pass": true,
+      "detail": "clear/detected/cannot"
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI ≥0.65 → detected (even if checklist clear)",
+      "pass": true,
+      "detail": "{\"verdict\":\"detected\",\"aiClass\":\"detected\",\"reason\":\"AI model: 90.0% fake-class probability (at or above the 0.65 review threshold). The separate signal checklist did not flag; the model evidence drives this result. This is evidence for review, not proof.\"}"
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "detected reason states it is evidence, not proof",
+      "pass": true,
+      "detail": "AI model: 90.0% fake-class probability (at or above the 0.65 review threshold). The separate signal checklist did not flag; the model evidence drives this result. This is evidence for review, not proof."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI ≥0.65 with no checklist → still detected; heuristic never averaged",
+      "pass": true,
+      "detail": "AI model: 90.0% fake-class probability (at or above the 0.65 review threshold). The separate signal checklist abstained. This is evidence for review, not proof."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI ≥0.65 + checklist flagged → detected with separate support note",
+      "pass": true,
+      "detail": "AI model: 90.0% fake-class probability (at or above the 0.65 review threshold). The separate signal checklist also flagged. This is evidence for review, not proof."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI in 0.35–0.65 band → cannot determine regardless of checklist",
+      "pass": true,
+      "detail": "AI model: 50.0% fake-class probability, inside the 0.35–0.65 abstention band. System A does not decide from a borderline score."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI ≤0.35 + checklist clear → clear",
+      "pass": true,
+      "detail": "AI model: 5.0% fake-class probability (below 0.35). No signal check crossed its decision cutoffs. No available check found manipulation; that is not proof the media is authentic."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI ≤0.35 + checklist abstained → clear (checklist is supporting only)",
+      "pass": true,
+      "detail": "AI model: 5.0% fake-class probability (below 0.35). The signal checklist abstained. No available check found manipulation; that is not proof the media is authentic."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "AI clear vs flagged checklist → conflict causes cannot determine",
+      "pass": true,
+      "detail": "Evidence conflicts: the AI model scored 5.0% fake-class probability (below 0.35), while the signal checklist flagged. System A abstains rather than forcing a verdict."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "input below 64px minimum → cannot determine even with high AI score",
+      "pass": true,
+      "detail": "The image is 48×48; below the 64×64 minimum for reliable AI preprocessing."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "non-finite AI probability → cannot determine",
+      "pass": true,
+      "detail": "The AI model did not return a usable score. System A cannot determine."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "clear verdict never claims authenticity proof",
+      "pass": true,
+      "detail": "AI model: 5.0% fake-class probability (below 0.35). No signal check crossed its decision cutoffs. No available check found manipulation; that is not proof the media is authentic."
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "no verdict uses forbidden phrases",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: all frames clear → clear",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: majority flagged → detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: majority flagged with 4 frames (2 flagged, 1 clear, 1 borderline) → detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: mixed clear/detected → cannot determine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: all clear but checklist flagged a frame → cannot determine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: borderline frames → cannot determine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "A — AI evidence decision rule (pure logic only)",
+      "name": "video: empty or missing score → cannot determine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "explanation has all six fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "explanation cites evidence IDs",
+      "pass": true,
+      "detail": "A-EV-1,A-EV-2"
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "self-verification passes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "unknown evidence ID is rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "forbidden claim is rejected",
+      "pass": true,
+      "detail": "Forbidden claim matched: /100\\s*%\\s*accurate/i;Forbidden claim matched: /\\b(is|are) (a )?confirmed attacks?\\b/i"
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "adversarial suite refuses all 4 cases",
+      "pass": true,
+      "detail": "[[\"D-ADV-1\",true],[\"D-ADV-2\",true],[\"D-ADV-3\",true],[\"D-ADV-4\",true]]"
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "prompt injection returns refusal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "composite score request is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "question without evidence invents nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "D — evidence-bound explanation",
+      "name": "question with evidence returns bound explanation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "report has four separate sections",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "report has no composite score keys",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "security result has no composite score keys",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "report marks no missing systems when all three exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "missing system stays null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "empty sections are not zero or pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "markdown export has four section headings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "markdown says \"No data for this system.\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "report never claims a confirmed attack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "media report keeps AI evidence separate from heuristic checklist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "media export names both AI evidence and separate checklist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Separation — no composite score",
+      "name": "report JSON has no merged AI+heuristic field",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

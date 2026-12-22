@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Solus shield mark">
+  <defs>
+    <radialGradient id="glow" cx="82%" cy="2%" r="95%">
+      <stop offset="0" stop-color="#ff7943" stop-opacity=".34"/>
+      <stop offset=".62" stop-color="#ff7943" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#06070a"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <path d="M256 88 L388 140 V260 C388 342 332 406 256 430 C180 406 124 342 124 260 V140 Z" fill="none" stroke="#ff7943" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M194 260 L238 304 L324 212" fill="none" stroke="#f6f4ef" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="388" cy="140" r="17" fill="#ff7943"/>
+</svg>

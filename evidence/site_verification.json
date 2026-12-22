@@ -1,0 +1,275 @@
+{
+  "schema": "solus.site_verification/1",
+  "ranAt": "2026-12-20T06:47:59.608Z",
+  "baseUrl": "http://127.0.0.1:8080/",
+  "browser": "Chrome/159.0.8154.108",
+  "viewport": {
+    "desktop": "1440x1000",
+    "mobile": "390x844 @2x"
+  },
+  "runtime": {
+    "node": "v26.15.1",
+    "os": "win32 10.0.26300"
+  },
+  "summary": {
+    "passed": 45,
+    "total": 45,
+    "allPassed": true
+  },
+  "desktopConsoleErrors": 0,
+  "mobileConsoleErrors": 0,
+  "systemASectionText": "SYSTEM A · MEDIA\nHeld-out media benchmark: ranking signal, failed decision rule ACTUAL — EXTERNAL DATASET\n\nExternal public dataset ts0pwo/20K_real_and_deepfake_images (revision 4939e63b), n=80: 40 fake/deepfake faces vs 40 real faces (0 errors). The real analyzeImageFile() pipeline ran unchanged in headless Chrome; thresholds were fixed before evaluation and not tuned afterward. Measured 12/18/2026, 6:04:43 PM.\n\nAUROC · RANKING\n0.73\n95% CI 0.60–0.84 · ranking only\nAUPRC · RANKING\n0.69\n95% CI 0.59–0.85 · base rate 0.50\nRECALL · FIXED DECISION RULE\n0.00\n0 of 40 fake images detected · FN 40\nABSTENTION\n53.8%\ncoverage 46.3% · 35.1% of decided answers wrong\nAT THE A-PRIORI RULE (POSITIVE = DETECTED)\tVALUE\nTrue positives / false positives\t0 / 0\nFalse negatives / true negatives\t40 / 40\nRecall (sensitivity)\t0.00\nPrecision\tundefined (0/0)\nSpecificity / FPR / FNR\t1.00 / 0.00 / 1.00\nMax score observed on any image (threshold 0.60)\t0.48\nTHREE OUTCOMES BY TRUE CLASS\tDETECTED\tNO DETECTION\tCANNOT DETERMINE\nFake / deepfake (n=40)\t0\t13\t27\nReal (n=40)\t0\t24\t16\nCALIBRATION DIAGNOSTIC ONLY\nECE 0.278 · Brier 0.295\nThe score is not a probability; these are transparency diagnostics.\nLATENCY PER IMAGE · DES",
+  "mobile": [
+    {
+      "route": "home",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": "49.6px"
+    },
+    {
+      "route": "console",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": null
+    },
+    {
+      "route": "benchmarks",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": null
+    },
+    {
+      "route": "download",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "desktop route #/home renders",
+      "pass": true,
+      "detail": "Solus — Evidence, not assurances."
+    },
+    {
+      "name": "desktop #/home has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "home: offline canvas lattice renders on-device (non-blank pixels)",
+      "pass": true,
+      "detail": "canvas 626x367px, 548 sampled lit pixels, button \"Pause motion\""
+    },
+    {
+      "name": "home: lattice animates while running",
+      "pass": true,
+      "detail": "frame hash 2997533225 -> 2632451963 over 480 ms"
+    },
+    {
+      "name": "home: Pause motion control stops the animation",
+      "pass": true,
+      "detail": "button label \"Resume motion\"; frame held"
+    },
+    {
+      "name": "home: Resume motion control restarts the animation",
+      "pass": true,
+      "detail": "button label \"Pause motion\"; frame advancing"
+    },
+    {
+      "name": "home: SI (Super Intelligence) framing, guidebook citation, and AI-assistance disclosure shown",
+      "pass": true,
+      "detail": "{\"si\":true,\"noOracle\":true,\"ai\":true,\"cite\":true}"
+    },
+    {
+      "name": "desktop route #/how renders",
+      "pass": true,
+      "detail": "How it works · Solus"
+    },
+    {
+      "name": "desktop #/how has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/how highlights its nav item",
+      "pass": true,
+      "detail": "#/how"
+    },
+    {
+      "name": "desktop route #/console renders",
+      "pass": true,
+      "detail": "Evidence Console · Solus"
+    },
+    {
+      "name": "desktop #/console has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/console highlights its nav item",
+      "pass": true,
+      "detail": "#/console"
+    },
+    {
+      "name": "desktop route #/verify renders",
+      "pass": true,
+      "detail": "Trust Card · Solus"
+    },
+    {
+      "name": "desktop #/verify has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/verify highlights its nav item",
+      "pass": true,
+      "detail": "#/verify"
+    },
+    {
+      "name": "desktop route #/benchmarks renders",
+      "pass": true,
+      "detail": "Benchmarks · Solus"
+    },
+    {
+      "name": "desktop #/benchmarks has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/benchmarks highlights its nav item",
+      "pass": true,
+      "detail": "#/benchmarks"
+    },
+    {
+      "name": "desktop route #/privacy renders",
+      "pass": true,
+      "detail": "Privacy & Safety · Solus"
+    },
+    {
+      "name": "desktop #/privacy has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop route #/limits renders",
+      "pass": true,
+      "detail": "Limits · Solus"
+    },
+    {
+      "name": "desktop #/limits has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/limits highlights its nav item",
+      "pass": true,
+      "detail": "#/limits"
+    },
+    {
+      "name": "desktop route #/about renders",
+      "pass": true,
+      "detail": "About · Solus"
+    },
+    {
+      "name": "desktop #/about has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/about highlights its nav item",
+      "pass": true,
+      "detail": "#/about"
+    },
+    {
+      "name": "desktop route #/download renders",
+      "pass": true,
+      "detail": "Download · Solus"
+    },
+    {
+      "name": "desktop #/download has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "self-hosted Geist font is applied to the hero heading",
+      "pass": true,
+      "detail": "\"Geist Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+    },
+    {
+      "name": "self-hosted fonts reported loaded by the browser",
+      "pass": true,
+      "detail": "Geist Variable 100 900; IBM Plex Mono 400; IBM Plex Mono 500"
+    },
+    {
+      "name": "Benchmarks System A shows measured AUROC, recall, abstention",
+      "pass": true,
+      "detail": "AUROC 0.73, recall 0.00, abstention 53.8%"
+    },
+    {
+      "name": "Benchmarks System A no longer says \"Not yet measured\"",
+      "pass": true,
+      "detail": "measured result displayed"
+    },
+    {
+      "name": "Console: synthetic sample logs produce alert cards",
+      "pass": true,
+      "detail": "2 alert cards"
+    },
+    {
+      "name": "Console: Explain restates evidence with six fields and passes the explanation verifier",
+      "pass": true,
+      "detail": "Evidence-bound check passed"
+    },
+    {
+      "name": "Console: adversarial self-test refuses 4/4",
+      "pass": true,
+      "detail": "4/4 refusals"
+    },
+    {
+      "name": "Console: \"one trust score\" request is refused",
+      "pass": true,
+      "detail": "No combined score exists"
+    },
+    {
+      "name": "Verify: demo card verifies with valid signature and matching hash",
+      "pass": true,
+      "detail": "Valid signature and matching file hash"
+    },
+    {
+      "name": "Desktop: zero console errors or uncaught exceptions",
+      "pass": true,
+      "detail": "0 error event(s)"
+    },
+    {
+      "name": "mobile (390px) #/home: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "mobile (390px) #/home: lattice canvas fits the viewport",
+      "pass": true,
+      "detail": "350x300px, right edge 370px"
+    },
+    {
+      "name": "mobile (390px) #/console: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "mobile (390px) #/benchmarks: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "mobile (390px) #/download: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "Mobile pass: zero console errors or uncaught exceptions",
+      "pass": true,
+      "detail": "0 error event(s)"
+    }
+  ]
+}

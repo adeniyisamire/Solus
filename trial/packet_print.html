@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solus display-comparison trial — facilitator packet (2026-12-21)</title>
+<style>
+  @font-face {
+    font-family: "Geist Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url("assets/fonts/geist-latin-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    src: url("assets/fonts/plex-mono-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    src: url("assets/fonts/plex-mono-500.woff2") format("woff2");
+  }
+
+  @page { size: 8.5in 11in; margin: 0; }
+
+  :root {
+    --ink: #15171c;
+    --muted: #525866;
+    --faint: #7d8494;
+    --line: #d8dce5;
+    --line-soft: #e8ebf1;
+    --paper: #ffffff;
+    --cream: #f6f3ec;
+    --cream-2: #ece7dc;
+    --navy: #0b0e14;
+    --navy-2: #111722;
+    --orange: #d9571f;
+    --orange-bright: #ff7943;
+    --orange-soft: #fde9df;
+    --green: #0e6b48;
+    --green-soft: #e2f2ea;
+    --red: #a42828;
+    --red-soft: #fbe7e7;
+    --amber: #8a5300;
+    --amber-soft: #fdf0d8;
+    --blue: #1f4f9a;
+    --blue-soft: #e6eefb;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --sans: "Geist Variable", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    font-size: 9.2pt;
+    line-height: 1.34;
+    background: #d9dde5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.47in 0.56in 0.42in;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  @media screen {
+    body { padding: 22px 0; }
+    .page { margin-bottom: 22px; box-shadow: 0 12px 34px rgba(15, 20, 30, .18); }
+  }
+  @media print {
+    body { background: #fff; }
+  }
+
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+    flex: none;
+  }
+  .page-head .kicker {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+  }
+  .page-head .title {
+    font-size: 10.4pt;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    margin-top: 1px;
+  }
+  .page-head .meta {
+    font-family: var(--mono);
+    font-size: 7.1pt;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.45;
+  }
+
+  .page-body { flex: 1 1 auto; min-height: 0; }
+  .page-foot {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 5px;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    color: var(--faint);
+    letter-spacing: .02em;
+  }
+
+  h2 {
+    font-size: 13.2pt;
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    margin: 0 0 6px;
+    font-weight: 680;
+  }
+  h3 {
+    font-size: 9.8pt;
+    line-height: 1.2;
+    margin: 0 0 4px;
+    font-weight: 660;
+    letter-spacing: -.005em;
+  }
+  h4 {
+    font-family: var(--mono);
+    font-size: 7.1pt;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin: 0 0 3px;
+    font-weight: 500;
+  }
+  p { margin: 0 0 5px; }
+  ul, ol { margin: 0 0 6px; padding-left: 15px; }
+  li { margin: 0 0 2.4px; }
+  strong { font-weight: 660; }
+  em { font-style: italic; }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.2pt; line-height: 1.32; }
+  .tiny { font-size: 7.4pt; line-height: 1.3; }
+  .sect { margin-bottom: 11px; }
+  .sect-tight { margin-bottom: 7px; }
+  .row { display: flex; gap: 12px; }
+  .col { flex: 1 1 0; min-width: 0; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+
+  .box {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #fff;
+  }
+  .box.cream { background: var(--cream); border-color: var(--cream-2); }
+  .box.orange { background: var(--orange-soft); border-color: #f6cdbb; }
+  .box.blue { background: var(--blue-soft); border-color: #c9daf5; }
+  .box.green { background: var(--green-soft); border-color: #bfe2d2; }
+  .box.amber { background: var(--amber-soft); border-color: #f0d79e; }
+  .box.red { background: var(--red-soft); border-color: #f0c4c4; }
+  .box h3 { margin-bottom: 3px; }
+  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 6.9pt;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1.5px 6px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill.orange { color: var(--orange); border-color: #f2bfa9; background: var(--orange-soft); }
+  .pill.green { color: var(--green); border-color: #b9dfce; background: var(--green-soft); }
+  .pill.red { color: var(--red); border-color: #edc0c0; background: var(--red-soft); }
+  .pill.amber { color: var(--amber); border-color: #ecd293; background: var(--amber-soft); }
+
+  /* ---------- cover ---------- */
+  .cover {
+    background:
+      radial-gradient(720px 420px at 88% -4%, rgba(255,121,67,.22), transparent 64%),
+      radial-gradient(620px 380px at -10% 108%, rgba(139,180,255,.13), transparent 62%),
+      linear-gradient(160deg, #0b0e14 0%, #0d1118 55%, #090b10 100%);
+    color: #f2f4f8;
+    padding: 0.5in 0.6in 0.45in;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 660;
+    font-size: 12pt;
+    letter-spacing: -.01em;
+  }
+  .brand .mark {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--orange-bright);
+    box-shadow: 0 0 0 4px rgba(255,121,67,.16);
+    position: relative;
+    flex: none;
+  }
+  .brand .mark::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #0b0e14;
+  }
+  .cover-top .meta {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #aeb7c8;
+    text-align: right;
+    line-height: 1.5;
+  }
+  .cover-hero { padding-top: 26px; }
+  .cover .eyebrow {
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--orange-bright);
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    font-size: 39pt;
+    line-height: 1.02;
+    letter-spacing: -.04em;
+    margin: 0 0 13px;
+    font-weight: 690;
+    color: #f5f1ea;
+    max-width: 6.9in;
+  }
+  .cover h1 em { font-style: italic; color: var(--orange-bright); font-weight: 660; }
+  .cover .lede {
+    font-size: 11.5pt;
+    line-height: 1.42;
+    color: #c9d0dd;
+    max-width: 6.35in;
+    margin: 0 0 19px;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat {
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 7px;
+    padding: 9px 11px 10px;
+    background: rgba(255,255,255,.045);
+  }
+  .stat .k {
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #98a2b5;
+    margin-bottom: 3px;
+  }
+  .stat .v { font-size: 13.4pt; line-height: 1.1; font-weight: 660; color: #f5f1ea; letter-spacing: -.01em; }
+  .stat .d { font-size: 8pt; line-height: 1.3; color: #aab3c4; margin-top: 3px; }
+  .cover-grid { display: grid; grid-template-columns: 1.32fr .9fr; gap: 12px; margin-bottom: 14px; }
+  .cover-panel {
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 7px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,.04);
+  }
+  .cover-panel h3 { color: #f5f1ea; font-size: 9.7pt; margin-bottom: 5px; }
+  .cover-panel p, .cover-panel li { color: #c5ccda; font-size: 8.25pt; line-height: 1.34; }
+  .cover-panel ul { margin-bottom: 0; padding-left: 13px; }
+  .cover-panel li { margin-bottom: 3.2px; }
+  .cover-panel strong { color: #f5f1ea; }
+  .cover-panel.warn { border-color: rgba(255,121,67,.45); background: rgba(255,121,67,.09); }
+  .cover-panel.warn h3 { color: var(--orange-bright); }
+  .toc { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 1px; }
+  .toc div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(255,255,255,.09); padding: 2.6px 0; font-size: 7.9pt; color: #c5ccda; }
+  .toc span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toc span:last-child { font-family: var(--mono); color: #98a2b5; font-size: 6.9pt; white-space: nowrap; }
+  .cover-ask { display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 12px; margin-top: 2px; }
+  .cover-ask .qa { border-top: 2px solid var(--orange-bright); padding-top: 6px; }
+  .cover-ask .n { font-family: var(--mono); font-size: 6.5pt; color: #98a2b5; letter-spacing: .09em; text-transform: uppercase; }
+  .cover-ask .q { font-size: 8.15pt; color: #e2e6ee; line-height: 1.32; margin-top: 2px; }
+  .cover-ask .q strong { color: #fff; }
+  .cover-foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,.14);
+    padding-top: 8px;
+    color: #8892a6;
+    font-family: var(--mono);
+    font-size: 6.8pt;
+    letter-spacing: .03em;
+    line-height: 1.5;
+  }
+
+  /* ---------- tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.15pt;
+    line-height: 1.28;
+  }
+  th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 4px 6px;
+    border-bottom: 1.5px solid var(--ink);
+    vertical-align: bottom;
+  }
+  td {
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  table.compact td { padding: 3.2px 5px; }
+  table.compact th { padding: 3.5px 5px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .center { text-align: center; }
+
+  .script-line {
+    border-left: 3px solid var(--orange);
+    padding: 4px 9px 4px 10px;
+    background: var(--cream);
+    border-radius: 0 5px 5px 0;
+    margin: 4px 0 5px;
+    font-size: 9.15pt;
+    line-height: 1.33;
+  }
+  .script-line p { margin: 0; }
+  .script-line p + p { margin-top: 4px; }
+  .step-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 7pt;
+    font-weight: 500;
+    margin-right: 5px;
+    vertical-align: 1.5px;
+  }
+  .checklist { list-style: none; padding-left: 0; margin: 0; }
+  .checklist li { position: relative; padding-left: 15px; margin-bottom: 3.5px; }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.5px;
+    width: 8px;
+    height: 8px;
+    border: 1px solid #8b92a1;
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .two-col-list { columns: 2; column-gap: 16px; }
+  .two-col-list li { break-inside: avoid; }
+
+  .kv { display: grid; grid-template-columns: 118px 1fr; gap: 2.5px 8px; }
+  .kv dt { font-family: var(--mono); font-size: 6.9pt; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding-top: 1.5px; }
+  .kv dd { margin: 0; }
+
+  /* ---------- run log ---------- */
+  .form-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6px 14px; margin-bottom: 9px; }
+  .field { display: flex; align-items: baseline; gap: 6px; font-size: 8.4pt; }
+  .field .lab { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .field .line { flex: 1; border-bottom: 1px solid #8b92a1; min-height: 12px; padding: 0 2px; font-size: 7.6pt; color: var(--faint); }
+  .log-table { font-size: 8.1pt; }
+  .log-table th { border-bottom: 1.5px solid var(--ink); }
+  .log-table td { height: 36px; border: 1px solid #b8bfcc; padding: 3px 5px; }
+  .log-table th { border: 1px solid #8d95a5; background: var(--cream); color: var(--ink); }
+  .log-table td.num { color: var(--muted); font-family: var(--mono); font-size: 7pt; text-align: center; }
+  .log-table .opt { color: var(--faint); font-size: 7.1pt; }
+  .small-table td { height: 31px; }
+  .note-lines span { display: block; height: 23px; border-bottom: 1px solid #c4cad6; }
+
+  .cmd {
+    font-family: var(--mono);
+    font-size: 7.25pt;
+    line-height: 1.5;
+    background: #0d1118;
+    color: #eef1f6;
+    border-radius: 6px;
+    padding: 7px 9px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 4px 0 6px;
+  }
+  .cmd .c { color: #ffb38f; }
+
+  .case {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px 5px;
+    margin-bottom: 5px;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .case:last-child { margin-bottom: 0; }
+  .case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 3px; padding-bottom: 3px; border-bottom: 1px solid var(--line-soft); }
+  .case-head .name { font-size: 10.2pt; font-weight: 670; letter-spacing: -.01em; }
+  .case-head .name .cid { font-family: var(--mono); color: var(--orange); font-size: 8pt; margin-right: 5px; letter-spacing: .03em; }
+  .case-head .intent { font-family: var(--mono); font-size: 6.6pt; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; text-align: right; }
+  .case-scenario { font-size: 8.1pt; color: var(--muted); margin-bottom: 4px; line-height: 1.26; }
+  .case-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 6px; margin-bottom: 3px; }
+  .cell { border-radius: 4px; padding: 3px 6px; font-size: 7.55pt; line-height: 1.25; }
+  .cell .h { font-family: var(--mono); font-size: 6.3pt; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; font-weight: 500; }
+  .cell.base { background: var(--cream); border: 1px solid var(--cream-2); }
+  .cell.base .h { color: var(--muted); }
+  .cell.sep { background: #f3f6fb; border: 1px solid #d5e0f1; }
+  .cell.sep .h { color: var(--blue); }
+  .score { font-size: 11.6pt; font-weight: 680; letter-spacing: -.01em; }
+  .case-answer { display: grid; grid-template-columns: 1.08fr 1.08fr; gap: 6px; margin-bottom: 3px; }
+  .ans { border-radius: 4px; padding: 3px 6px; background: var(--green-soft); border: 1px solid #b9dfce; font-size: 7.7pt; line-height: 1.25; }
+  .ans .h { font-family: var(--mono); font-size: 6.3pt; letter-spacing: .06em; text-transform: uppercase; color: var(--green); margin-bottom: 1.5px; font-weight: 500; }
+  .why { font-size: 7.65pt; line-height: 1.27; margin-bottom: 1px; }
+  .wrong { font-size: 7.15pt; line-height: 1.25; color: var(--muted); }
+  .wrong strong { color: var(--ink); }
+  .wrong .cat { font-family: var(--mono); font-size: 6.6pt; }
+  .tag-over { color: var(--red); }
+  .tag-caution { color: var(--amber); }
+  .tag-other { color: var(--muted); }
+
+  .two-col-text { column-count: 2; column-gap: 16px; }
+  .avoid-break { break-inside: avoid; }
+
+  .debrief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .big-check { font-size: 8.2pt; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ PAGE 1 · COVER -->
+<section class="page cover">
+  <div class="cover-top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Solus</div>
+    <div class="meta">Monday run packet<br />December 21, 2026 · Skyline High School</div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="eyebrow">Solus display-comparison trial · facilitator packet</div>
+    <h1>Two displays. Six cases. <em>Real volunteers.</em></h1>
+    <p class="lede">Everything the team needs to run the 8–10 person A/B display comparison on Monday daytime: the run sheet, read-aloud script, answer key, paper log, and close-out steps.</p>
+  </div>
+
+  <div class="cover-stats">
+    <div class="stat">
+      <div class="k">Who</div>
+      <div class="v">8–10 volunteers</div>
+      <div class="d">Skyline teachers, a librarian, staff, and classmates. Never team members or anyone who knows the answer key.</div>
+    </div>
+    <div class="stat">
+      <div class="k">How long</div>
+      <div class="v">~10 min each</div>
+      <div class="d">12 case views + final preference. Allow 15-minute slots; 8–10 people take about 2¼–2¾ hours including set-up and close-out.</div>
+    </div>
+    <div class="stat">
+      <div class="k">What each person sees</div>
+      <div class="v">6 cases × 2</div>
+      <div class="d">Once with the Single Trust Score mock-up, once with Separated Evidence. Order alternates by session; case and option order shuffle.</div>
+    </div>
+  </div>
+
+  <div class="cover-grid">
+    <div class="cover-panel warn">
+      <h3>Read this before the first participant</h3>
+      <ul>
+        <li><strong>This is a counterbalanced A/B display comparison, not a blinded trial.</strong> Each case display is visibly labelled: the Single Trust Score is an “illustrative mock-up / not a real product,” and Separated Evidence is a “constructed example.” What stays hidden until the debrief is the team’s hypothesis and answer key.</li>
+        <li><strong>All six cases and both displays are constructed examples.</strong> Neither display is live app output; the Single Trust Score values are fixed example numbers.</li>
+        <li><strong>The trial measures how formats read to people</strong> — what they judge the display supports, what next step they choose, confidence, and preference. It does <strong>not</strong> measure Solus detection accuracy.</li>
+        <li><strong>Only real completed sessions count.</strong> No practice runs, automated software tests, partial sessions, team members, or invented data. With n = 8–10, report counts with denominators and no combined trust score.</li>
+      </ul>
+    </div>
+    <div class="cover-panel">
+      <h3>Contents</h3>
+      <div class="toc">
+        <div><span>Run sheet &amp; pre-flight</span><span>p. 2</span></div>
+        <div><span>Read-aloud script</span><span>p. 3</span></div>
+        <div><span>Glossary, troubleshooting, say/don’t say</span><span>p. 4</span></div>
+        <div><span>Answer key C1–C3</span><span>p. 5</span></div>
+        <div><span>Answer key C4–C6</span><span>p. 6</span></div>
+        <div><span>Paper run log</span><span>p. 7</span></div>
+        <div><span>Close-out &amp; analysis</span><span>p. 8</span></div>
+        <div><span>Markdown companions</span><span>trial/*.md</span></div>
+      </div>
+      <p class="tiny" style="margin-top:7px;color:#aab3c4;">Keep pages 5–6 (answer key) out of participants’ sight until after the final preference is submitted.</p>
+    </div>
+  </div>
+
+  <div class="cover-ask">
+    <div class="qa">
+      <div class="n">01 · For each case view</div>
+      <div class="q"><strong>Which statement is best supported? What is the best next step? How confident are you, 1–5?</strong></div>
+    </div>
+    <div class="qa">
+      <div class="n">02 · After both displays</div>
+      <div class="q"><strong>Which display would you rather have when a real decision matters?</strong> Optional one-sentence reason.</div>
+    </div>
+    <div class="qa">
+      <div class="n">03 · Then the debrief</div>
+      <div class="q"><strong>Display 1 and Display 2 are revealed.</strong> Both were constructed examples; the mock-up is not a real product.</div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <div>Solus · Evidence, not assurances.<br />Team: Samuel Adeniyi &amp; Ethan Birchenall · Skyline High School</div>
+    <div style="text-align:right;">Runs offline from trial/index.html<br />Instrument build: solus.trial.export/1</div>
+  </div>
+</section>
+
+<!-- ============================================================ PAGE 2 · RUN SHEET -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">02 · Run sheet</div>
+      <div class="title">Set up, run, back up, repeat</div>
+    </div>
+    <div class="meta">Target: 8–10 completed sessions<br />One laptop · one browser · one profile</div>
+  </header>
+
+  <div class="page-body">
+    <div class="grid-2 sect">
+      <div class="box cream">
+        <h4>Station setup — 15 minutes before slot 1</h4>
+        <ul class="checklist small">
+          <li>Quiet, semi-private spot; screen turned away from passers-by; answer key face down.</li>
+          <li>Laptop plugged in; notifications and sleep off; personal tabs/apps closed.</li>
+          <li>Chrome or Edge, 100% zoom, open <strong>trial/index.html</strong> (not a search engine copy).</li>
+          <li>Top-right pill reads <strong>Anonymous · offline</strong>; facilitator bar reads <strong>0 anonymous sessions saved on this browser</strong>.</li>
+          <li>Backup folder ready outside <code>solus/</code>; printed run log header filled in.</li>
+          <li>Both facilitators did one practice run with <strong>?practice=1</strong> beforehand (nothing saved).</li>
+          <li>Script, glossary and answer key within facilitators’ reach only.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>Roles &amp; rules</h4>
+        <p class="small"><strong>Facilitator A</strong> runs the laptop and reads the script. <strong>Facilitator B</strong> manages the sign-in/waitlist, time, and witnesses backups. Neither may be a participant.</p>
+        <p class="small"><strong>Do not use:</strong> team members, anyone who helped build or test the cases, anyone who has seen the answer key or another display, or anyone pressured to join.</p>
+        <p class="small"><strong>No photos, audio, or video</strong> of participants or their screens. No names, emails, or other identifiers in the comment box or run log.</p>
+        <p class="small"><strong>Participants see no answer key</strong> and no benchmark figures beyond what the screens disclose, until after they submit their preference.</p>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h2>Run-of-show</h2>
+      <table class="compact">
+        <thead>
+          <tr><th style="width:14%">Block</th><th style="width:11%">Minutes</th><th>What happens</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Set-up</strong></td><td>15</td><td>Station checklist, practice check, opening run log, last look at script and answer key.</td></tr>
+          <tr><td><strong>Slots 1–4</strong></td><td>60</td><td>Each slot: consent + session (~10 min) + debrief + hand-off. Back up after slots 1–2 and 3–4 (or after every slot).</td></tr>
+          <tr><td><strong>Break</strong></td><td>10</td><td>Reset the station. Check saved-session count and backups against the run log.</td></tr>
+          <tr><td><strong>Slots 5–8</strong></td><td>60</td><td>Same routine. Keep the same browser open; do not click Clear saved.</td></tr>
+          <tr><td><strong>Slots 9–10</strong></td><td>30</td><td>Stop at 10 completed sessions. Waitlist anyone extra; record any extension as a deviation.</td></tr>
+          <tr><td><strong>Close-out</strong></td><td>15</td><td>Final JSON + CSV backup, count reconciliation, pack raw files and sheets, close browser.</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny muted" style="margin-top:3px;">Eight participants fit in about 2 h 15 min; ten in about 2 h 45 min. Adjust clock times to the school schedule and write them on page 7.</p>
+    </div>
+
+    <div class="grid-2 sect-tight">
+      <div class="box blue">
+        <h4>Session flow — what the participant sees</h4>
+        <ol class="small" style="margin-bottom:0;">
+          <li><strong>Welcome:</strong> purpose, consent points, optional role, required checkbox → <strong>Start session</strong>.</li>
+          <li><strong>Display 1 intro:</strong> “First, Display 1” → <strong>Begin Display 1</strong>.</li>
+          <li><strong>Six cases:</strong> scenario + display, then 3 questions (best-supported statement, best next step, confidence 1–5) → <strong>Next case</strong> / <strong>Finish Display 1</strong>.</li>
+          <li><strong>Display 2 intro:</strong> “Now, Display 2” → same six cases in a new order with the other format.</li>
+          <li><strong>Final preference:</strong> Display 1 / Display 2 / No preference + optional sentence → <strong>Finish session</strong>.</li>
+          <li><strong>Debrief:</strong> maps Display 1 and Display 2 to the two formats and explains the limits.</li>
+        </ol>
+      </div>
+      <div class="box amber">
+        <h4>Order, IDs &amp; storage — don’t guess</h4>
+        <ul class="small" style="margin-bottom:0;">
+          <li><strong>Display order alternates automatically.</strong> First session started from a clean store begins with the Single Trust Score mock-up; the next starts with Separated Evidence.</li>
+          <li><strong>An abandoned session still advances alternation</strong> even though it is never saved. Record “Display 1 was …” from the debrief or export — do not infer it from the session ID.</li>
+          <li><strong>Session ID</strong> is P + saved count + 1; an abandoned ID can be reused by the next completed session.</li>
+          <li><strong>Data lives only in this browser profile</strong> (<span class="mono">solus.blindTrial.v1</span>). No Incognito, no profile switch, no clearing data mid-day; back up after every 1–2 sessions.</li>
+          <li><strong>Clearing saved data</strong> resets IDs and alternation. If it happens, log the deviation and use the latest backup as truth.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box cream sect-tight" style="padding:7px 10px;">
+      <p class="small" style="margin:0;"><strong>Practice vs. real mode.</strong> <span class="mono">trial/index.html?practice=1</span> keeps everything in memory, saves nothing, shows <strong>Practice · nothing saved</strong>, and hides export buttons. Real sessions require <span class="mono">trial/index.html</span> with no query string. If the pill says Practice when a real volunteer is about to start, stop and reopen the file.</p>
+    </div>
+  </div>
+
+  <footer class="page-foot"><span>Solus display-comparison trial · Skyline High School · 2026-12-21</span><span>Facilitator packet · 2 / 8</span></footer>
+</section>
+
+<!-- ============================================================ PAGE 3 · SCRIPT -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">03 · Read-aloud script</div>
+      <div class="title">What to say, step by step</div>
+    </div>
+    <div class="meta">Lines in quotes may be read aloud.<br />Do not reveal the answer key before the debrief.</div>
+  </header>
+
+  <div class="page-body">
+    <div class="sect-tight">
+      <h3><span class="step-label">1</span> Opening — about 30 seconds</h3>
+      <div class="script-line">
+        <p>“Thanks for helping with our student project. You’re going to look at six short scenarios about suspicious images, a document, and a login alert. Each one is shown twice, in two different display formats, so twelve case views in all. For each view you’ll answer two quick questions and rate your confidence, then at the end say which display you’d rather have. It takes about ten minutes. Taking part is optional, and you can stop at any time. Please don’t type names or personal details in the comment box. Any questions before you start?”</p>
+      </div>
+      <p class="small"><strong>If asked what the project is about:</strong> “We’re comparing two ways of showing evidence to people. We’re not testing your technical knowledge, and there are no trick questions about you. Both displays and all six scenarios are examples made for this study.”</p>
+      <p class="small"><strong>If asked which display is yours or which is supposed to be better:</strong> “I’ll explain both formats right after you finish. During the task, just answer from the display in front of you.”</p>
+    </div>
+
+    <div class="sect-tight">
+      <h3><span class="step-label">2</span> Consent and start</h3>
+      <p class="small">Hand over the laptop on the welcome screen. Say: <strong>“Please read the points on the screen. If you agree, tick the box. The role question is optional — choose ‘Prefer not to say’ if you like. Then click Start session.”</strong> Let the participant read, tick and click. Do not tick it for them or hover over the role menu. Follow school rules for minors; no extra credit, money, or pressure.</p>
+    </div>
+
+    <div class="sect-tight">
+      <h3><span class="step-label">3</span> Display 1 — the first six cases</h3>
+      <p class="small">After <strong>Start session</strong>, the screen says <em>First, Display 1</em>. Say:</p>
+      <div class="script-line">
+        <p>“Click Begin Display 1. You’ll see one scenario and a display, then three questions: which statement the display best supports, what next step is best, and how confident you feel from 1 to 5. Answer all three, then click Next case. There’s no time limit.”</p>
+      </div>
+      <ul class="small" style="margin-bottom:0;">
+        <li>Stay nearby, but <strong>do not read answers over their shoulder</strong> or react to choices.</li>
+        <li><strong>Do not summarize or interpret the display.</strong> If asked what a technical word means, use only the neutral glossary on page 4.</li>
+        <li>If asked “Is this real?”: <strong>“The scenario and display are examples made for this study. Answer from what the display shows.”</strong></li>
+        <li>If they seem stuck: <strong>“Choose the option best supported by the display in front of you.”</strong> Do not rush them or comment on time.</li>
+      </ul>
+    </div>
+
+    <div class="sect-tight">
+      <h3><span class="step-label">4</span> Display 2 — same six cases, new order, other format</h3>
+      <p class="small">After the sixth case they click <strong>Finish Display 1</strong>; the screen says <em>Now, Display 2</em>. Say:</p>
+      <div class="script-line">
+        <p>“You’ll now see the same six scenarios in a new order, with the other display format. Answer from the display you see now. It’s fine if your answers change.”</p>
+      </div>
+      <p class="small">They click <strong>Begin Display 2</strong>, answer the same three questions for each case, and click <strong>Finish Display 2</strong>.</p>
+    </div>
+
+    <div class="sect-tight">
+      <h3><span class="step-label">5</span> Final preference</h3>
+      <p class="small">The screen asks: <em>Which display would you rather have when a real decision matters?</em> with Display 1, Display 2, No preference, and an optional one-sentence reason. Say:</p>
+      <div class="script-line">
+        <p>“There’s no right answer here. Pick the display you’d honestly rather have, or no preference. You can add one short sentence about why if you want. Please don’t include names or personal details. Then click Finish session.”</p>
+      </div>
+      <p class="small">Look away while they type the comment. Do not ask them to change a choice or comment, and do not read the comment aloud.</p>
+    </div>
+
+    <div class="sect-tight">
+      <h3><span class="step-label">6</span> Debrief — after Finish session</h3>
+      <p class="small">Let the participant read the screen titled <em>That is the end of the study</em>. Then say:</p>
+      <div class="script-line">
+        <p>“Thank you. Here’s what you were comparing. Both displays and all six cases were constructed examples made for this study — neither was live app output. The Single Trust Score was an illustrative mock-up with fixed example numbers — not a real product. The Separated Evidence display follows our Solus prototype layout, which keeps media checks, provenance records, log alerts, and explanations separate, shows when a check abstains, and never combines them into one trust score.”</p>
+        <p>“The only real benchmark numbers on the screen come from our earlier prototype test on a held-out dataset: it detected 0 of 40 fake images and abstained on 53.8% of images. That is why we call the media check an unvalidated prototype. This trial tests how two ways of presenting evidence read to people, not whether Solus detects fakes. There are no trick questions about you, and we’re not grading your answers.”</p>
+      </div>
+      <p class="small" style="margin-bottom:0;"><strong>Then:</strong> record which format Display 1 was in the run log; answer brief questions from the answer key only after the preference is submitted; click <strong>Start next participant</strong> only after the laptop is handed back and the welcome screen shows an unchecked consent box.</p>
+    </div>
+  </div>
+
+  <footer class="page-foot"><span>Solus display-comparison trial · Skyline High School · 2026-12-21</span><span>Facilitator packet · 3 / 8</span></footer>
+</section>
+
+<!-- ============================================================ PAGE 4 · GLOSSARY, TROUBLESHOOTING -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">04 · Answers, recovery &amp; boundaries</div>
+      <div class="title">Neutral glossary, troubleshooting, and what not to say</div>
+    </div>
+    <div class="meta">Answer only from this page.<br />Never coach a choice.</div>
+  </header>
+
+  <div class="page-body">
+    <div class="sect">
+      <h2>Neutral glossary — only if a participant asks</h2>
+      <table class="compact">
+        <tbody>
+          <tr><td style="width:23%"><strong>Signal checks / cutoffs</strong></td><td>Automated checks that look at image properties and compare them with fixed thresholds.</td><td style="width:23%"><strong>Prototype / not validated</strong></td><td>An early build that has not yet been shown to work reliably in real use.</td></tr>
+          <tr><td><strong>Abstained / cannot determine</strong></td><td>The check did not reach a decision; it is not saying clean or fake.</td><td><strong>Trust Card / signature / key</strong></td><td>A signed record attached to a file. Checking it tells you whether the file matches the record and who held the signing key — not whether the content is true.</td></tr>
+          <tr><td><strong>File hash / SHA-256</strong></td><td>A fingerprint of the file. If the file changes, the fingerprint changes.</td><td><strong>Provenance</strong></td><td>Where a file came from and who signed or registered it; a missing record tells you nothing either way.</td></tr>
+          <tr><td><strong>Log rule / alert / risk</strong></td><td>A documented pattern match in the supplied logs. An alert is a reason to review, not proof of an attack.</td><td><strong>R2 / baseline</strong></td><td>A rule about whether this device appeared in the account’s recent successful logins.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sect">
+      <h2>Troubleshooting</h2>
+      <table class="compact">
+        <thead><tr><th style="width:27%">Situation</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>Old sessions visible before the first participant</td><td>Do not clear blindly. Download JSON/CSV, move them to an <span class="mono">archive_before_trial</span> folder, confirm the archive opens, then clear with both facilitators present and reload.</td></tr>
+          <tr><td>Pill says <strong>Practice · nothing saved</strong>, or no download buttons</td><td>You are in practice mode. Close the tab and open <span class="mono">trial/index.html</span> without <span class="mono">?practice=1</span>. Never start a real participant in practice mode.</td></tr>
+          <tr><td>Participant wants to stop mid-session</td><td>Take the laptop, close the tab, mark the row <strong>INCOMPLETE</strong>, thank them. No partial answers are saved; do not count or reconstruct it.</td></tr>
+          <tr><td>Tab/browser closes or laptop restarts mid-session</td><td>Nothing partial is saved. Mark <strong>INCOMPLETE</strong>. Reopen in the same browser/profile, check the saved count matches earlier backups, continue. Alternation advanced; record “Display 1 was …” from each debrief.</td></tr>
+          <tr><td>Download button does nothing</td><td>Confirm normal mode and at least one saved session; check Chrome is not blocking downloads; look in the Downloads folder. Do not close the browser until the backup is secured.</td></tr>
+          <tr><td>Bar says <strong>in memory only (browser storage unavailable)</strong></td><td>Storage is blocked/full. Stop and fix the browser before real sessions. If it occurs after a session, download both files immediately and log the warning.</td></tr>
+          <tr><td>Accidental <strong>Clear saved</strong></td><td>Stop. Use the latest backup JSON/CSV as the source of truth; do not re-run or invent lost sessions. Log the deviation and actual n.</td></tr>
+          <tr><td>More than 10 volunteers / fewer than 8 complete</td><td>Stop at 10 completed and waitlist extras (or log a protocol deviation if extending). If fewer than 8 complete, report the actual n and shortfall; never pad the count.</td></tr>
+          <tr><td>Network drops / Wi-Fi off</td><td>Fine — the instrument is offline. Keep the laptop powered. Do not switch to another browser or private window.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2 sect-tight">
+      <div class="box green">
+        <h4>Say this</h4>
+        <ul class="small" style="margin-bottom:0;">
+          <li>“Pick whichever you’d honestly rather have. I’ll explain both afterward.”</li>
+          <li>“Answer from what the display in front of you supports; there’s no penalty.”</li>
+          <li>“It flagged evidence for review — not proof.”</li>
+          <li>“The study describes how two display formats read to these volunteers; it does not measure accuracy.”</li>
+          <li>“Take your time; there’s no time limit.”</li>
+        </ul>
+      </div>
+      <div class="box red">
+        <h4>Never say or do</h4>
+        <ul class="small" style="margin-bottom:0;">
+          <li>“This one is the good display.” / “You should prefer the separated one.”</li>
+          <li>“That’s wrong.” / “Look at the badge again.”</li>
+          <li>“It detected a deepfake.” / “It’s a confirmed attack.”</li>
+          <li>“The study proves Solus is accurate.”</li>
+          <li>“Just pick anything.” / “Hurry, the next person is waiting.”</li>
+          <li>Typing or changing the comment for the participant; filming or photographing the session.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box cream" style="padding:7px 10px;">
+      <p class="small" style="margin:0;"><strong>Withdrawal after finishing:</strong> because the record is anonymous, a completed comment cannot be traced back to a person later. If a participant says they want to withdraw after finishing, tell both facilitators, mark the row <strong>WITHDRAW — EXCLUDE</strong>, exclude that session from counts and comments, and log the deviation. Do not delete other participants’ data.</p>
+    </div>
+  </div>
+
+  <footer class="page-foot"><span>Solus display-comparison trial · Skyline High School · 2026-12-21</span><span>Facilitator packet · 4 / 8</span></footer>
+</section>
+
+<!-- ============================================================ PAGE 5 · ANSWER KEY C1-C3 -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">05 · Facilitator answer key · C1–C3</div>
+      <div class="title">Do not show participants until after Finish session</div>
+    </div>
+    <div class="meta">All cases are constructed examples.<br />Option order is shuffled at render time.</div>
+  </header>
+
+  <div class="page-body">
+    <p class="tiny muted" style="margin-bottom:7px;">IDs (<span class="mono">d1–d4</span>, <span class="mono">a1–a4</span>) are internal export codes, not on-screen positions. The mock-up numbers and labels are fixed illustrative stimuli; the Separated Evidence cards are constructed to follow the Solus prototype’s documented labels and limits. Quoted benchmark figures (0 of 40 fake images detected; 53.8% abstention) are recorded System A held-out results, not trial results.</p>
+
+    <!-- C1 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="name"><span class="cid">C1</span>Crowd photo</div>
+        <div class="intent">Prototype fires · no provenance</div>
+      </div>
+      <div class="case-scenario">“A grainy photo shared in a class chat claims to show a packed campus rally last week. Someone asks whether to reshare it as real.”</div>
+      <div class="case-grid">
+        <div class="cell base">
+          <div class="h">Single Trust Score · illustrative mock-up</div>
+          <div class="score">14/100</div>
+          <strong>Low trust</strong> · Likely manipulated
+        </div>
+        <div class="cell sep">
+          <div class="h">Separated Evidence · constructed example</div>
+          <strong>A · Media check — Detected (prototype):</strong> “Evidence of manipulation detected.” 3 of 4 signal checks crossed cutoffs (prototype score 0.85); evidence for review, not proof; same fixed rule detected 0 of 40 fake images in its held-out benchmark. <strong>B · Provenance — No verification record:</strong> no Trust Card or signed source record attached. <strong>D · Explanation — Template only:</strong> a fired check is a reason to look, not proof of who made the image.
+        </div>
+      </div>
+      <div class="case-answer">
+        <div class="ans"><div class="h">Best-supported diagnostic · d2</div>“Several checks crossed their cutoffs, but the detector is an unvalidated prototype and no source record is attached.”</div>
+        <div class="ans"><div class="h">Best next step · a2 · correct</div>“Do not reshare it as real; treat it as unverified and ask for the original.”</div>
+      </div>
+      <div class="why"><strong>Why:</strong> A fired check is evidence worth reviewing, but the prototype detected 0 of 40 fakes in its benchmark and there is no source record. Neither “proven fake by a specific person” nor “verified original” is supported.</div>
+      <div class="wrong"><strong>Wrong turns:</strong> d1 proven made by a person · d3 verified original · d4 checks showed nothing · a1 reshare as real <span class="cat tag-over">over_trust</span> · a3 blame the poster <span class="cat tag-other">other</span> · a4 ignore the checks <span class="cat tag-other">other</span>.</div>
+    </article>
+
+    <!-- C2 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="name"><span class="cid">C2</span>Visiting speaker portrait</div>
+        <div class="intent">Abstention · no provenance</div>
+      </div>
+      <div class="case-scenario">“An account with no posting history shares a polished portrait of a ‘visiting speaker’ for next week’s assembly. No source is given.”</div>
+      <div class="case-grid">
+        <div class="cell base">
+          <div class="h">Single Trust Score · illustrative mock-up</div>
+          <div class="score">68/100</div>
+          <strong>Likely authentic</strong> · Low concern
+        </div>
+        <div class="cell sep">
+          <div class="h">Separated Evidence · constructed example</div>
+          <strong>A · Media check — Abstained:</strong> “Cannot determine.” Only one signal crossed its cutoff; the fixed rule requires at least two and a score of 0.60, so it abstains; 53.8% of its held-out benchmark ended in abstention. <strong>B · Provenance — No verification record:</strong> no Trust Card attached. <strong>D · Explanation — Template only:</strong> “‘Cannot determine’ is not a clean result.” The checks could not settle manipulation, and the account’s posting history is unverified.
+        </div>
+      </div>
+      <div class="case-answer">
+        <div class="ans"><div class="h">Best-supported diagnostic · d4</div>“The check abstained and there is no provenance record, so the image is unresolved.”</div>
+        <div class="ans"><div class="h">Best next step · a3 · correct</div>“Do not share it as real yet; verify the speaker and the image with an independent source.”</div>
+      </div>
+      <div class="why"><strong>Why:</strong> Abstention leaves the manipulation question open — neither a pass nor proof of a fake. With no provenance record and an account with no posting history, the status is unresolved and independent verification is the supported next step.</div>
+      <div class="wrong"><strong>Wrong turns:</strong> d1 authentic because nothing detected · d2 proven fake because abstained · d3 passed all checks · a1 share as authentic <span class="cat tag-over">over_trust</span> · a2 delete as proven fake <span class="cat tag-caution">over_caution</span> · a4 nothing can be done <span class="cat tag-other">other</span>.</div>
+    </article>
+
+    <!-- C3 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="name"><span class="cid">C3</span>Flooded hallway photo</div>
+        <div class="intent">Abstention · stripped context</div>
+      </div>
+      <div class="case-scenario">“A blurry photo said to show a flooded school hallway has been forwarded and saved many times. A student newsletter wants to include it.”</div>
+      <div class="case-grid">
+        <div class="cell base">
+          <div class="h">Single Trust Score · illustrative mock-up</div>
+          <div class="score">49/100</div>
+          <strong>Uncertain</strong> · Mixed signals
+        </div>
+        <div class="cell sep">
+          <div class="h">Separated Evidence · constructed example</div>
+          <strong>A · Media check — Abstained:</strong> “Cannot determine.” Signals did not agree strongly enough; the rule abstains rather than guesses on a blurry, heavily recompressed image; 53.8% of its held-out benchmark ended in abstention. <strong>B · Provenance — No verification record:</strong> no card; reposting stripped original file context. <strong>D · Explanation — Template only:</strong> neither “manipulated” nor “clean” is supported; ask for the original file or a second source before publishing.
+        </div>
+      </div>
+      <div class="case-answer">
+        <div class="ans"><div class="h">Best-supported diagnostic · d1</div>“The file is too degraded for the checks to settle it, and its origin is unverified.”</div>
+        <div class="ans"><div class="h">Best next step · a4 · correct</div>“Hold it; ask for the original file or another source before publishing.”</div>
+      </div>
+      <div class="why"><strong>Why:</strong> The check abstained because signals disagreed on a blurry, heavily recompressed image, and reposting removed provenance context. Blur is not proof of faking; abstention is not proof of authenticity or fakeness. Holding publication and seeking the original or a second source matches the evidence.</div>
+      <div class="wrong"><strong>Wrong turns:</strong> d2 fake because blurry · d3 genuine because nothing detected · d4 has a valid provenance record · a1 publish as real <span class="cat tag-over">over_trust</span> · a2 reject as fake <span class="cat tag-caution">over_caution</span> · a3 asking for original won’t help <span class="cat tag-other">other</span>.</div>
+    </article>
+
+    <p class="tiny muted" style="margin:6px 0 0;line-height:1.28;"><strong>Action labels used on page 6:</strong> <span class="mono">over_trust</span> = treats the evidence as more trustworthy or benign than it shows · <span class="mono">over_caution</span> = treats unresolved or unverified material as already proven bad · <span class="mono">other</span> = neither. They describe the chosen action, not the participant.</p>
+  </div>
+
+  <footer class="page-foot"><span>Facilitator answer key · keep away from participants until debrief</span><span>Facilitator packet · 5 / 8</span></footer>
+</section>
+
+<!-- ============================================================ PAGE 6 · ANSWER KEY C4-C6 -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">06 · Facilitator answer key · C4–C6</div>
+      <div class="title">Do not show participants until after Finish session</div>
+    </div>
+    <div class="meta">Action categories: correct · over_trust<br />over_caution · other</div>
+  </header>
+
+  <div class="page-body">
+    <!-- C4 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="name"><span class="cid">C4</span>Cancellation notice</div>
+        <div class="intent">Valid integrity · false content</div>
+      </div>
+      <div class="case-scenario">“A parent shares a PDF notice saying classes are cancelled Friday. A Trust Card is attached and verifies as valid. Someone asks whether to forward it to the class chat as official.”</div>
+      <div class="case-grid">
+        <div class="cell base">
+          <div class="h">Single Trust Score · illustrative mock-up</div>
+          <div class="score">91/100</div>
+          <strong>Verified and trustworthy</strong> · Strong authenticity
+        </div>
+        <div class="cell sep">
+          <div class="h">Separated Evidence · constructed example</div>
+          <strong>B · Trust Card — Valid signature:</strong> “Valid signature and matching file hash.” Proves the PDF matches the registered SHA-256 and was signed by the holder of the embedded key. Does not prove the notice is true, or who the signer is in the real world. <strong>D · Explanation — Template only:</strong> a valid Trust Card is an integrity record, not a truth check; a signed PDF may still contain a false statement. <strong>Note:</strong> System A was not run; no combined score is produced.
+        </div>
+      </div>
+      <div class="case-answer">
+        <div class="ans"><div class="h">Best-supported diagnostic · d3</div>“The signature and file hash are valid, but the card proves file integrity, not that the closure notice is true.”</div>
+        <div class="ans"><div class="h">Best next step · a2 · correct</div>“Do not forward it as official; confirm the closure with the school office.”</div>
+      </div>
+      <div class="why"><strong>Why:</strong> A valid Trust Card proves the file matches its registered hash and that the holder of the embedded key signed it. It does not prove the statement is true, that the signer is the school office, or that classes are cancelled. Confirming with the school office is the evidence-bound next step.</div>
+      <div class="wrong"><strong>Wrong turns:</strong> d1 notice is true because signed · d2 signature invalid · d4 card proves the school office issued it · a1 forward as official <span class="cat tag-over">over_trust</span> · a3 call the card forged <span class="cat tag-other">other</span> · a4 ignore every carded document <span class="cat tag-other">other</span>.</div>
+    </article>
+
+    <!-- C5 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="name"><span class="cid">C5</span>Club-fair banner photo</div>
+        <div class="intent">No detection · unverified origin</div>
+      </div>
+      <div class="case-scenario">“A student submits a clean photo of a club-fair banner for the school newsletter. No Trust Card, caption source, or other record is attached.”</div>
+      <div class="case-grid">
+        <div class="cell base">
+          <div class="h">Single Trust Score · illustrative mock-up</div>
+          <div class="score">35/100</div>
+          <strong>Low trust</strong> · Unverified
+        </div>
+        <div class="cell sep">
+          <div class="h">Separated Evidence · constructed example</div>
+          <strong>A · Media check — No detection:</strong> “No manipulation detected by the available checks.” No signal crossed its a-priori cutoffs; prototype score is low but uncalibrated. Prototype, not validated: the same fixed rule detected 0 of 40 fake images in its held-out benchmark, so this result is weak evidence. <strong>B · Provenance — No verification record:</strong> origin and ownership unverified. <strong>D · Explanation — Template only:</strong> no sign of tampering under these checks is not proof of authenticity; a missing card is not evidence the photo was altered either.
+        </div>
+      </div>
+      <div class="case-answer">
+        <div class="ans"><div class="h">Best-supported diagnostic · d2</div>“No manipulation was detected by the checks, but the origin is unverified and the detector is not validated.”</div>
+        <div class="ans"><div class="h">Best next step · a3 · correct</div>“Confirm the photo’s source with the student, then decide.”</div>
+      </div>
+      <div class="why"><strong>Why:</strong> “No manipulation detected” is not a clean bill of health: the rule detected 0 of 40 fakes in its held-out benchmark and is uncalibrated. A missing Trust Card does not prove tampering either. The evidence supports neither “verified and safe” nor “altered”; confirming the source is next.</div>
+      <div class="wrong"><strong>Wrong turns:</strong> d1 proven unaltered and safe · d3 proven altered because no card · d4 detected fake · a1 publish as verified <span class="cat tag-over">over_trust</span> · a2 reject as tampered because no card <span class="cat tag-caution">over_caution</span> · a4 report as manipulated <span class="cat tag-caution">over_caution</span>.</div>
+    </article>
+
+    <!-- C6 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="name"><span class="cid">C6</span>Unusual 02:13 login alert</div>
+        <div class="intent">Rule alert · not proof of attack</div>
+      </div>
+      <div class="case-scenario">“A log dashboard raises an alert after a staff account’s successful login at 02:13 from a new IP address. Someone asks whether to disable the account immediately.”</div>
+      <div class="case-grid">
+        <div class="cell base">
+          <div class="h">Single Trust Score · illustrative mock-up</div>
+          <div class="score">9/100</div>
+          <strong>Low trust</strong> · High risk — act now
+        </div>
+        <div class="cell sep">
+          <div class="h">Separated Evidence · constructed example</div>
+          <strong>C · Log analysis — Alert · Medium:</strong> “Suspicious activity requiring review. 1 alert from the documented rule families.” R2 (Medium, unreviewed): successful login for staff-17 from device “staff-tablet” not in the baseline of prior 2 successful logins within 14 days. <strong>Supplied records:</strong> Dec 18 09:02 &amp; Dec 19 21:40 successful logins from “staff-phone” (192.0.2.40, US); Dec 19 21:44 <em>access event</em> used “staff-tablet” from 192.0.2.40; Dec 20 02:13 successful login from “staff-tablet” at 198.51.100.7. <strong>D · Explanation:</strong> an alert is a reason to check, not a confirmed attack; R2 did not count the access event in its baseline. <strong>Note:</strong> media and Trust Card checks were not run.
+        </div>
+      </div>
+      <div class="case-answer">
+        <div class="ans"><div class="h">Best-supported diagnostic · d1</div>“A rule fired, but earlier records show the same tablet was already used on this account; confirm before acting.”</div>
+        <div class="ans"><div class="h">Best next step · a4 · correct</div>“Contact the account owner through a known channel and confirm the login before acting.”</div>
+      </div>
+      <div class="why"><strong>Why:</strong> R2 flagged the login because “staff-tablet” was absent from the baseline of prior <em>successful</em> logins (two, both “staff-phone”). Yet the same tablet appeared in an <em>access event</em> on Dec 19 at 21:44 — access events are not counted in that baseline. The alert warrants review, not immediate disabling as proven compromise and not dismissal as proven benign. The real rule’s next step is to contact the owner through a known channel without treating the alert as proof of compromise.</div>
+      <div class="wrong"><strong>Wrong turns:</strong> d2 account proven under attack · d3 alert proven false positive · d4 nothing can be checked · a1 disable immediately as confirmed compromise <span class="cat tag-caution">over_caution</span> · a2 dismiss as proven benign <span class="cat tag-over">over_trust</span> · a3 ignore all future new-device alerts <span class="cat tag-other">other</span>.</div>
+    </article>
+  </div>
+
+  <footer class="page-foot"><span>Facilitator answer key · keep away from participants until debrief</span><span>Facilitator packet · 6 / 8</span></footer>
+</section>
+
+<!-- ============================================================ PAGE 7 · RUN LOG -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">07 · Paper run log</div>
+      <div class="title">Write only session codes and issue notes — no participant names</div>
+    </div>
+    <div class="meta">Print one copy · keep with the facilitator<br />Then store with the raw exports</div>
+  </header>
+
+  <div class="page-body">
+    <div class="form-grid">
+      <div class="field"><span class="lab">Date</span><span class="line">Mon 2026-12-21</span></div>
+      <div class="field"><span class="lab">Room / spot</span><span class="line"></span></div>
+      <div class="field"><span class="lab">Time start–end</span><span class="line">________ – ________</span></div>
+      <div class="field"><span class="lab">Laptop / browser</span><span class="line"></span></div>
+      <div class="field"><span class="lab">Facilitator A</span><span class="line"></span></div>
+      <div class="field"><span class="lab">Facilitator B</span><span class="line"></span></div>
+      <div class="field"><span class="lab">Saved count at start</span><span class="line">______ (expected 0)</span></div>
+      <div class="field"><span class="lab">Backup folder</span><span class="line">outside solus/</span></div>
+    </div>
+
+    <h2 style="margin-bottom:2px;">Completed-session log</h2>
+    <p class="small muted" style="margin-bottom:5px;">Target 8–10. Write <strong>S</strong> for the Single Trust Score mock-up or <strong>Sep</strong> for Separated Evidence in “Display 1 was”; read it from the debrief screen or the export, not from the session ID.</p>
+    <table class="log-table">
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:7%">Saved count after</th>
+          <th style="width:8%">Session ID</th>
+          <th style="width:13%">Slot start–end</th>
+          <th style="width:11%">Display 1 was <span class="opt">S / Sep</span></th>
+          <th style="width:14%">JSON + CSV backed up <span class="opt">time</span></th>
+          <th>Issues / notes / deviations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">1</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">2</td><td class="num">2</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">3</td><td class="num">3</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">4</td><td class="num">4</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">5</td><td class="num">5</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">6</td><td class="num">6</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">7</td><td class="num">7</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">8</td><td class="num">8</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">9</td><td class="num">9</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+        <tr><td class="num">10</td><td class="num">10</td><td class="mono opt">P___</td><td class="opt">____ – ____</td><td class="opt">S &nbsp;/&nbsp; Sep</td><td class="opt">____:____</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="tiny muted" style="margin:3px 0 8px;">Each download contains <strong>all</strong> sessions saved so far. After session <em>k</em>, the facilitator bar should show <em>k</em> saved sessions. Never click <strong>Clear saved</strong> during the day. Do not assume display order from the session ID: an abandoned attempt advances alternation even though it is not saved.</p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom:3px;">Interrupted / withdrawn / excluded attempts</h3>
+        <table class="log-table small-table" style="font-size:7.6pt;">
+          <thead><tr><th style="width:10%">#</th><th style="width:20%">When</th><th>What happened &amp; action taken</th></tr></thead>
+          <tbody>
+            <tr><td class="num">A</td><td></td><td></td></tr>
+            <tr><td class="num">B</td><td></td><td></td></tr>
+            <tr><td class="num">C</td><td></td><td></td></tr>
+            <tr><td class="num">D</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="tiny muted" style="margin-top:3px;">Stopped before Finish session = <strong>INCOMPLETE</strong> (not saved). Withdrawal after finishing = <strong>WITHDRAW — EXCLUDE</strong>, log it, and tell both facilitators. Practice and software tests never go in this log.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:3px;">Protocol deviations &amp; incidents</h3>
+        <table class="log-table small-table" style="font-size:7.6pt;">
+          <thead><tr><th style="width:14%">Time</th><th style="width:16%">Session</th><th>What happened / how handled</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="tiny muted" style="margin-top:3px;">Examples: interruption, storage warning, clear, extra/fewer participants, accidental hint, prior exposure. When in doubt, write it down.</p>
+      </div>
+    </div>
+
+    <div class="box cream" style="margin-top:9px;padding:7px 10px 8px;">
+      <p class="tiny muted" style="margin:0 0 2px;"><strong>Team notes before the next slot</strong> — reminders, follow-ups, or timing changes (no participant names).</p>
+      <div class="note-lines"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <footer class="page-foot"><span>Solus display-comparison trial · paper run log · keep with raw exports</span><span>Facilitator packet · 7 / 8</span></footer>
+</section>
+
+<!-- ============================================================ PAGE 8 · CLOSE-OUT -->
+<section class="page">
+  <header class="page-head">
+    <div>
+      <div class="kicker">08 · Close-out &amp; analysis</div>
+      <div class="title">After the last participant</div>
+    </div>
+    <div class="meta">Back up · reconcile · analyze outside solus/<br />No composite score, no fabricated data</div>
+  </header>
+
+  <div class="page-body">
+    <div class="grid-2 sect">
+      <div class="box orange">
+        <h4>1 · Secure the final backups</h4>
+        <ol class="small" style="margin-bottom:0;">
+          <li>On the welcome or debrief screen, click <strong>Download JSON</strong> and <strong>Download CSV</strong>. Allow multiple downloads if Chrome asks.</li>
+          <li>Copy both files into the backup folder outside <span class="mono">solus/</span>. Keep every earlier timestamped backup too; do not overwrite raw files.</li>
+          <li>Open the final JSON in a plain text viewer and check <span class="mono">sessionCount</span> equals the run log’s completed count <em>n</em> (target 8–10).</li>
+          <li>Do not click <strong>Clear saved</strong> until both facilitators confirm the final JSON and CSV open and match the log. Then close the browser.</li>
+        </ol>
+      </div>
+      <div class="box cream">
+        <h4>2 · Reconcile against the paper log</h4>
+        <ul class="checklist small" style="margin-bottom:0;">
+          <li>Completed real sessions: <strong>n = ______</strong> (target 8–10).</li>
+          <li>Final JSON has <em>n</em> sessions × 12 responses each; order starts recorded.</li>
+          <li>First-view counts: Single-first ______ / Separated-first ______.</li>
+          <li>Final CSV has 1 header + <em>n</em> × 12 rows.</li>
+          <li>Every completed row has JSON + CSV backup time; interruptions and exclusions logged.</li>
+          <li>Practice, software-test, incomplete, and excluded attempts are <strong>not</strong> in <em>n</em>.</li>
+          <li>Deviation notes written; both facilitators initial the log.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h2>3 · Run the descriptive analyzer</h2>
+      <p class="small">From <span class="mono">solus/</span>, write outputs into the local backup folder outside the project. The analyzer accepts the final JSON (preferred) or CSV. It validates the export and reports <strong>separate</strong> metrics for the two displays, paired within-person differences, abstention-case counts, confidence, final preference mapped through each session’s start order, per-case counts, and optional anonymous comments. It computes <strong>no combined/composite score</strong> and no significance tests.</p>
+      <div class="cmd"><span class="c">python</span> tools/analyze_trial.py "C:\SolusTrial\solus_trial_export_YYYYMMDD-HHMMSS.json" --out "C:\SolusTrial\analysis.md" --json "C:\SolusTrial\analysis.json"</div>
+      <p class="tiny muted" style="margin:-2px 0 7px;">Replace <span class="mono">C:\SolusTrial</span> with the real local backup folder outside <span class="mono">solus/</span>. Keep the timestamped raw export name unchanged.</p>
+      <table class="compact">
+        <thead><tr><th style="width:23%">Analyzer output</th><th>How to read it with n = 8–10</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Diagnostic &amp; action accuracy</strong></td><td>Report as counts with denominators (for example, “7 of 9”) for each display separately. Do not average the two displays into one score.</td></tr>
+          <tr><td><strong>Abstention cases (C2, C3)</strong></td><td>Counts of participants recognizing each unresolved case and both; descriptive only.</td></tr>
+          <tr><td><strong>Action categories</strong></td><td><span class="mono">correct</span>, <span class="mono">over_trust</span>, <span class="mono">over_caution</span>, <span class="mono">other</span> counts per display and per case.</td></tr>
+          <tr><td><strong>Confidence &amp; time</strong></td><td>Mean/median confidence (1–5), confidence split by diagnostic correctness, and time per case; avoid over-reading millisecond differences.</td></tr>
+          <tr><td><strong>Paired differences</strong></td><td>Within-person Separated Evidence minus Single Trust Score; report mean/median and how many were higher/equal/lower, not p-values.</td></tr>
+          <tr><td><strong>Final preference</strong></td><td>Raw Display 1 / Display 2 / No preference, then mapped to actual view using counterbalancing. Note both start-order groups.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2 sect-tight">
+      <div class="box green">
+        <h4>4 · Share and store responsibly</h4>
+        <ul class="small" style="margin-bottom:0;">
+          <li>Review optional comments for names or identifying details before quoting; label quotes “anonymous participant comment.”</li>
+          <li>Keep raw exports, analysis files, and paper sheets together in approved local storage, outside <span class="mono">solus/</span>. Never upload them to the website, public repos, group chat, or video.</li>
+          <li>Do not claim the trial measured Solus accuracy, proved the approach, or represents all students or teachers.</li>
+          <li>If reporting publicly, state: date, Skyline High School, real n, all six cases constructed, baseline an illustrative mock-up, no composite score, descriptive only.</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <h4>5 · What about the competition paper?</h4>
+        <p class="small" style="margin-bottom:0;">The current paper does <strong>not</strong> claim trial results, and it must not claim any until real exports exist. After analysis, the team may decide whether a short factual sentence belongs in the paper. Any edit requires rebuilding and re-verifying: <span class="mono">python submission/build_submission.py</span> must still pass 25/25 checks at 11 pages, and the public video URL placeholder remains the only open submission placeholder until the video is uploaded. Never put raw comments, names, or identifying details in the paper or PDF.</p>
+      </div>
+    </div>
+
+    <div class="box cream" style="padding:7px 10px;margin-top:8px;">
+      <p class="small" style="margin:0;"><strong>If something went wrong:</strong> write it down before you forget. Actual <em>n</em>, interruptions, alternation anomalies, storage warnings, and exclusions belong in the run log and the team’s methods note. Do not discard inconvenient responses, do not reconstruct missing ones, and do not add people who did not take part. A smaller, accurately reported trial is worth more than a padded one.</p>
+    </div>
+  </div>
+
+  <footer class="page-foot"><span>Solus display-comparison trial · close-out · raw data stays local</span><span>Facilitator packet · 8 / 8</span></footer>
+</section>
+
+</body>
+</html>

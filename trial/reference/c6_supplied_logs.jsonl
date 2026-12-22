@@ -1,0 +1,4 @@
+{"event_id":"EVT-001201","timestamp":"2026-12-18T09:02:00Z","event_type":"auth_success","user":"staff-17","ip":"192.0.2.40","device":"staff-phone","country":"US"}
+{"event_id":"EVT-001202","timestamp":"2026-12-19T21:40:00Z","event_type":"auth_success","user":"staff-17","ip":"192.0.2.40","device":"staff-phone","country":"US"}
+{"event_id":"EVT-001203","timestamp":"2026-12-19T21:44:00Z","event_type":"access","user":"staff-17","ip":"192.0.2.40","device":"staff-tablet","country":"US"}
+{"event_id":"EVT-001204","timestamp":"2026-12-20T02:13:00Z","event_type":"auth_success","user":"staff-17","ip":"198.51.100.7","device":"staff-tablet","country":"US"}

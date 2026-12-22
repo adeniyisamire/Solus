@@ -1,0 +1,46 @@
+{
+  "name": "Solus synthetic authentication/configuration log set",
+  "generator": "tools/generate_logs.py",
+  "seed": 2027,
+  "data_source": "SYNTHETIC",
+  "time_range": [
+    "2026-11-01T00:00:00Z",
+    "2026-11-29T00:00:00Z"
+  ],
+  "split": {
+    "train_validation_days": [
+      1,
+      21
+    ],
+    "held_out_test_days": [
+      22,
+      28
+    ],
+    "method": "chronological"
+  },
+  "events": {
+    "total": 1029,
+    "train": 767,
+    "test": 262,
+    "sample": 67
+  },
+  "scenarios": {
+    "total": 30,
+    "event_labels": {
+      "spray": 48,
+      "brute_force": 52,
+      "unusual_login": 8,
+      "config_change": 6
+    }
+  },
+  "unseen_scenario_in_test": "config_change",
+  "labels_file": [
+    "labels_train.jsonl",
+    "labels_test.jsonl"
+  ],
+  "known_limitations": [
+    "Synthetic events do not reproduce real attacker behaviour or real log noise.",
+    "Metrics measure rule correctness on this generator, not real-world effectiveness.",
+    "One scenario type (config_change) is absent from tuning and appears only in the held-out test window."
+  ]
+}

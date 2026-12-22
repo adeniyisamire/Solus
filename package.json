@@ -1,0 +1,11 @@
+{
+  "name": "solus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Solus — separated evidence for media, file integrity, and defensive log analysis.",
+  "scripts": {
+    "test": "node tests/run_tests.mjs",
+    "bench": "node tests/bench_logs.mjs"
+  }
+}

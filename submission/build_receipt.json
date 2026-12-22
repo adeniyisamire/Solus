@@ -1,0 +1,248 @@
+{
+  "schema": "solus.submission_build/1",
+  "builtAt": "2026-12-20T07:24:38Z",
+  "builder": "python submission/build_submission.py",
+  "source": {
+    "html": "submission/solus_submission.html",
+    "htmlSha256": "a8e3798aae27e269a7447066a2b8eb83dfd3b277dff7d5af534a1b795ee2a765",
+    "htmlBytes": 63132
+  },
+  "pdf": {
+    "path": "submission/Solus_2027_Trailblazer_Skyline.pdf",
+    "sha256": "cd7149893e5fea68e9211c9bcfe982d85a20c535fe9539d416466ef6c86ff1bf",
+    "bytes": 428377,
+    "megabytes": 0.409,
+    "pages": 11,
+    "titlePages": 1,
+    "contentPages": 10,
+    "pageSizePt": [
+      612.0,
+      792.0
+    ],
+    "producer": "Skia/PDF m159",
+    "firstLinePage2": "01 · SUMMARY",
+    "lastLineLastPage": "Solus does not tell you what to trust. It shows you what the evidence supports."
+  },
+  "renderer": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "args": [
+      "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--no-pdf-header-footer",
+      "--print-to-pdf=C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\submission\\Solus_2027_Trailblazer_Skyline.pdf",
+      "--virtual-time-budget=10000",
+      "<file-uri-of-submission/solus_submission.html>"
+    ],
+    "stdoutTail": "",
+    "stderrTail": "428377 bytes written to file C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\submission\\Solus_2027_Trailblazer_Skyline.pdf\n"
+  },
+  "wordCounts": {
+    "titlePage": 220,
+    "summary": 432,
+    "objective": 343,
+    "solution": 1964,
+    "safety": 580,
+    "research": 820,
+    "learning": 492,
+    "next": 293,
+    "guide": 425,
+    "marketing": 221,
+    "references": 590,
+    "contentTotal": 6160,
+    "wholeDocument": 6380
+  },
+  "fontSizes": {
+    "cssPtDeclared": [
+      12.0,
+      12.5,
+      13.0,
+      14.0,
+      16.5,
+      19.0,
+      64.0
+    ],
+    "cssPxDeclared": [],
+    "minCssPt": 12.0,
+    "minPdfFontUnits": 16.0,
+    "minPdfEquivPt": 12.0
+  },
+  "checks": [
+    {
+      "id": "page-count-11",
+      "ok": true,
+      "detail": "11 page(s) = 1 title page + 10 content page(s); expected 11"
+    },
+    {
+      "id": "pdf-under-30mb",
+      "ok": true,
+      "detail": "428,377 bytes (0.41 MB); limit 30 MB"
+    },
+    {
+      "id": "page-size-letter",
+      "ok": true,
+      "detail": "all pages 612 x 792 pt (US Letter)"
+    },
+    {
+      "id": "title-page-fields",
+      "ok": true,
+      "detail": "all required title-page fields present on page 1"
+    },
+    {
+      "id": "title-page-fits-page-1",
+      "ok": true,
+      "detail": "title page contains the project title, members, leader, video link, labels and footer; no section 01 content on page 1"
+    },
+    {
+      "id": "content-starts-page-2",
+      "ok": true,
+      "detail": "first line of page 2: '01 · SUMMARY'"
+    },
+    {
+      "id": "closing-lines-verbatim-in-order-at-end",
+      "ok": true,
+      "detail": "endsWithClosing=True; inOrder=True; eachOnce=True; last line of page 11: 'Solus does not tell you what to trust. It shows you what the evidence supports.'"
+    },
+    {
+      "id": "closing-third-line-followed-by-principle",
+      "ok": true,
+      "detail": "third closing line is followed by the Solus principle sentence"
+    },
+    {
+      "id": "banned-words-absent",
+      "ok": true,
+      "detail": "17 terms checked; hits: none"
+    },
+    {
+      "id": "forbidden-claims-absent",
+      "ok": true,
+      "detail": "7 phrases checked; hits: none"
+    },
+    {
+      "id": "section-order-html",
+      "ok": true,
+      "detail": "HTML section ids: ['summary', 'objective', 'solution', 'safety', 'research', 'learning', 'next', 'guide', 'marketing', 'references']"
+    },
+    {
+      "id": "section-order-pdf",
+      "ok": true,
+      "detail": "01 · Summary=1502; 02 · The objective=4263; 03 · The solution=6432; 04 · Safety=18857; 05 · Research supporting the novel approach=22703; 06 · Learning achievements=28414; 07 · Next steps=31633; 08 · User guide=33550; 09 · Marketing plan=36139; 10 · References and acknowledgements=37659"
+    },
+    {
+      "id": "takeaway-one-sentence-each-section",
+      "ok": true,
+      "detail": "summary:OK; objective:OK; solution:OK; safety:OK; research:OK; learning:OK; next:OK; guide:OK; marketing:OK; references:OK"
+    },
+    {
+      "id": "paragraphs-max-4-sentences",
+      "ok": true,
+      "detail": "95 paragraphs/list items checked; max 4 sentences; violations: none"
+    },
+    {
+      "id": "figures-labelled-sourced",
+      "ok": true,
+      "detail": "figcaptions=1; labels=['Figure 1.']; each cites Source"
+    },
+    {
+      "id": "tables-labelled-sourced",
+      "ok": true,
+      "detail": "tables=3; labels=['Table 1.', 'Table 2.', 'Table 3.']; each cites Source"
+    },
+    {
+      "id": "status-labels-only-allowed-six",
+      "ok": true,
+      "detail": "15 status labels; counts: BUILT AND VERIFIED=9, BUILT NOT VALIDATED=3, PLANNED=1, NOT IMPLEMENTED=2"
+    },
+    {
+      "id": "table-1-every-built-item-labelled",
+      "ok": true,
+      "detail": "System A media signal check -> BUILT NOT VALIDATED; System B Trust Card -> BUILT AND VERIFIED; System C log analysis -> BUILT AND VERIFIED; System D explanation layer -> BUILT AND VERIFIED; Separation and report export -> BUILT AND VERIFIED; Offline installable web app -> BUILT AND VERIFIED; Native iOS app ( .ipa ) -> NOT IMPLEMENTED; Android APK -> PLANNED; Public HTTPS deployment -> NOT IMPLEMENTED"
+    },
+    {
+      "id": "solution-subsystems-each-labelled",
+      "ok": true,
+      "detail": "3.1 System A — DETECT -> BUILT NOT VALIDATED; 3.2 System B — VERIFY -> BUILT AND VERIFIED; 3.3 System C — MONITOR [SYNTHETIC] -> BUILT AND VERIFIED; 3.4 System D — EXPLAIN -> BUILT AND VERIFIED; 3.5 Separation, reports, and why there is no combi -> BUILT AND VERIFIED"
+    },
+    {
+      "id": "figure-1-systems-labelled",
+      "ok": true,
+      "detail": "['· BUILT NOT VALIDATED', '· BUILT AND VERIFIED', '· BUILT AND VERIFIED', '· BUILT AND VERIFIED']"
+    },
+    {
+      "id": "evidence-tags-only-allowed",
+      "ok": true,
+      "detail": "allowed tag counts: {'ACTUAL': 27, 'FACT': 1, 'ESTIMATE': 3, 'PLANNED': 6, 'SYNTHETIC': 6, 'UNVALIDATED': 5, 'VERIFY': 5}; numeric citations: 29; disallowed: none"
+    },
+    {
+      "id": "numbers-match-registry-and-evidence",
+      "ok": true,
+      "detail": "32 expected values/fragments checked against the PDF text; missing: none"
+    },
+    {
+      "id": "source-receipts-match-document-strings",
+      "ok": true,
+      "detail": "23 source assertions; failed: none"
+    },
+    {
+      "id": "css-font-sizes-min-12pt",
+      "ok": true,
+      "detail": "declared pt sizes: [12.0, 12.5, 13.0, 14.0, 16.5, 19.0, 64.0]; px sizes: []; minimum 12.0 pt"
+    },
+    {
+      "id": "pdf-observed-min-font-12pt",
+      "ok": true,
+      "detail": "smallest observed PDF font units: 16.0 (= 12.00 pt); distribution: {16.0: 41143, 16.66: 283, 17.33: 79, 18.66: 21, 22.0: 162, 25.33: 88}"
+    }
+  ],
+  "checksPassed": 25,
+  "checksTotal": 25,
+  "hardChecksPassed": true,
+  "hardFailures": [],
+  "readiness": {
+    "draft": true,
+    "readyForSubmission": false,
+    "placeholderCount": 1,
+    "placeholders": [
+      {
+        "section": "title-page",
+        "text": "[VERIFY — insert the public, no-password video URL here before submission]"
+      }
+    ],
+    "draftNotePresent": false,
+    "teamReported": {
+      "registrationCompleted": true,
+      "reportedOn": "2026-12-19",
+      "source": "team message in working session (\"I have already registered\")",
+      "independentlyVerified": false,
+      "note": "Team-reported only; team eligibility and the official rules at si.gov remain the team's responsibility."
+    },
+    "teamIdentity": [
+      {
+        "name": "Samuel Adeniyi",
+        "school": "Skyline High School",
+        "grade": "11",
+        "gradeBasis": "Skyline High School transcript report dated 2026-10-13: graduation requirements year 2028; grade 10 completed in 2025-26."
+      },
+      {
+        "name": "Ethan Birchenall",
+        "school": "Skyline High School",
+        "grade": "12",
+        "gradeBasis": "Skyline High School 2025-26 athletics listings (April 2026) list grade 11; 2026-27 is grade 12."
+      }
+    ],
+    "remainingBeforeSubmission": [
+      "Confirm the title-page grades and name spellings (Samuel Adeniyi: Grade 11; Ethan Birchenall: Grade 12); grade sources are recorded in submission/README.md.",
+      "Paste the public, no-password video URL on the title page and confirm it opens in a private window.",
+      "Have Samuel Adeniyi, Ethan Birchenall, and Kristie Bennett read the Section 6 role summaries and Section 10 acknowledgement; they are drawn only from the master brief's gate ownership and recorded receipts, with no invented personal experiences, and should be corrected if the team's own account differs.",
+      "Add the live HTTPS URL if the site is deployed, or keep the NOT IMPLEMENTED label and [VERIFY] tag.",
+      "Review every AI-assisted element against the guidebook rule that project content be original to the team, and check the official rules at si.gov (the October 2026 guidebook states that it does not replace them)."
+    ]
+  },
+  "notes": [
+    "Built as a DRAFT: the PDF still contains 1 [VERIFY - ...] placeholder(s).",
+    "Numbers were checked against data/registry.json (the single source of truth) and the evidence JSON files.",
+    "Prior-art search: recorded first pass on 2026-12-19 (OpenAlex, arXiv, targeted primary pages; evidence/prior_art_search_2026-12-19.md). It is not a systematic review, makes no priority claim, and that limitation is disclosed in Section 5.",
+    "Team reported registration complete on 2026-12-19 (team-reported; not independently verified). Grade entries are sourced from school records/athletics listings and require team confirmation. Student role summaries are drafted from the master brief's gate ownership (Samuel: Gates 2-3; Ethan: Gates 5 and 7; shared: Gates 1, 4, 6, 8) and recorded receipts only; they state no invented personal experiences and await the team's review."
+  ]
+}

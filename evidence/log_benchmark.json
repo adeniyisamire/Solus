@@ -1,0 +1,130 @@
+{
+  "system": "C",
+  "dataSource": "SYNTHETIC DATA",
+  "measuredAt": "2026-12-19T01:44:43.249Z",
+  "ruleVersion": "1.0.0",
+  "dataset": {
+    "name": "Solus synthetic authentication/configuration logs",
+    "generator": "tools/generate_logs.py",
+    "seed": 2027,
+    "totalEvents": 1029,
+    "trainEvents": 767,
+    "testEvents": 262,
+    "trainWindow": [
+      "2026-11-01T05:48:00.000Z",
+      "2026-11-21T23:21:00.000Z"
+    ],
+    "testWindow": [
+      "2026-11-22T05:03:00.000Z",
+      "2026-11-28T21:24:00.000Z"
+    ],
+    "splitMethod": "chronological",
+    "unseenScenario": "config_change",
+    "scenariosTrain": 17,
+    "scenariosTest": 13
+  },
+  "validation": {
+    "alerts": 17,
+    "tp": 17,
+    "fp": 0,
+    "precision": 1,
+    "recall": 1,
+    "scenariosDetected": 17,
+    "scenariosTotal": 17,
+    "byType": {
+      "spray": {
+        "total": 5,
+        "detected": 5
+      },
+      "brute_force": {
+        "total": 6,
+        "detected": 6
+      },
+      "unusual_login": {
+        "total": 6,
+        "detected": 6
+      }
+    },
+    "perRule": {
+      "R1b": {
+        "tp": 5,
+        "fp": 0,
+        "total": 5
+      },
+      "R1a": {
+        "tp": 6,
+        "fp": 0,
+        "total": 6
+      },
+      "R2": {
+        "tp": 6,
+        "fp": 0,
+        "total": 6
+      }
+    }
+  },
+  "test": {
+    "alerts": 13,
+    "tp": 13,
+    "fp": 0,
+    "precision": 1,
+    "recall": 1,
+    "scenariosDetected": 13,
+    "scenariosTotal": 13,
+    "byType": {
+      "config_change": {
+        "total": 6,
+        "detected": 6
+      },
+      "spray": {
+        "total": 3,
+        "detected": 3
+      },
+      "brute_force": {
+        "total": 2,
+        "detected": 2
+      },
+      "unusual_login": {
+        "total": 2,
+        "detected": 2
+      }
+    },
+    "perRule": {
+      "R3": {
+        "tp": 6,
+        "fp": 0,
+        "total": 6
+      },
+      "R1b": {
+        "tp": 3,
+        "fp": 0,
+        "total": 3
+      },
+      "R1a": {
+        "tp": 2,
+        "fp": 0,
+        "total": 2
+      },
+      "R2": {
+        "tp": 2,
+        "fp": 0,
+        "total": 2
+      }
+    },
+    "falseAlertsPerPeriod": 0,
+    "periodDays": 7
+  },
+  "performance": {
+    "eventsPerRun": 1029,
+    "runs": 25,
+    "medianLatencyMs": 3.52,
+    "p95LatencyMs": 12.31,
+    "runtime": "Node.js v26.15.1"
+  },
+  "limitations": [
+    "Synthetic data only. These numbers do not prove real-world effectiveness.",
+    "The generator encodes the same thresholds the rules use, so high recall on injected scenarios is expected and is not evidence of generalisation to real logs.",
+    "One scenario type (config_change) never appears in the tuning window and is tested only in the held-out window.",
+    "No published baseline exists for this generated dataset; a simple threshold baseline was not substituted."
+  ]
+}
