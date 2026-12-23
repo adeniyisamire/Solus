@@ -1,132 +1,124 @@
-# Solus — social-media and launch playbook
+# Solus — social launch playbook (implemented, owner-gated)
 
-**As of:** 2026-12-22 US local / 2026-12-23 UTC
-**Status:** Planning only. **No social-media account, API token, connector, or browser session is connected; no post, direct message, email campaign, or schedule exists.** The only Solus website URL currently public is the **legacy pre-beta GitHub Pages site**, which exposes working files and must not be promoted (see `SECURITY_REVIEW.md`); the existing Sendvid link is only the pitch video, not the app.
+**As of:** 2026-12-22 US local / 2026-12-23 UTC.
+**Sole creator on all public and launch copy:** **Samuel Adeniyi** — “Created by Samuel Adeniyi.” The public site and launch kit name no other creators. Solus is an independent student project; no school, DOE, ORISE, or government endorsement is implied.
 
-## 1. Short answer — what can be connected, and what is needed
+**Status: built and tested, but nothing has been posted, scheduled, or connected.** The live public beta is <https://adeniyisamire.github.io/Solus/>. The in-app launch hub (`#/share`), launch-copy source (`assets/launch/launch-kit.json`), generated images (`assets/launch/`), dry-run publisher (`tools/social_publish.mjs`), and owner-gated workflow (`.github/workflows/social-publish.yml`) are in place. **No social-media account, API token, developer app, or scheduler is connected; no post, DM, email campaign, or schedule exists.** Posting requires owner accounts/tokens and explicit publish confirmation; a school or club post also needs an adult/school reviewer.
 
-This environment has **no built-in social-media connectors**. I cannot create accounts, accept platform terms on your behalf, bypass logins/2FA, or use a personal account silently. Do **not** paste passwords, recovery codes, session cookies, or long-lived tokens into chat.
+## 1. Posting order — competition deliverables first
 
-Safe ways to get Solus in front of people, in order of preference:
+1. **Confirm the deadline** (`SI.Challenge@doe.gov`) and complete the competition submission first. The earliest stated deadline is **December 23, 2026, 5:00 pm ET / 2:00 pm PT (22:00Z)** until confirmed; see `SUBMISSION_CHECKLIST.md` and `OUTSTANDING_INFORMATION_REQUEST.md`.
+2. Only after the submission is confirmed, post from the official accounts using the order below.
+3. **Lead with strengths in promotional copy.** Channel posts, scripts, cards, and alt text showcase what Solus does — on-device AI, signed Trust Cards, defensive log review, Evidence Console, deterministic explanations, offline PWA, and local-first privacy — without limitation lists or “what it cannot do” language. Detailed limits and caveats stay on the public Limits and Benchmarks pages and in the kit’s internal `caveat` field. Never imply that DOE, ORISE, the Challenge, or Skyline High School endorses Solus, never call it validated or “100% accurate,” and avoid “ahead of other AI companies/models.” System A remains **BUILT, NOT VALIDATED** on the site (n=80 caveat), System C benchmark results use synthetic logs, and the real trial was **not run**.
 
-| Option | How it works | What is needed from you | Risk / notes |
-|---|---|---|---|
-| **A. You post manually (recommended)** | I prepare a copy-paste kit: posts, captions, alt text, images, short-video scripts, UTM links, and a posting checklist. You or the team leader post from official team/school accounts. | Approve accounts/copy; an adult/school staff member reviews posts (team members are high-school students). | No credentials shared; simplest and safest; best for platform and school rules. |
-| **B. Official platform APIs / approved scheduler** | You create/authorize a developer app or scheduler (e.g., Buffer, Hootsuite, Later, platform-native scheduler) with only the posting permission needed. We wire or test an integration, or prepare a schedule for you to load. | Account owner creates the app, stores tokens in environment variables or a secrets manager, and explicitly approves each post/schedule. Share only what the integration needs — never passwords. | More setup; tokens must be kept secret and revocable; platform review/rate limits may apply. |
-| **C. In-app browser, signed in by you** | Only if you explicitly ask and sign in yourself on this machine. I still recommend A or B for persistence. | Explicit go-ahead and your own sign-in; no password sharing. | Session may expire; not needed for manual posting. |
+## 2. What is live and where the copy lives
 
-### Hard prerequisites before promoting anything
+| Piece | Where | What it does |
+|---|---|---|
+| Live public beta | <https://adeniyisamire.github.io/Solus/> | Static, allowlisted `dist/` on GitHub Pages; local analysis, on-device AI, offline PWA work. Feedback/Admin show the static-host notice because there is no `/api/` on Pages. |
+| In-app launch hub | `#/share` (also linked in the footer and from the home page) | Shows six channel cards with ready copy, alt text, UTM links, asset previews, QR code, native-share button, and copy-to-clipboard buttons. **It never posts anything.** |
+| Launch kit (single source of copy) | `assets/launch/launch-kit.json` (`solus.launch_kit/1`) | One record per channel: `id`, `slot`, `text`/`tweets`/`script`, `altText`, `link`, assets, timing, notes. Tests assert benefit-led, sole-creator channel copy with no limitation lists, tracked links, and the internal `caveat`/guardrails. |
+| Images and QR | `assets/launch/` | `social-card-1200x630.png` (also the Open Graph/Twitter card), `square-1080.jpg`, `vertical-1080x1920.jpg`, `qr-code.png`, `qr-code.svg`, and six Instagram carousel frames (`instagram-01-home.jpg` … `instagram-06-card.jpg`; frame 5 is the benefit-led `instagram-05-features.jpg` feature card). |
+| Asset generator | `tools/build_launch_assets.py` | Rebuilds the QR, cards, feature-led carousel frames, and title card from `docs/screenshots/` and the brand palette (frames 1–4 use screenshots; frame 5 is the generated “Built for the real world” feature card). Run `node tests/verify_site.mjs <url>` first if the UI changed so screenshots are current. |
+| Publisher | `tools/social_publish.mjs` | **Dry-run by default.** Programmatic posting for X, LinkedIn, and Instagram only; school, GitHub, and TikTok/Shorts are manual-only. Uses official APIs and owner-provided tokens from environment variables. |
+| Workflow | `.github/workflows/social-publish.yml` | Manual `workflow_dispatch` (default `publish=false`) behind the `social` environment; optional daily schedule is off unless repository variables explicitly enable it. |
 
-1. **Fix the legacy public exposure first.** `https://adeniyisamire.github.io/Solus/` is live from an old root-upload workflow and exposes `/submission/`, `/tests/`, `/trial/`, `/evidence/`, logs, and an older 13-page PDF. Decide whether to take it offline, replace it with a `dist/`-only deploy, and/or make the repository private. See `SECURITY_REVIEW.md`.
-2. **Deploy the current `1.1.0-beta.1` beta to HTTPS** using the staged `dist/` subset (static host recommended) or Mode B `server.mjs` with a reverse proxy. Then verify live routes, security headers, PWA/offline, phone layout, and that old private paths return 404. See `PRODUCTION_RUNBOOK.md`.
-3. **Choose an official contact** (e.g., a team-owned `hello@` mailbox; see `EMAIL_SETUP.md`) and the operator name to show on the Privacy page. No mailbox exists yet.
-4. **Approve honest launch copy.** No claim of DOE/ORISE/government/school endorsement, no “validated accuracy,” no real-trial results (the trial was not run), no “100% accurate,” and no claim that Solus beats other tools. The paper’s Marketing Plan already says no official endorsement is implied.
-5. **Use the real, current beta URL** — not the legacy site, not the Sendvid video link as a substitute for the app.
-6. **No spam.** Launch to opt-in audiences and public feeds; no purchased lists, unsolicited mass DMs, cold email blasts, or automated follow/unfollow. Follow each platform’s rules and any school/parent/guardian rules for minors.
+Refresh after UI/copy edits:
 
-## 2. Recommended channels
+```powershell
+python tools/build_launch_assets.py     # after verify_site.mjs refreshes docs/screenshots/
+node tests/test_social.mjs              # 10/10 launch-kit + publisher checks (mocked fetch, no network)
+node tests/run_tests.mjs                # 177/177 self-tests incl. 12 launch checks
+```
 
-| Priority | Channel | Audience / why | Format | Notes |
-|---|---|---|---|---|
-| 1 | School club / teacher-approved announcement or newsletter | Local students, teachers, families | Short factual note + link | Get school approval; don’t use school logos without permission. |
-| 2 | LinkedIn (team leader/team page) | Educators, judges, local STEM/cyber community | 150–250-word post + 1 screenshot | Strongest professional reach for a school project. |
-| 3 | X/Twitter | STEM, AI, cybersecurity, challenge community | 3–4 post thread + pinned post | Don’t mass-tag officials or use trending tags deceptively. |
-| 4 | Instagram | Students, local community | Carousel (home, dashboard, console, verify) + Reel | Use alt text; avoid admin screenshots/test reports. |
-| 5 | YouTube Shorts / TikTok | Broader students | 30–60 s screen-recorded demo | No benchmark images, no fabricated people/results; label synthetic TTS if used. Parent/teacher review for minors. |
-| 6 | GitHub (README / Releases) | Developers, judges | Live-site link + release notes | Repository is currently public; don’t add private files; get owner approval before changing visibility. |
+## 3. Six channels and slots
 
-Skip: unsolicited mass DMs, bought email lists, automated engagement, posting in official government/ORISE channels, and any wording that implies endorsement.
+UTM links are fixed in the launch kit (`utm_campaign=beta_launch`; `utm_source` = channel). Keep the same links in manual and API posts.
 
-## 3. Launch copy (drafts — insert `<LIVE_URL>` only after deployment and verification)
+| Channel | Slot | Suggested time (UTC) | Suggested local (PT) | Publishing mode | Images |
+|---|---|---|---|---|---|
+| School / club announcement | `day0-school` | 2026-12-23 23:45Z (after the earliest deadline) | Dec 23, 3:45 pm | **Manual only**, reviewed by an adult/school staff member | social card |
+| GitHub README / Release | `day0-github` | 2026-12-23 23:30Z | Dec 23, 3:30 pm | **Manual only** (owner GitHub login; no `gh` CLI installed) | social card |
+| LinkedIn | `day0-linkedin` | 2026-12-24 14:00Z | Dec 24, 6:00 am | API or manual | social card + square |
+| X / Twitter | `day0-x` | 2026-12-24 16:00Z | Dec 24, 8:00 am | API thread or manual | social card |
+| Instagram | `day1-instagram` | 2026-12-25 16:00Z | Dec 25, 8:00 am | API carousel or manual | six carousel frames |
+| TikTok / YouTube Shorts | `day2-shorts` | 2026-12-26 17:00Z | Dec 26, 9:00 am | **Manual only** (record from the script in the hub) | vertical card, QR, social card |
 
-### Master one-liner
+Times are suggestions, not scheduled jobs. Nothing fires automatically.
 
-> Solus is a free, local-first public beta that separates media checks, file-integrity records, and defensive log review — and never merges them into one trust score. Try it at `<LIVE_URL>`. Prototype: System A is built, not validated; core analysis runs in your browser with no account.
+## 4. Option A — manual posting (recommended; works today)
 
-### Common caveat (append to posts or keep visible in the thread/alt text)
+1. Open <https://adeniyisamire.github.io/Solus/#/share>.
+2. Pick a channel card. Copy the text (or thread/script), download/use the listed image(s), and use the UTM link shown.
+3. Paste into the official account of **Samuel Adeniyi** (or a school/club account only with an adult/school reviewer’s approval). Do not share passwords, MFA codes, recovery codes, or session cookies with anyone.
+4. Attach alt text from the card. Do not show admin/feedback test screens, benchmark images (they are not redistributed), or anything that implies endorsement.
+5. For GitHub: update the repository README link/release notes from the `day0-github` card using the owner’s GitHub login.
+6. Check the post after publishing; delete or correct anything misleading immediately.
 
-> Solus is a public-beta prototype for evaluation, not a validated product. System A (media check) is BUILT, NOT VALIDATED: its 80-image face benchmark is small and single-source, and it does not prove real-world accuracy. System C results shown use synthetic logs. Do not upload sensitive media or logs. No U.S. government, DOE, ORISE, or school endorsement is implied.
+## 5. Option B — official APIs and owner-gated workflow
 
-### LinkedIn post (draft)
+Only the account owner creates the developer apps, accepts their terms, and stores tokens. Never paste passwords, MFA codes, session cookies, or private keys into chat. Tokens are read from environment variables or GitHub secrets and are never printed. API posting is implemented **only** for X, LinkedIn, and Instagram; manual-only slots are refused by the publisher.
 
-> We built Solus — a local-first public beta that keeps three kinds of digital evidence separate:
->
-> 1. A media check that combines an on-device image classifier with a separate, transparent signal checklist — and clearly says when it cannot tell.
-> 2. A Trust Card that uses SHA-256 and Ed25519 signatures so you can verify whether a file matches a signed record.
-> 3. A defensive log analyzer that looks for documented patterns in logs you are authorized to review, with a template-only explanation of what it found and what it cannot conclude.
->
-> Solus never collapses these into one “trust score.” Most analysis runs in your browser on your device, with no account required. It also installs as an offline web app.
->
-> We are high-school students from Skyline High School, and Solus is our Presidential SI Challenge project. It is a public beta and a prototype: System A is built, not validated, and we describe its limits plainly.
->
-> Try it at `<LIVE_URL>` and tell us what is useful or broken. No government or school endorsement is implied.
+### Publisher CLI
 
-*(Have the team confirm names/roles before adding any names; keep wording about grades/school consistent with the packet.)*
+```powershell
+node tools/social_publish.mjs --list                         # all slots and providers
+node tools/social_publish.mjs --slot day0-x                   # dry-run: prints the plan, makes no request
+node tools/social_publish.mjs --slot day1-instagram           # dry-run carousel plan
+# Publish only after review and explicit approval:
+$env:SOLUS_SOCIAL_PUBLISH = "PUBLISH day0-x"                 # exact confirmation phrase
+node tools/social_publish.mjs --slot day0-x
+```
 
-### X/Twitter thread (draft)
+- Without `SOLUS_SOCIAL_PUBLISH` exactly equal to `PUBLISH <slot>`, the CLI is a dry-run: **zero network requests**.
+- Required owner-provided secrets (environment or GitHub secrets):
 
-> 1/ We built Solus: a free, local-first public beta that separates media checks, file-integrity records, and defensive log review — and never merges them into one “trust score.” Try it: `<LIVE_URL>`
->
-> 2/ Solus runs core analysis in your browser with no account, including an on-device image classifier with a separate checklist. It also installs as an offline web app. Media, logs, and results stay on your device.
->
-> 3/ Verification matters more than vibes. A Trust Card checks a file’s SHA-256 and Ed25519 signature. The log analyzer explains the rule that fired and what it can’t prove. No invented facts, no composite score.
->
-> 4/ This is a public-beta prototype from a Skyline High School student team. System A is BUILT, NOT VALIDATED (small n=80 face benchmark, single-source), and System C is tested on synthetic logs only. Do not upload sensitive data. No government or school endorsement is implied. Feedback welcome at `<LIVE_URL>`.
+| Provider | Required secrets | Optional variables |
+|---|---|---|
+| X (thread) | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` (OAuth 1.0a user context, read+write) | — |
+| LinkedIn | `LINKEDIN_ACCESS_TOKEN` (post permission), `LINKEDIN_AUTHOR_URN` (e.g. `urn:li:person:…` or organization URN) | `LINKEDIN_VERSION` |
+| Instagram | `INSTAGRAM_USER_ID` (Instagram professional account linked to a Meta app), `META_ACCESS_TOKEN` | `META_GRAPH_VERSION` |
 
-### Instagram carousel caption (draft)
+- Image URLs in API posts point at the public Pages assets under `assets/launch/`; they must be reachable without login (they are). Instagram publishing creates item containers, a carousel container, then publishes it via the Graph API.
 
-> Evidence, not assurances. Solus is a free, local-first public beta that keeps media checks, signed file records, and defensive log review separate — never one made-up trust score. Core analysis runs in your browser, no account needed, and it works offline as an installable web app. Link in bio: `<LIVE_URL>`.
->
-> Public-beta prototype. System A is BUILT, NOT VALIDATED (small face-only benchmark); do not upload sensitive media/logs. No government or school endorsement is implied.
+### GitHub Actions workflow (`.github/workflows/social-publish.yml`)
 
-Suggested carousel (use fresh screenshots of the deployed beta, not admin/test screens): 1) Home with exact tagline; 2) Dashboard showing separate A/B/C/D cards and “No data for this system”; 3) Console with synthetic log alerts; 4) Verify with a tamper test; 5) Limits page with the BUILT, NOT VALIDATED notice; 6) simple “Try it at `<LIVE_URL>`” end card. Add alt text from §5.
+1. In repository Settings → Environments, create **`social`** and add required reviewers so any real publish waits for approval.
+2. Add only the secrets for the channels you actually use; set `LINKEDIN_VERSION` / `META_GRAPH_VERSION` as repository variables if the defaults need overriding.
+3. Run **Actions → “Publish Solus launch post” → Run workflow** with a slot, keep `publish=false` first (dry-run), and read the output.
+4. To publish, run again with `publish=true` and `confirm` exactly `PUBLISH <slot>`. The job runs `node --test tests/test_social.mjs` before planning.
+5. **Optional schedule** (off by default): the daily cron (`0 15 * * *`) only publishes when **all** of these are true: repository variable `SOLUS_SOCIAL_SCHEDULER_ENABLED=true`; the slot is non-manual; its `suggestedFor` UTC date is today in UTC; repository variable `SOLUS_SOCIAL_CONFIRM` exactly matches `PUBLISH <slot>`. Otherwise the run exits without network access. Manual slots (school, GitHub, Shorts) are always refused.
 
-### Short-video script (30–45 s, no synthetic narration needed; if narrated with TTS, disclose it)
+### Owner setup checklist (blocked until done by the owner)
 
-1. **0–4 s:** “One trust score can’t tell you what actually happened. So we didn’t build one.” (Show Home.)
-2. **4–15 s:** Screen-record Dashboard and Console using the bundled **synthetic** log sample: “Media check, signed file record, log review — separate evidence, separate results.”
-3. **15–28 s:** Show Verify tamper test: “When it can’t tell, it says so. No invented facts, no merged score.”
-4. **28–38 s:** Show Limits/PUBLIC BETA notice: “Solus is a public-beta prototype. System A is built, not validated. Core checks run on your device.”
-5. **38–45 s:** End card: “Try it: `<LIVE_URL>` — Evidence, not assurances.”
+- [ ] X developer account/app with OAuth 1.0a user-context keys and read/write permission; confirm the posting account is Samuel Adeniyi’s official account.
+- [ ] LinkedIn app with “Share on LinkedIn”/`w_member_social` (or the organization posting permission), token, and author URN; decide personal vs school/organization page.
+- [ ] Meta developer app with Instagram Graph API access, an Instagram professional account, `INSTAGRAM_USER_ID`, and a long-lived `META_ACCESS_TOKEN` (check current Meta token/permission requirements).
+- [ ] GitHub: owner creates the Release/README edit manually or supplies a scoped token if an API path is later approved.
+- [ ] School/club: an adult/school staff reviewer approves the `day0-school` copy and the account used.
+- [ ] Add secrets directly in GitHub or local environment; never send them in chat. Rotate any token that is exposed.
 
-Do not show benchmark dataset images, private reports, real user data, or admin screens. Keep the video within platform limits and add captions.
+## 6. Copy and safety rules (enforced by tests and review)
 
-### UTM links (use once live URL exists)
+- **Sole creator:** public site and launch copy say **“Created by Samuel Adeniyi.”** No other names, no “we/team” creator framing, no team roster. Historical evidence files about the frozen competition packet are not launch copy.
+- **Benefit-led, honest promotion:** showcase the strengths in every post, card, and script. Do not add limitation lists, “what it cannot do,” “not validated,” “do not upload,” or synthetic-scope lines to promotional copy; those remain in `kit.caveat`, the site’s Limits/Benchmarks pages, and the frozen submission. Never claim “100% accurate,” “validated,” “hacking governments,” “fixing government problems,” “stronger than other AI companies/models,” or “face of the world AI.”
+- **No implied endorsement:** the public site, About/Home/footer, metadata, and `kit.caveat` state “Independent student project; no school, DOE, ORISE, or government endorsement is implied.” Channel copy stays benefit-led and avoids any endorsement implication.
+- **No sensitive data:** never ask people to upload sensitive files/logs or send personal data through feedback; the Pages site has no feedback API anyway.
+- **No unsolicited mass DMs/emails or bought lists.** No auto-follow, auto-reply, or engagement bots.
+- **No benchmark images or demo-only test screenshots.** Carousel frames use Home, Dashboard, Console, Verify, the benefit-led “Built for the real world” feature card, and the square card — no Limits page.
+- **Accessibility:** use the provided alt text; keep captions readable; the Shorts script is in the launch kit.
+- **Platform and school rules:** follow each platform’s terms and any school/parent rules for a student project; if a post would speak for a school or club, get an adult/school reviewer first.
+- **Truthful bug/feedback handling:** the live Pages build is static; direct people to the project contact once one exists (no Solus mailbox exists today).
 
-- LinkedIn: `<LIVE_URL>/?utm_source=linkedin&utm_medium=social&utm_campaign=beta_launch`
-- X: `<LIVE_URL>/?utm_source=x&utm_medium=social&utm_campaign=beta_launch`
-- Instagram: `<LIVE_URL>/?utm_source=instagram&utm_medium=social&utm_campaign=beta_launch`
-- Short video: `<LIVE_URL>/?utm_source=shorts&utm_medium=social&utm_campaign=beta_launch`
-- Always test one full UTM URL on desktop and mobile after deployment; hash routes are unaffected.
+## 7. Verified, unverified, and next steps
 
-## 4. Assets to prepare (from local files)
+| Item | State |
+|---|---|
+| Live beta URL and `#/share` hub on allowlisted `dist/` | **Deployed and live-verified** (see `evidence/receipts.md` R21/R22; details in `DEPLOY.md`) |
+| Launch kit + 11 generated images, QR, carousel | **Built and locally verified** (benefit-led copy and assets); 10/10 `tests/test_social.mjs`; 12 launch self-tests |
+| Publisher dry-run, mocked X/LinkedIn/Instagram publish, schedule gating | **Tested with mocked fetch**; no live API call has been made |
+| Social accounts, app review, tokens, live posting | **Not done — owner action**; no accounts or tokens exist in this workspace |
+| GitHub Release, school/club post | **Not done — owner/adult action**; manual only |
+| Optional scheduler | **Off** unless owner sets the repository variables and approves the `social` environment |
 
-- **Link card (1200×630):** clean Solus wordmark/tagline on dark background, using the existing brand lockup; no official government or school logos.
-- **Square (1080×1080) and vertical (1080×1920) cards:** exact tagline, “Public beta · Built, not validated,” and `<LIVE_URL>` once live.
-- **Screenshots:** reuse fresh `docs/screenshots/home.png`, `dashboard.png`, `console.png`, `verify.png`, `limits.png` from the deployed beta; avoid `admin*.png`, `feedback-success.png` if it contains a test reference, and benchmark images.
-- **Short demo clip:** record the deployed site with bundled demo samples/synthetic logs only; no benchmark dataset images; disclose synthetic TTS if used; captions burned in or uploaded.
-- **Alt text:** “Solus home page with the tagline Evidence, not assurances and a Public beta notice”; “Solus dashboard with separate cards for Media check, Trust Card, Log analyzer, and Explanation, each showing no data or its own status”; “Solus console showing a synthetic log alert with its rule and evidence”; “Solus Verify page showing a file record tamper test”; “Solus Limits page listing what each system cannot do.”
-
-## 5. Rollout sequence (only after the site is live and verified)
-
-1. **Day 0 — soft launch:** teacher-approved school/club note + LinkedIn post. Pin post; test link in a logged-out private window and on a phone.
-2. **Day 1–2:** X thread and Instagram carousel (with alt text).
-3. **Day 3–5:** short demo video + invitation to send feedback. If only static Mode A is deployed, the Feedback page will show its unavailable notice; direct feedback to the Solus email or GitHub issues once those exist.
-4. **Week 2:** share a short “what we learned / limits” update. Never post fabricated users, testimonials, results, or “validated” claims.
-5. **Ongoing:** respond politely, correct mistakes, keep a log of posts/links, and stop posting to any channel that draws spam or harassment.
-
-## 6. What I can do when you say go
-
-- Finalize the copy-paste kit (each post, caption, alt text, image filename, UTM link, and a pre-post checklist).
-- After `<LIVE_URL>` is verified live, insert it, test every link, and generate QR codes if useful.
-- Create brand-consistent social card images and short demo clips from the deployed local beta (with your approval; no benchmark images or private data).
-- If you choose Option B, help design/test the official API or scheduler integration — tokens stay in environment/secrets, least privilege, revocable, explicit approval per post.
-- If you choose Option A, package a ready-to-post calendar you can run manually.
-
-## 7. What I cannot do, and what must not be done
-
-- I cannot create social accounts, accept platform terms for you, bypass logins or 2FA, or connect using your passwords; never send passwords, session cookies, recovery codes, or private keys in chat.
-- Do not promote the legacy pre-beta GitHub Pages site or any unverified URL; it exposes working files and an older PDF.
-- Do not imply DOE, ORISE, U.S. government, or school endorsement; do not claim validated accuracy, real-user results, or trial results (none exist); do not claim Solus is “100% accurate” or better than named tools.
-- Do not use bought lists, mass unsolicited DMs/email, automated engagement, or anything that breaks platform or school rules.
-- Nothing in this file has been connected, scheduled, or posted.
+Read next: `DEPLOY.md` (deployment state), `evidence/receipts.md` (receipts R21–R22), `SUBMISSION_CHECKLIST.md` (submit before posting).

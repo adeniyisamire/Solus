@@ -34,12 +34,13 @@ Other server variables: `PORT` (8080), `HOST` (127.0.0.1), `SOLUS_DB_PATH` (`var
 ## Run the checks
 
 ```powershell
-node tests/run_tests.mjs      # 165 self-tests → evidence/test_receipt.json
+node tests/run_tests.mjs      # 177 self-tests → evidence/test_receipt.json
+node --test tests/test_social.mjs # 10 launch-kit + mocked social-publisher checks (no network)
 node tests/test_server.mjs    # 107 beta-server/security/staging checks → evidence/server_test.json
 node tests/test_pwa.mjs       # 35 offline PWA checks incl. optional AI pack + offline AI (headless Chrome)
 ```
 
-`node tests/verify_site.mjs <url>` drives Chrome through all 12 routes and the feedback/admin flows (80 checks, screenshots in `docs/screenshots/`, receipt `evidence/site_verification.json`). Run it against `node server.mjs` and set `SOLUS_VERIFY_ADMIN_USER` / `SOLUS_VERIFY_ADMIN_PASSWORD` if you want the admin flow; the exact temporary-DB recipe is in `README.md`.
+`node tests/verify_site.mjs <url>` drives Chrome through all 13 routes (including `#/share`) and the feedback/admin flows (89 checks, screenshots in `docs/screenshots/`, receipt `evidence/site_verification.json`). Run it against `node server.mjs` and set `SOLUS_VERIFY_ADMIN_USER` / `SOLUS_VERIFY_ADMIN_PASSWORD` if you want the admin flow; the exact temporary-DB recipe is in `README.md`.
 
 ## What is new in the public beta
 
@@ -47,22 +48,24 @@ node tests/test_pwa.mjs       # 35 offline PWA checks incl. optional AI pack + o
 - **Feedback (`#/feedback`)** — optional text-only bug / feature / observed-result / general report. Client and server validation, explicit consent checkbox, hidden honeypot, no file inputs, rate limits, and a `SOL-YYYYMMDD-XXXXXX` reference on success. It never attaches files, logs, or analysis results.
 - **Admin (`#/admin`)** — single-admin sign-in and triage inbox with status/type/search filters, escaped report view, status + internal note updates, delete, audit log, and sign-out. Sessions use an `HttpOnly`, `SameSite=Strict` cookie (`Secure` under HTTPS), and mutations require a CSRF token.
 - **Shared validation (`assets/js/validation.js`)** — file type, magic-byte, and size checks before reading; report draft validation shared by the form and tests.
-- **Safer offline cache (`sw.js`, `solus-offline-v5`)** — a 27-entry core precache installs immediately; the 4-file AI pack is cached only on first AI use or via the Dashboard button. `/api/` is never intercepted.
-- **Public-beta shell** — exact `SOLUS / Digital Trust. Cybersecurity. Intelligence.` lockup, PUBLIC BETA disclaimer (`BUILT, NOT VALIDATED` and do-not-submit-sensitive-data notice), footer links to Dashboard/Feedback/Admin, route-change focus + screen-reader announcements, and table captions.
+- **Safer offline cache (`sw.js`, `solus-offline-v7`)** — a 31-entry core precache installs immediately; the 4-file AI pack is cached only on first AI use or via the Dashboard button. `/api/` is never intercepted.
+- **Public-beta shell** — exact `SOLUS / Digital Trust. Cybersecurity. Intelligence.` lockup, PUBLIC BETA disclaimer (`BUILT, NOT VALIDATED` and do-not-submit-sensitive-data notice), footer links to Dashboard/Share/Feedback/Admin, route-change focus + screen-reader announcements, and table captions.
+- **Share & launch hub (`#/share`)** — benefit-led launch-kit copy, alt text, UTM links, QR code, social cards, carousel previews, copy buttons, and native share; it never posts automatically. The public site and launch kit credit **Samuel Adeniyi** as sole creator.
+- **Social publisher (owner-gated)** — `tools/social_publish.mjs` (dry-run by default; X/LinkedIn/Instagram APIs; manual-only school/GitHub/Shorts) and `.github/workflows/social-publish.yml` (default dry-run, `social` environment, optional schedule off unless repository variables enable it). No account or token exists; see `SOCIAL_LAUNCH_PLAYBOOK.md`.
 - **Hardened server default** — `python serve.py` is a static-only preview; `node server.mjs` is the beta server. Static hosts publish only the staged `dist/` folder (`python tools/stage_public.py`), never the repository root.
 
-## Deploy it (only with explicit approval and real host access)
+## Deploy it (static beta is live; Mode B still needs explicit approval and host access)
 
 Static hosting (analysis app only; feedback/admin disabled) publishes the staged `dist/` folder:
 
 - **Netlify:** connect the repo; `netlify.toml` runs `python3 tools/stage_public.py` and publishes `dist`.
 - **Vercel:** import the repo; `vercel.json` builds `dist` and applies the same headers.
 - **Cloudflare Pages:** connect the repo, build command `python3 tools/stage_public.py`, output directory `dist`; `_headers` sets CSP/cache rules.
-- **GitHub Pages:** `.github/workflows/pages.yml` runs the self-tests, stages `dist`, and uploads only that folder. Pages cannot set custom headers; CSP is also enforced by the `<meta http-equiv>` tag. The workflow does not run until an authorized push or manual dispatch.
+- **GitHub Pages (live):** `.github/workflows/pages.yml` runs the self-tests, stages `dist`, and uploads only that folder. Pages cannot set custom headers; CSP is also enforced by the `<meta http-equiv>` tag. The beta is live at <https://adeniyisamire.github.io/Solus/> (static-only: feedback/admin show the API-unavailable notice).
 
 To host the **feedback inbox as well**, deploy `server.mjs` on a Node 22.5+ host with a persistent disk behind HTTPS. See `DEPLOY.md` and `PRODUCTION_RUNBOOK.md` for both paths, DNS/TLS, headers, backups, verification, and rollback.
 
-**Current beta deployment status: not deployed.** A separate **legacy pre-beta site** is already public at <https://adeniyisamire.github.io/Solus/>. It is not this build: its old workflow uploaded the repo root, so older working files (old 13-page PDF, tests, trial packet, evidence, benchmark manifest) are reachable there. Replacing/taking it offline needs owner approval; see `SECURITY_REVIEW.md`. No Solus email mailbox or user campaign exists, and no deployment date/time is scheduled. `DEPLOY.md` records this openly.
+**Current deployment status (2026-12-23 UTC): the public beta (`dist/`, static Mode A) is LIVE at <https://adeniyisamire.github.io/Solus/>.** Commit `4850401` replaced the old root-upload workflow with the allowlisted `dist/`-only workflow (Actions run `51226597352` succeeded 2026-12-23T02:18:21Z; launch/sole-creator update deployed and verified after it). Old private paths such as `/submission/...pdf`, `/tests/`, `/trial/`, and `/evidence/receipts.md` return 404. Mode B (`server.mjs` feedback/admin), a custom domain, a Solus email mailbox, social posting, and any user campaign do not exist. `DEPLOY.md` and `SECURITY_REVIEW.md` record this openly.
 
 ## Archived unrun pre-AI trial kit (planned Dec 21, 2026; NOT RUN)
 
@@ -86,7 +89,7 @@ Solus is a narrow **SI (Super Intelligence)** system combining an on-device open
 | `explain.js` | Six-field template explanations that cite recorded evidence IDs and refuse trust-score, identity, truth, and instruction-like questions. No LLM. |
 | `report.js` | Separate AI, checklist, provenance, and security sections in JSON/Markdown exports with no combined score. |
 | `validation.js` | Pure limits, file preflight, and feedback draft validation shared by the app and tests. |
-| `app.js` | Hash-routed UI (12 views incl. Dashboard, Feedback, Admin), offline pack control, live AI demo buttons, kinetic hero canvas. |
+| `app.js` | Hash-routed UI (13 views incl. Dashboard, Feedback, Admin), offline pack control, live AI demo buttons, kinetic hero canvas. |
 
 Live demo samples (not benchmark images) are bundled: `assets/samples/demo_real_portrait.jpg` (NASA/Sean Smith, public domain) and `assets/samples/demo_synthetic_face.jpg` (StyleGAN “Woman 1.jpg” by Owlsmcgee, public domain), both from Wikimedia Commons.
 
@@ -96,7 +99,7 @@ The measured numbers the UI displays come from `data/registry.json`, generated f
 
 - No **validated** media detector. System A is labelled **BUILT NOT VALIDATED**: its on-device model separated 40/40 fake faces from 40/40 real faces on one small 80-image set, but the set is single-source and class-confounded, model and thresholds were selected in a Python pass over the same images, the sigmoid is uncalibrated, and video/audio/documents/edited photos are untested. The app preserves the earlier checklist-only baseline (0/40 fakes detected).
 - No native iPhone `.ipa` or Android APK. The installable web app is the phone path.
-- No deployment of the current beta, hosted database, Solus email mailbox, or mass-messaging campaign. A legacy pre-beta public site exists separately (see above) and is a disclosure finding, not this beta. No deployment is scheduled. Configs for `dist/` and the beta server are ready but require explicit approval and real credentials/infrastructure; see `PRODUCTION_RUNBOOK.md` and `EMAIL_SETUP.md`.
+- No Mode B server, custom domain, hosted database, Solus email mailbox, social posting, or mass-messaging campaign. The static beta is live on GitHub Pages at <https://adeniyisamire.github.io/Solus/>; the legacy root-upload exposure is gone (old private paths return 404). A feedback/admin API would need a separately deployed `server.mjs` host with credentials and infrastructure; see `PRODUCTION_RUNBOOK.md`, `EMAIL_SETUP.md`, and `SOCIAL_LAUNCH_PLAYBOOK.md`.
 - No public visitor accounts, email notifications, or file attachments. Only the single-admin inbox has sign-in; feedback is text-only.
 - No absolute protection against code copying: the client app and bundled model are delivered to every visitor’s browser and are inherently viewable. See `README.md` for what the build does and does not guarantee.
 - No benchmark images. The external dataset is cached outside the site and is not redistributed.
@@ -107,7 +110,7 @@ The measured numbers the UI displays come from `data/registry.json`, generated f
 ```text
 index.html                 app shell and CSP (incl. wasm-unsafe-eval), live region, footer
 manifest.webmanifest       installable web app metadata
-sw.js                      offline cache (solus-offline-v5: 27 core entries + 4-file optional AI pack)
+sw.js                      offline cache (solus-offline-v7: 31 core entries + 4-file optional AI pack)
 server.mjs                 public-beta server (allowlisted static files, feedback + admin API, SQLite)
 serve.py                   static-only preview server (.wasm / .onnx MIME types)
 tools/stage_public.py      allowlist staging of the public site into dist/
@@ -123,7 +126,8 @@ evidence/*.json            receipts shown on Benchmarks; visual receipts in docs
 tests/*.mjs                self-tests, server security tests, PWA test, site verification, trial tests
 DEPLOY.md                  static-only vs beta-server deployment and post-deploy checklist
 PRODUCTION_RUNBOOK.md      production config, DNS/TLS, headers, backups, rollback
-SECURITY_REVIEW.md         legacy Pages finding, GitHub state, secret scan, copy limits
+SECURITY_REVIEW.md         remediated legacy Pages exposure, GitHub state, secret scan, launch-workflow security, copy limits
+SOCIAL_LAUNCH_PLAYBOOK.md  launch hub, six channel slots, dry-run publisher, owner-gated workflow, safety rules
 SUBMISSION_CHECKLIST.md    challenge submission steps and deadline conflict
 FINAL_COMPLETION_REPORT.md final readiness report
 ```

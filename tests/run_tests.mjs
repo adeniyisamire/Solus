@@ -368,7 +368,7 @@ const precacheBlock = (swSrc.match(/const PRECACHE = \[([\s\S]*?)\];/) || [])[1]
 const packBlock = (swSrc.match(/const OPTIONAL_PACK = \[([\s\S]*?)\];/) || [])[1] || '';
 const precache = [...precacheBlock.matchAll(/'([^']*)'/g)].map((m) => m[1]);
 const pack = [...packBlock.matchAll(/'([^']*)'/g)].map((m) => m[1]);
-check('service worker cache was bumped and skips /api/', swSrc.includes("'solus-offline-v5'") && swSrc.includes("url.pathname.startsWith(API_ROOT)"));
+check('service worker cache was bumped and skips /api/', swSrc.includes("'solus-offline-v7'") && swSrc.includes("url.pathname.startsWith(API_ROOT)"));
 check('core PRECACHE exists on disk, includes validation.js, and omits the heavy AI pack', precache.length >= 25 && precache.filter(Boolean).every((u) => existsSync(join(root, u))) && precache.includes('assets/js/validation.js') && !precache.includes('assets/models/communityforensics-vit-int8.onnx') && !precache.some((u) => u.startsWith('assets/vendor/ort/')), `${precache.length} core entries`);
 check('optional AI pack lists the model and ORT runtime and all exist on disk', pack.length === 4 && pack.includes('assets/models/communityforensics-vit-int8.onnx') && pack.filter((u) => u.startsWith('assets/vendor/ort/')).length === 3 && pack.every((u) => existsSync(join(root, u))));
 check('service worker handles the explicit SOLUS_CACHE_AI_PACK warm message', swSrc.includes("addEventListener('message'") && swSrc.includes('SOLUS_CACHE_AI_PACK') && appSrc.includes('SOLUS_CACHE_AI_PACK') && appSrc.includes("data-action=\"cache-ai-pack\""));
@@ -393,6 +393,51 @@ check('GitHub Pages workflow runs tests, stages the allowlist, and uploads dist 
 check('robots.txt disallows /api/ and gitignore ignores var/ and dist/', /Disallow:\s*\/api\//.test(robotsSrc) && gitignoreSrc.includes('var/') && gitignoreSrc.includes('dist/') && gitignoreSrc.includes('*.sqlite'));
 check('package.json exposes beta server, staging, and test scripts', ['start', 'test', 'test:server', 'test:pwa', 'test:site', 'stage'].every((k) => typeof pkg.scripts?.[k] === 'string'));
 check('closing four lines are preserved verbatim in index.html', indexHtml.includes('Turn on airplane mode. <em>Watch it still work.</em>') && indexHtml.includes('It will be wrong sometimes, <em>and it will say so.</em>') && indexHtml.includes('Trust should be accessible. <span>Our core detection tools are free to use.</span>') && indexHtml.includes('Solus does not tell you what to trust. It shows you what the evidence supports.'));
+
+/* ============================ SOLE CREATOR + LAUNCH HUB ============================ */
+group('Sole creator, launch hub, and social publisher');
+const launchKitPath = join(root, 'assets', 'launch', 'launch-kit.json');
+const launchKit = JSON.parse(readFileSync(launchKitPath, 'utf8'));
+const socialWorkflowSrc = readFileSync(join(root, '.github', 'workflows', 'social-publish.yml'), 'utf8');
+const socialPublisherSrc = readFileSync(join(root, 'tools', 'social_publish.mjs'), 'utf8');
+const aboutView = (appSrc.match(/function viewAbout\(\)[\s\S]*?\n\}/) || [''])[0];
+const homeView = (appSrc.match(/function viewHome\(\)[\s\S]*?\n\}/) || [''])[0];
+const shareView = (appSrc.match(/function viewShare\(\)[\s\S]*?\n\}/) || [''])[0];
+const bannedCreatorNames = /Ethan|Kristie|Birchenall|Bennett|Built by two students/i;
+
+function imageSize(relPath) {
+  const b = readFileSync(join(root, relPath));
+  if (b.length > 24 && b[0] === 0x89 && b.slice(1, 4).toString('ascii') === 'PNG') return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b[0] === 0xFF && b[1] === 0xD8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xFF) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      if (m === 0xD8 || m === 0xD9) { i += 2; continue; }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+
+check('public About page names Samuel Adeniyi as sole creator and removes other creators', /<dt>Sole creator<\/dt><dd>Samuel Adeniyi<\/dd>/.test(aboutView) && /Built by Samuel Adeniyi/.test(aboutView) && !bannedCreatorNames.test(aboutView) && !/team leader|<dt>Members<\/dt>|under the team/i.test(aboutView));
+check('Home, footer, and metadata carry sole-creator attribution without other creators', /Created by Samuel Adeniyi/.test(homeView) && indexHtml.includes('created by Samuel Adeniyi') && /og:description" content="[^"]*Created by Samuel Adeniyi/.test(indexHtml) && !bannedCreatorNames.test(indexHtml) && !bannedCreatorNames.test(homeView));
+check('public app has no removed creator names or team-direction wording anywhere', !bannedCreatorNames.test(appSrc) && !/team’s direction|under the team|Built by two students|Team leader/i.test(appSrc));
+check('index.html exposes canonical, Open Graph, and Twitter card tags for the live URL', indexHtml.includes('<link rel="canonical" href="https://adeniyisamire.github.io/Solus/" />') && indexHtml.includes('property="og:image" content="https://adeniyisamire.github.io/Solus/assets/launch/social-card-1200x630.png"') && indexHtml.includes('name="twitter:card" content="summary_large_image"') && indexHtml.includes('name="twitter:image" content="https://adeniyisamire.github.io/Solus/assets/launch/social-card-1200x630.png"'));
+check('Share & launch route is registered, linked from footer and home, and includes local-only share actions', /share:\s*\{\s*title:\s*'Share & launch · Solus'/.test(appSrc) && indexHtml.includes('href="#/share"') && homeView.includes('href="#/share"') && /data-action="copy-live-link"/.test(shareView) && /data-action="native-share"/.test(shareView) && /data-action="copy-share-text"/.test(shareView) && /data-action="copy-carousel-alt"/.test(shareView) && !/fetch\([^)]*api\/.*publish/i.test(shareView));
+const LAUNCH_CHANNELS = ['school', 'linkedin', 'x', 'instagram', 'shorts', 'github'];
+check('launch kit is valid, names the sole creator, and covers all six channels', launchKit.schema === 'solus.launch_kit/1' && launchKit.creator === 'Samuel Adeniyi' && launchKit.creatorRole === 'Sole creator' && launchKit.liveUrl === 'https://adeniyisamire.github.io/Solus/' && LAUNCH_CHANNELS.every((id) => launchKit.channels.some((c) => c.id === id)) && launchKit.channels.length === 6);
+const launchText = JSON.stringify(launchKit);
+const launchPromo = launchKit.channels.map((c) => [c.text || '', ...(c.tweets || []), ...((c.script || []).map((b) => b.voice))].join(' ')).join(' ');
+check('launch kit copy is benefit-led, sole-creator, and bounded with internal caveats', !bannedCreatorNames.test(launchText) && !/\b(we|our|us|team)\b/i.test(launchText) && !/100%\s*accurate|stronger than|hack(ing|ed)? government|face of the world/i.test(launchText) && /Created by Samuel Adeniyi/.test(launchText) && /BUILT, NOT VALIDATED/.test(launchText) && /No U\.S\. government, DOE, ORISE, or school endorsement is implied/.test(launchText) && !/cannot|can’t|can't|not validated|BUILT, NOT VALIDATED|do not upload|prototype|synthetic logs only|small n=80|80-image|limitations?\b/i.test(launchPromo) && /on-device/i.test(launchPromo) && /Trust Card/i.test(launchPromo) && /offline/i.test(launchPromo));
+check('launch kit links are tracked to the live HTTPS URL and every referenced asset exists', launchKit.channels.every((c) => c.link.startsWith('https://adeniyisamire.github.io/Solus/?utm_source=')) && launchKit.assets.length >= 5 && launchKit.assets.every((a) => existsSync(join(root, a.path))) && launchKit.carousel.length === 6 && launchKit.carousel.every((i) => existsSync(join(root, i.asset))) && launchKit.channels.every((c) => (c.assets || []).every((a) => existsSync(join(root, a)))));
+const assetSizes = Object.fromEntries(launchKit.assets.map((a) => [a.id, imageSize(a.path)]));
+const carouselSizes = launchKit.carousel.map((i) => imageSize(i.asset));
+check('launch images have the declared dimensions (card 1200×630, square/Instagram 1080×1080, vertical 1080×1920, QR 720×720)', assetSizes['social-card']?.w === 1200 && assetSizes['social-card']?.h === 630 && assetSizes['square-card']?.w === 1080 && assetSizes['square-card']?.h === 1080 && assetSizes['vertical-card']?.w === 1080 && assetSizes['vertical-card']?.h === 1920 && assetSizes['qr-code']?.w === 720 && assetSizes['qr-code']?.h === 720 && carouselSizes.every((s) => s && s.w === 1080 && s.h === 1080), JSON.stringify({ ...assetSizes, carousel: carouselSizes }));
+check('service worker precaches the launch kit, QR code, SVG QR, and link card', ['assets/launch/launch-kit.json', 'assets/launch/qr-code.png', 'assets/launch/qr-code.svg', 'assets/launch/social-card-1200x630.png'].every((u) => precache.includes(u)));
+check('social publisher is dry-run by default, explicit-confirm gated, and reads secrets only from env', socialPublisherSrc.includes('if (!publish)') && socialPublisherSrc.includes('--publish') && socialPublisherSrc.includes('PUBLISH ${channel.slot}') && /Missing required environment secrets/.test(socialPublisherSrc) && /read only from environment variables/i.test(socialPublisherSrc) && !/process\.env\.[A-Z_]+\s*=\s*['"]/.test(socialPublisherSrc) && existsSync(join(root, 'tests', 'test_social.mjs')));
+check('social publish workflow is manual-first, environment-gated, and schedule-gated', socialWorkflowSrc.includes('workflow_dispatch:') && socialWorkflowSrc.includes('environment: social') && socialWorkflowSrc.includes('default: false') && socialWorkflowSrc.includes('node --test tests/test_social.mjs') && socialWorkflowSrc.includes('--from-schedule') && socialWorkflowSrc.includes('SOLUS_SOCIAL_SCHEDULER_ENABLED') && socialWorkflowSrc.includes('cancel-in-progress: false') && !/X_API_SECRET:\s*['"][A-Za-z0-9]/.test(socialWorkflowSrc) && !/LINKEDIN_ACCESS_TOKEN:\s*['"][A-Za-z0-9]/.test(socialWorkflowSrc));
 
 /* ============================ RECEIPTS ============================ */
 const passed = results.filter((r) => r.pass).length;

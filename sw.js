@@ -13,7 +13,7 @@
  * every precached URL exists and that the app reloads and runs AI with the
  * network disabled after the optional pack is saved.
  */
-const CACHE = 'solus-offline-v5';
+const CACHE = 'solus-offline-v7';
 const BASE = new URL('./', self.location.href).href;
 const API_ROOT = new URL('api/', BASE).pathname;
 const PRECACHE = [
@@ -44,6 +44,10 @@ const PRECACHE = [
   'evidence/media_benchmark.json',
   'assets/samples/demo_real_portrait.jpg',
   'assets/samples/demo_synthetic_face.jpg',
+  'assets/launch/launch-kit.json',
+  'assets/launch/qr-code.png',
+  'assets/launch/qr-code.svg',
+  'assets/launch/social-card-1200x630.png',
 ];
 const OPTIONAL_PACK = [
   'assets/models/communityforensics-vit-int8.onnx',

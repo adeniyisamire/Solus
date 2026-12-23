@@ -1,10 +1,10 @@
 {
   "suite": "Solus self-tests",
-  "ranAt": "2026-12-23T01:02:38.545Z",
+  "ranAt": "2026-12-23T02:50:24.499Z",
   "runtime": "Node.js v26.15.1",
   "explanationTemplates": "templates/1.0.0",
-  "total": 165,
-  "passed": 165,
+  "total": 177,
+  "passed": 177,
   "failed": 0,
   "groups": [
     {
@@ -46,6 +46,11 @@
       "group": "Public beta — pages, service worker, headers, staging",
       "passed": 29,
       "total": 29
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "passed": 12,
+      "total": 12
     }
   ],
   "results": [
@@ -917,7 +922,7 @@
       "group": "Public beta — pages, service worker, headers, staging",
       "name": "every table rendered by the app has a caption",
       "pass": true,
-      "detail": "17 tables"
+      "detail": "20 tables"
     },
     {
       "group": "Public beta — pages, service worker, headers, staging",
@@ -935,7 +940,7 @@
       "group": "Public beta — pages, service worker, headers, staging",
       "name": "core PRECACHE exists on disk, includes validation.js, and omits the heavy AI pack",
       "pass": true,
-      "detail": "27 core entries"
+      "detail": "31 core entries"
     },
     {
       "group": "Public beta — pages, service worker, headers, staging",
@@ -1036,6 +1041,78 @@
     {
       "group": "Public beta — pages, service worker, headers, staging",
       "name": "closing four lines are preserved verbatim in index.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "public About page names Samuel Adeniyi as sole creator and removes other creators",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "Home, footer, and metadata carry sole-creator attribution without other creators",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "public app has no removed creator names or team-direction wording anywhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "index.html exposes canonical, Open Graph, and Twitter card tags for the live URL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "Share & launch route is registered, linked from footer and home, and includes local-only share actions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "launch kit is valid, names the sole creator, and covers all six channels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "launch kit copy is benefit-led, sole-creator, and bounded with internal caveats",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "launch kit links are tracked to the live HTTPS URL and every referenced asset exists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "launch images have the declared dimensions (card 1200×630, square/Instagram 1080×1080, vertical 1080×1920, QR 720×720)",
+      "pass": true,
+      "detail": "{\"social-card\":{\"w\":1200,\"h\":630},\"square-card\":{\"w\":1080,\"h\":1080},\"vertical-card\":{\"w\":1080,\"h\":1920},\"qr-code\":{\"w\":720,\"h\":720},\"qr-code-svg\":null,\"carousel\":[{\"w\":1080,\"h\":1080},{\"w\":1080,\"h\":1080},{\"w\":1080,\"h\":1080},{\"w\":1080,\"h\":1080},{\"w\":1080,\"h\":1080},{\"w\":1080,\"h\":1080}]}"
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "service worker precaches the launch kit, QR code, SVG QR, and link card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "social publisher is dry-run by default, explicit-confirm gated, and reads secrets only from env",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Sole creator, launch hub, and social publisher",
+      "name": "social publish workflow is manual-first, environment-gated, and schedule-gated",
       "pass": true,
       "detail": ""
     }

@@ -81,6 +81,8 @@ const state = {
   logError: '',
   verifyError: '',
   betaInfoOpen: false,
+  launch: null,
+  launchError: '',
   feedback: { draft: { ...FEEDBACK_DEFAULT }, busy: false, error: '', field: '', reference: '' },
   admin: { ...ADMIN_DEFAULT },
   currentRoute: null,
@@ -110,6 +112,38 @@ function announce(msg) {
   live.textContent = '';
   clearTimeout(liveTimer);
   liveTimer = setTimeout(() => { live.textContent = String(msg || ''); }, 30);
+}
+
+async function copyText(text, okMsg = 'Copied.') {
+  const value = String(text ?? '');
+  if (!value) return false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      throw new Error('Clipboard API unavailable');
+    }
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (!ok) throw new Error('Copy command failed');
+    } catch {
+      toast('Could not copy automatically. Select the text and copy it manually.');
+      return false;
+    }
+  }
+  toast(okMsg);
+  announce(okMsg);
+  return true;
 }
 
 async function readApiJson(res) {
@@ -523,6 +557,7 @@ function viewHome() {
         <span>ON-DEVICE AI</span><span>NO CLOUD INFERENCE</span><span>NO LLM</span><span>NO FILE UPLOADS</span><span>NO COMPOSITE SCORE</span>
       </div>
       <p class="hint">Media and logs are read and analyzed in your browser. No account is needed for analysis. Optional text feedback is sent to the beta server only when you explicitly choose to submit it. Every claim on this site matches the numbers registry; anything not yet measured says so.</p>
+      <p class="hint"><strong>Created by Samuel Adeniyi.</strong> Independent student project; no school, DOE, ORISE, or government endorsement is implied.</p>
     </div>
     <div class="hero-visual">
       <div class="hero-stage">
@@ -579,8 +614,8 @@ function viewHome() {
       <div class="card green-top">
         <div class="si-k">03 · AI-assisted engineering</div>
         <h3>AI helped build it — disclosed</h3>
-        <p class="small muted">An AI coding agent (OpenCode · DeepSeek V4.1 Flash) helped write the platform, tests, benchmark harness, evidence documents, visual restyle, and paper under the team’s direction.</p>
-        <p class="small muted">Solus calls no language model at runtime. It runs one disclosed, open-source vision model locally for System A, and every model asset is named and hashed in the evidence pack. The team reviews every element and remains accountable for what is submitted.</p>
+        <p class="small muted">An AI coding agent (OpenCode · DeepSeek V4.1 Flash) helped write the platform, tests, benchmark harness, evidence documents, visual restyle, and paper under the creator’s direction.</p>
+        <p class="small muted">Solus calls no language model at runtime. It runs one disclosed, open-source vision model locally for System A, and every model asset is named and hashed in the evidence pack. The creator reviews every element and remains accountable for what is published.</p>
         <div class="si-card-foot"><span class="tag fact">FACT · DISCLOSED IN FULL</span><a class="link-arrow" href="#/about">About &amp; disclosure →</a></div>
       </div>
     </div>
@@ -645,7 +680,7 @@ function viewHome() {
     <div class="section-head">
       <div>
         <div class="eyebrow">Measured proof, separated by system</div>
-        <h2>What we can prove right now</h2>
+        <h2>What Solus can prove right now</h2>
         <p>Every figure below is copied from the <a href="#/benchmarks">numbers registry</a>. System A now runs a real on-device vision model; its held-out result is strong on one small benchmark, and the limits are shown as clearly as the score.</p>
       </div>
     </div>
@@ -677,6 +712,7 @@ function viewHome() {
       <div class="btn-row">
         <a class="btn primary" href="#/console">Open Evidence Console</a>
         <a class="btn" href="#/verify">Trust Card verifier</a>
+        <a class="btn ghost" href="#/share">Share &amp; launch</a>
       </div>
     </div>
   </section>
@@ -1454,28 +1490,185 @@ function viewLimits() {
 function viewAbout() {
   return `
   <div class="eyebrow">About</div>
-  <h1>Built by two students who would rather show evidence than promises.</h1>
+  <h1>Built by Samuel Adeniyi — evidence over promises.</h1>
   <p class="lede takeaway">Takeaway: Solus is a working web prototype and installable offline web app with honest status labels, measured benchmarks, and a published registry — not a finished commercial security product.</p>
   <div class="grid two section">
-    <div class="card"><h3>Team</h3><dl class="kv">
-      <dt>Members</dt><dd>Samuel Adeniyi · Ethan Birchenall</dd>
-      <dt>School</dt><dd>Skyline High School</dd>
-      <dt>Team leader</dt><dd>Kristie Bennett</dd>
-      <dt>Track</dt><dd>2027 Presidential SI Challenge · High School Trailblazer Track</dd>
+    <div class="card"><h3>Creator</h3><dl class="kv">
+      <dt>Sole creator</dt><dd>Samuel Adeniyi</dd>
     </dl>
-    <p class="small muted" style="margin-top:10px">Roles and learning reflections are being written for the competition submission; no experience is claimed here that has not been documented.</p></div>
+    <p class="small muted" style="margin-top:10px">Solus is an independent student project. The creator reviews every element and remains accountable for what is published.</p></div>
     <div class="card"><h3>What this build is, and is not</h3><ul class="small muted">
       <li><strong>Is:</strong> a narrow SI system combining an on-device vision Transformer with explicit decision rules, deterministic cryptography, and template-only explanations (Systems A–D); an installable offline web app for iPhone, iPad, and Android home screens; a benchmark harness on labeled synthetic logs and an external public media set; an automated self-test suite; a numbers registry; and this public site.</li>
       <li><strong>Is not yet:</strong> a validated deepfake classifier, a native iOS (.ipa) or Android (APK) store app, or a replacement for a SIEM or professional forensics.</li>
       <li><strong>SI method:</strong> “SI” means Super Intelligence (Guidebook, October 2026, p. 3). Solus combines a machine-learning vision model (ViT-Small image classification via ONNX Runtime Web), explicit expert-system rules and fixed thresholds, deterministic cryptography (SHA-256 + Ed25519), and template-only explanations. No language model is called at runtime.</li>
-      <li><strong>AI disclosure:</strong> System A runs a disclosed third-party open-source model (CommunityForensics DeepfakeDet ViT-Small, MIT) locally; its file is named and SHA-256 hashed in the evidence pack. An AI coding agent (OpenCode with DeepSeek V4.1 Flash) helped build the platform, tests, benchmark harness, evidence documents, visual restyle, and paper under the team’s direction. The full AI-assistance log is in the submission evidence pack.</li>
+      <li><strong>AI disclosure:</strong> System A runs a disclosed third-party open-source model (CommunityForensics DeepfakeDet ViT-Small, MIT) locally; its file is named and SHA-256 hashed in the evidence pack. An AI coding agent (OpenCode with DeepSeek V4.1 Flash) helped build the platform, tests, benchmark harness, evidence documents, visual restyle, and paper under the creator’s direction. The full AI-assistance log is in the submission evidence pack.</li>
     </ul></div>
   </div>
   <section class="section">
     <div class="card">
       <h3>Platform principle</h3>
       <p class="takeaway" style="margin-bottom:6px">Solus does not tell you what to trust. It shows you what the evidence supports.</p>
-      <p class="small muted" style="margin:0">Our core detection tools are free to use — there is no payment mechanism anywhere in this prototype.</p>
+      <p class="small muted" style="margin:0">Solus’s core detection tools are free to use — there is no payment mechanism anywhere in this prototype.</p>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------ views: SHARE & LAUNCH ------------------------------ */
+const SHARE_FALLBACK_URL = 'https://adeniyisamire.github.io/Solus/';
+
+function shareChannelText(c) {
+  if (!c) return '';
+  return Array.isArray(c.tweets) ? c.tweets.join('\n\n') : String(c.text || '');
+}
+function shareChannelById(id) {
+  return (state.launch?.channels || []).find((c) => c.id === id) || null;
+}
+function shareAction(c) {
+  if (!c) return { href: '', label: '' };
+  if (c.provider === 'x') {
+    const first = (Array.isArray(c.tweets) ? c.tweets[0] : c.text) || '';
+    return { href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(first)}`, label: 'Open X composer' };
+  }
+  if (c.provider === 'linkedin') {
+    return { href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(c.link || state.launch?.liveUrl || SHARE_FALLBACK_URL)}`, label: 'Open LinkedIn' };
+  }
+  if (c.provider === 'instagram') return { href: 'https://www.instagram.com/', label: 'Open Instagram' };
+  if (c.id === 'github') return { href: state.launch?.repoUrl || 'https://github.com/adeniyisamire/Solus', label: 'Open repository' };
+  if (c.id === 'shorts') return { href: 'https://www.tiktok.com/upload', label: 'Open TikTok upload' };
+  return { href: '', label: '' };
+}
+function shareFormatTime(iso) {
+  try {
+    return new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  } catch { return String(iso || ''); }
+}
+
+function viewShare() {
+  const kit = state.launch;
+  if (!kit) {
+    return `
+    <div class="eyebrow">Share &amp; launch</div>
+    <h1>Share Solus — evidence, not assurances.</h1>
+    <div class="callout section" role="alert"><strong>The launch kit could not be loaded.</strong> Open the live beta at <a href="${SHARE_FALLBACK_URL}">${SHARE_FALLBACK_URL}</a> and reload this page. No post was sent.</div>`;
+  }
+  const creator = esc(kit.creator || 'Samuel Adeniyi');
+  const live = esc(kit.liveUrl || SHARE_FALLBACK_URL);
+  const channels = [...(kit.channels || [])].sort((a, b) => Number(a.priority || 99) - Number(b.priority || 99));
+  const linkRows = (kit.channels || []).map((c) => `<tr><td>${esc(c.name)}</td><td class="break"><code>${esc(c.link || '')}</code></td></tr>`).join('');
+  const assetCards = (kit.assets || []).map((a) => `
+    <figure class="card tight share-asset">
+      <img src="${esc(a.path)}" alt="${esc(a.alt || '')}" loading="lazy" />
+      <figcaption><strong>${esc(a.id)}</strong><span class="tiny muted"> ${esc(a.width && a.height ? `${a.width}×${a.height} · ${a.type}` : a.type)}</span><div class="btn-row" style="margin-top:8px"><a class="btn small" href="${esc(a.path)}" download>Download</a><a class="btn small ghost" href="${esc(a.path)}" target="_blank" rel="noopener">Open</a></div></figcaption>
+    </figure>`).join('');
+  const channelCards = channels.map((c) => {
+    const action = shareAction(c);
+    const assetLinks = (c.assets || []).map((p) => `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(String(p).split('/').pop())}</a>`).join(' · ');
+    const postBlock = Array.isArray(c.tweets)
+      ? `<ol class="share-thread">${c.tweets.map((t, i) => `<li><div class="share-tweet-meta"><span>Post ${i + 1}</span><span>${t.length} characters</span></div><p class="prewrap share-copy">${esc(t)}</p></li>`).join('')}</ol>`
+      : `<div class="prewrap share-copy" tabindex="0" aria-label="${esc(c.name)} post text">${esc(c.text || '')}</div>`;
+    const scriptBlock = Array.isArray(c.script) && c.script.length
+      ? `<div class="table-wrap share-script"><table><caption class="sr-only">${esc(c.name)} short-video script</caption><thead><tr><th>Time</th><th>Visual</th><th>Voice / caption</th></tr></thead><tbody>${c.script.map((b) => `<tr><td class="nowrap">${esc(b.time)}</td><td class="small muted">${esc(b.visual)}</td><td class="small">${esc(b.voice)}</td></tr>`).join('')}</tbody></table></div>`
+      : '';
+    return `
+    <article class="card share-channel" id="share-${esc(c.id)}">
+      <div class="share-head">
+        <div><div class="eyebrow">${esc(c.timing || '')}</div><h3>${esc(c.name)}</h3><p class="small muted">${esc(c.audience || '')} · ${esc(c.format || '')}</p></div>
+        <span class="tag ${c.provider === 'manual' ? 'neutral' : 'actual'}">${esc(c.provider === 'manual' ? 'MANUAL' : `${String(c.provider).toUpperCase()} · API OR MANUAL`)}</span>
+      </div>
+      <p class="tiny muted share-slot">Slot <code>${esc(c.slot || '')}</code> · Suggested ${esc(shareFormatTime(c.suggestedFor))}</p>
+      ${postBlock}
+      ${scriptBlock}
+      <p class="hint"><strong>Alt text:</strong> ${esc(c.altText || '')}</p>
+      <div class="btn-row">
+        <button type="button" class="btn small primary" data-action="copy-share-text" data-channel="${esc(c.id)}" data-field="text">Copy ${Array.isArray(c.tweets) ? 'thread' : 'post'}</button>
+        <button type="button" class="btn small" data-action="copy-share-text" data-channel="${esc(c.id)}" data-field="link">Copy UTM link</button>
+        <button type="button" class="btn small ghost" data-action="copy-share-text" data-channel="${esc(c.id)}" data-field="alt">Copy alt text</button>
+        ${action.href ? `<a class="btn small" href="${esc(action.href)}" target="_blank" rel="noopener">${esc(action.label)}</a>` : ''}
+      </div>
+      ${assetLinks ? `<p class="hint"><strong>Files:</strong> ${assetLinks}</p>` : ''}
+      <p class="hint"><strong>Notes:</strong> ${esc(c.notes || '')}</p>
+    </article>`;
+  }).join('');
+  const carouselCards = (kit.carousel || []).map((item, i) => `
+    <figure class="card tight share-asset">
+      <img src="${esc(item.asset)}" alt="${esc(item.alt || '')}" loading="lazy" />
+      <figcaption><strong>Image ${i + 1}</strong><span class="small muted"> ${esc(item.alt || '')}</span><div class="btn-row" style="margin-top:8px"><a class="btn small" href="${esc(item.asset)}" download>Download</a><button type="button" class="btn small ghost" data-action="copy-carousel-alt" data-index="${i}">Copy alt text</button></div></figcaption>
+    </figure>`).join('');
+  const neverDo = (kit.safety?.neverDo || []).map((s) => `<li>${esc(s)}</li>`).join('');
+  return `
+  <div class="eyebrow">Share &amp; launch · Sole creator ${creator}</div>
+  <h1>Share Solus — evidence, not assurances.</h1>
+  <p class="lede takeaway">Everything needed to introduce Solus across school/club, LinkedIn, X, Instagram, TikTok/Shorts, and GitHub — channel-ready posts, social cards, QR code, and tracked links that showcase what Solus does well. Created by ${creator}.</p>
+  <div class="grid two section">
+    <div class="card blue-top share-live-card">
+      <span class="system-label sys-a">Live public beta</span>
+      <h3 class="share-url break">${live}</h3>
+      <div class="btn-row">
+        <button type="button" class="btn primary" data-action="copy-live-link">Copy live link</button>
+        <button type="button" class="btn" data-action="native-share">Share…</button>
+        <a class="btn ghost" href="${esc(kit.shareUrl || `${kit.liveUrl}#/share`)}">Share hub URL</a>
+      </div>
+      <p class="hint">Share this verified live beta URL. Core analysis runs right in the browser with no account, and Solus installs as an offline-ready web app.</p>
+    </div>
+    <div class="card amber-top share-qr-card">
+      <img class="share-qr" src="assets/launch/qr-code.png" alt="QR code for the live Solus public beta" width="132" height="132" />
+      <div>
+        <span class="system-label sys-b">QR + link card</span>
+        <h3 style="margin-top:8px">Scan on a phone</h3>
+        <p class="small muted">Opens ${live}.</p>
+        <div class="btn-row">
+          <a class="btn small" href="assets/launch/qr-code.png" download>Download QR</a>
+          <a class="btn small" href="assets/launch/social-card-1200x630.png" download>Download link card</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Posting order</div><h2>Launch sequence — after submission is confirmed</h2><p>Suggested times are in local timezone. Submit the competition packet first; then confirm the live beta; then post from owner-approved accounts with an adult/school reviewer for school or club channels.</p></div></div>
+    <div class="table-wrap"><table><caption class="sr-only">Suggested posting sequence by channel</caption><thead><tr><th>When</th><th>Channel</th><th>Slot</th><th>Suggested UTC time</th></tr></thead><tbody>
+      ${channels.slice().sort((a, b) => String(a.suggestedFor).localeCompare(String(b.suggestedFor))).map((c) => `<tr><td class="nowrap">${esc(c.timing || '')}</td><td><strong>${esc(c.name)}</strong></td><td><code>${esc(c.slot || '')}</code></td><td class="nowrap">${esc(c.suggestedFor || '')}</td></tr>`).join('')}
+    </tbody></table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Copy-paste kit</div><h2>Channel-ready posts</h2><p>Copy a post, add the link if needed, download the matching card, and add the alt text. Every post leads with what Solus does well; no credentials are stored in this page and nothing is posted automatically.</p></div></div>
+    <div class="share-channels">${channelCards}</div>
+  </section>
+
+  <section class="section" id="share-carousel">
+    <div class="section-head"><div><div class="eyebrow">Instagram carousel</div><h2>Six images with per-image alt text</h2><p>Fresh screenshots of the live beta, plus a feature card and branded title card. Every frame shows Solus at its best.</p></div></div>
+    <div class="grid three share-assets">${carouselCards}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Brand assets</div><h2>Link card, square, vertical, and QR</h2><p>Generated for this launch; no government or school logos are used.</p></div></div>
+    <div class="grid three share-assets">${assetCards}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">UTM links</div><h2>Tracked links by channel</h2><p>All point to the live beta. Hash routes are unaffected by the query string.</p></div></div>
+    <div class="table-wrap"><table><caption class="sr-only">UTM links for each launch channel</caption><thead><tr><th>Channel</th><th>Tracked URL</th></tr></thead><tbody>${linkRows}</tbody></table></div>
+  </section>
+
+  <section class="section">
+    <div class="grid two">
+      <div class="card green-top">
+        <span class="system-label sys-c">Method · official API publisher</span>
+        <h3 style="margin-top:10px">Dry-run by default, approval-gated</h3>
+        <p class="small muted">The repository includes <code>tools/social_publish.mjs</code> (X API v2 with OAuth 1.0a, LinkedIn <code>/rest/posts</code>, Instagram Graph API carousels) and <code>.github/workflows/social-publish.yml</code>. Tokens live only in environment variables or GitHub Actions secrets; the workflow uses a <code>social</code> environment gate.</p>
+        <ul class="small muted">
+          <li>Dry-run any slot: <code>node tools/social_publish.mjs --slot ${esc(channels[0]?.slot || 'day0-linkedin')}</code>.</li>
+          <li>Publish only after owner setup: add <code>--publish --confirm "PUBLISH &lt;slot&gt;"</code>.</li>
+          <li>Optional daily schedule requires repo variable <code>SOLUS_SOCIAL_SCHEDULER_ENABLED=true</code>, a due slot, and an exact matching confirmation as well as secrets.</li>
+        </ul>
+      </div>
+      <div class="card red-top">
+        <span class="system-label sys-a">Safe sharing</span>
+        <h3 style="margin-top:10px">Owner-approved guardrails</h3>
+        <ul class="small muted">${neverDo}</ul>
+        <p class="hint"><strong>Posting order:</strong> ${esc(kit.safety?.postingOrder || '')}</p>
+      </div>
     </div>
   </section>`;
 }
@@ -1978,6 +2171,7 @@ const ROUTES = {
   privacy: { title: 'Privacy & Safety · Solus', render: viewPrivacy },
   limits: { title: 'Limits · Solus', render: viewLimits },
   about: { title: 'About · Solus', render: viewAbout },
+  share: { title: 'Share & launch · Solus', render: viewShare },
   download: { title: 'Download · Solus', render: viewDownload },
   feedback: { title: 'Feedback · Solus', render: viewFeedback },
   admin: { title: 'Admin · Solus', render: viewAdmin },
@@ -2403,6 +2597,46 @@ async function handleAction(action, el) {
       checkAdminSession();
       break;
     }
+
+    /* -------- Share & launch actions (local copy/share only; nothing is posted) -------- */
+    case 'copy-live-link':
+      await copyText(state.launch?.liveUrl || SHARE_FALLBACK_URL, 'Live beta link copied.');
+      break;
+    case 'native-share': {
+      const liveUrl = state.launch?.liveUrl || SHARE_FALLBACK_URL;
+      const shareData = {
+        title: 'Solus — Evidence, not assurances.',
+        text: 'Solus is a free, local-first public beta that separates media checks, signed file records, and defensive log review — never one merged trust score. Created by Samuel Adeniyi.',
+        url: liveUrl,
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          announce('Share sheet opened.');
+        } catch (err) {
+          if (err?.name !== 'AbortError') toast('Share sheet unavailable; copying the live link instead.');
+          if (err?.name !== 'AbortError') await copyText(liveUrl, 'Live beta link copied.');
+        }
+      } else {
+        await copyText(liveUrl, 'Share sheet unavailable; live beta link copied.');
+      }
+      break;
+    }
+    case 'copy-share-text': {
+      const c = shareChannelById(el.dataset.channel);
+      if (!c) { toast('That channel is not in the launch kit.'); break; }
+      const field = el.dataset.field || 'text';
+      const value = field === 'link' ? (c.link || state.launch?.liveUrl || '') : field === 'alt' ? (c.altText || '') : shareChannelText(c);
+      if (!value) { toast('Nothing to copy for that field.'); break; }
+      await copyText(value, field === 'link' ? 'UTM link copied.' : field === 'alt' ? 'Alt text copied.' : `${c.name} copy copied.`);
+      break;
+    }
+    case 'copy-carousel-alt': {
+      const item = (state.launch?.carousel || [])[Number(el.dataset.index)];
+      if (item?.alt) await copyText(item.alt, 'Carousel alt text copied.');
+      else toast('No alt text found for that image.');
+      break;
+    }
     default: break;
   }
 }
@@ -2789,14 +3023,16 @@ async function boot() {
   const loadJson = async (url) => {
     try { const r = await fetch(url, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; }
   };
-  const [registry, bench, receipt, adv, mediaEvidence] = await Promise.all([
+  const [registry, bench, receipt, adv, mediaEvidence, launch] = await Promise.all([
     loadJson('data/registry.json'),
     loadJson('evidence/log_benchmark.json'),
     loadJson('evidence/test_receipt.json'),
     loadJson('evidence/adversarial_results.json'),
     loadJson('evidence/media_benchmark.json'),
+    loadJson('assets/launch/launch-kit.json'),
   ]);
   state.registry = registry;
+  state.launch = launch;
   state.evidence = { bench, receipt, adv, media: mediaEvidence };
   await ensureKey();
   render();

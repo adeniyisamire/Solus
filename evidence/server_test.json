@@ -1,7 +1,7 @@
 {
   "schema": "solus.server_test/1",
   "suite": "Solus public-beta server security tests",
-  "ranAt": "2026-12-23T01:02:41.383Z",
+  "ranAt": "2026-12-23T02:49:01.213Z",
   "runtime": "Node.js v26.15.1",
   "database": "in-memory SQLite via node:sqlite",
   "total": 107,
@@ -13,7 +13,7 @@
     {
       "name": "scrypt hash format is scrypt$N$r$p$salt$hash",
       "pass": true,
-      "detail": "scrypt$16384$8$1$20a945b9c5b16…"
+      "detail": "scrypt$16384$8$1$96a8cfddcf443…"
     },
     {
       "name": "same password gets a different salt and hash",
@@ -228,7 +228,7 @@
     {
       "name": "HEAD /assets/css/app.css returns headers without a body",
       "pass": true,
-      "detail": "length 40667"
+      "detail": "length 42902"
     },
     {
       "name": "POST to a static file is rejected with 405 + Allow",
@@ -248,7 +248,7 @@
     {
       "name": "valid report is stored with a SOL reference",
       "pass": true,
-      "detail": "SOL-20261223-0CD4DB"
+      "detail": "SOL-20261223-E38079"
     },
     {
       "name": "stored report has trimmed title, status new, and no IP column",
@@ -488,7 +488,7 @@
     {
       "name": "audit update entry names the actor, target, and status change",
       "pass": true,
-      "detail": "{\"id\":3,\"at\":\"2026-12-23T01:02:41.185Z\",\"actor\":\"admin\",\"action\":\"report.update\",\"targetId\":\"SOL-20261223-5C461D\",\"detail\":\"status new -> triaged\"}"
+      "detail": "{\"id\":3,\"at\":\"2026-12-23T02:49:00.493Z\",\"actor\":\"admin\",\"action\":\"report.update\",\"targetId\":\"SOL-20261223-9B0290\",\"detail\":\"status new -> triaged\"}"
     },
     {
       "name": "audit log does not contain password or session token data",
@@ -533,12 +533,12 @@
     {
       "name": "tools/stage_public.py runs successfully",
       "pass": true,
-      "detail": "Staged 37 public files (38.20 MB) into C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\.stage-test-koSYab\r"
+      "detail": "Staged 49 public files (39.91 MB) into C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\.stage-test-0iWRmz\r"
     },
     {
       "name": "staged public site contains the required public files",
       "pass": true,
-      "detail": "37 files staged"
+      "detail": "49 files staged"
     },
     {
       "name": "staged public site excludes private, test, server, and database files",

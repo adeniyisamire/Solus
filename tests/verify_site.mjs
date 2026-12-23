@@ -110,7 +110,8 @@ const ROUTES = [
   { name: 'benchmarks', expect: ['AUROC', '1.00', 'ACTUAL'] },
   { name: 'privacy', expect: ['Local first', 'optional'] },
   { name: 'limits', expect: ['cannot establish'] },
-  { name: 'about', expect: ['Skyline High School'] },
+  { name: 'about', expect: ['Sole creator', 'Samuel Adeniyi', 'evidence over promises'] },
+  { name: 'share', expect: ['Share Solus', 'Sole creator Samuel Adeniyi', 'Live public beta', 'Copy live link', 'Channel-ready posts', 'Tracked links by channel', 'Dry-run by default'] },
   { name: 'download', expect: ['Add to Home Screen', 'NOT IMPLEMENTED'] },
   { name: 'feedback', expect: ['Report a bug, request a feature, or share a result.', 'Do not include files', 'Send report'] },
   { name: 'admin', expect: ['Public beta triage'] },
@@ -173,6 +174,56 @@ async function main() {
       if (NAV_ROUTES.includes(r.name)) add(`desktop #/${r.name} highlights its nav item`, info.current.includes(`#/${r.name}`), info.current.join(', ') || 'none');
       await cdp.shot(path.join(SHOTS, `${r.name}.png`));
 
+      if (r.name === 'about') {
+        const about = await cdp.eval(`(() => {
+          const app = document.querySelector('#app');
+          const t = app.innerText;
+          const creator = [...app.querySelectorAll('dl.kv dt')].find((dt) => dt.textContent.trim() === 'Sole creator');
+          const html = app.innerHTML;
+          return {
+            sole: !!creator && creator.nextElementSibling?.textContent.trim() === 'Samuel Adeniyi',
+            heading: app.querySelector('h1')?.textContent.trim() || '',
+            names: /Ethan|Kristie|Birchenall|Bennett/i.test(t),
+            team: /<dt>Members<\\/dt>|Team leader/i.test(html) || /two students/i.test(t) || /team\\u2019s direction/i.test(t),
+          };
+        })()`);
+        add('about: Samuel Adeniyi is the sole creator and no other creators or team roles are listed', about.sole && /Built by Samuel Adeniyi/.test(about.heading) && !about.names && !about.team, `${about.heading} · sole=${about.sole} · names=${about.names} · team=${about.team}`);
+      }
+
+      if (r.name === 'share') {
+        const share = await cdp.eval(`(async () => {
+          const app = document.querySelector('#app');
+          const t = app.innerText;
+          const srcs = [...new Set([...app.querySelectorAll('img')].map((i) => i.getAttribute('src')))];
+          const results = await Promise.all(srcs.map(async (src) => { try { const r = await fetch(src, { cache: 'no-store' }); return { src, ok: r.ok, status: r.status }; } catch { return { src, ok: false, status: 0 }; } }));
+          const linkRows = [...app.querySelectorAll('table')].map((tb) => ({ caption: tb.querySelector('caption')?.textContent || '', rows: tb.querySelectorAll('tbody tr').length })).filter((x) => /launch channel/i.test(x.caption));
+          const qr = app.querySelector('.share-qr');
+          return {
+            channels: app.querySelectorAll('.share-channel').length,
+            carousel: app.querySelectorAll('#share-carousel figure').length,
+            assetCards: [...app.querySelectorAll('.share-assets')].reduce((n, el) => n + el.querySelectorAll('figure').length, 0),
+            copyButtons: app.querySelectorAll('[data-action="copy-share-text"]').length,
+            altButtons: app.querySelectorAll('[data-action="copy-carousel-alt"]').length,
+            liveCopy: !!app.querySelector('[data-action="copy-live-link"]'),
+            nativeShare: !!app.querySelector('[data-action="native-share"]'),
+            linkRows: linkRows[0]?.rows || 0,
+            imgCount: srcs.length,
+            broken: results.filter((r) => !r.ok).map((r) => r.src + ':' + r.status),
+            imgsAlt: [...app.querySelectorAll('img')].every((i) => (i.getAttribute('alt') || '').trim().length > 8),
+            qrLoaded: !!qr && qr.complete && qr.naturalWidth > 132,
+            creator: t.includes('Created by Samuel Adeniyi'),
+            names: /Ethan|Kristie|Birchenall|Bennett/i.test(t),
+            noAutoPost: /nothing is posted automatically/i.test(t) && /Dry-run by default, approval-gated/i.test(t),
+            utmLinks: (t.match(/utm_source=/g) || []).length,
+            qrDownload: !!app.querySelector('a[href="assets/launch/qr-code.png"][download]'),
+            promoClean: !/with honest caveats attached|It states what it cannot establish|05 · LIMITS|with the limits stated/i.test(t) && /showcase what Solus does well/i.test(t),
+          };
+        })()`, true);
+        add('share: hub renders 6 benefit-led channel kits, 6 carousel frames, QR + brand assets, and all images load', share.channels === 6 && share.carousel === 6 && share.assetCards >= 5 && share.imgCount >= 10 && share.broken.length === 0 && share.imgsAlt && share.qrLoaded && share.qrDownload && share.promoClean, JSON.stringify({ channels: share.channels, carousel: share.carousel, assetCards: share.assetCards, imgCount: share.imgCount, broken: share.broken, promoClean: share.promoClean }));
+        add('share: copy/native-share actions, per-channel UTM links, and no-auto-post copy are present', share.copyButtons === 18 && share.altButtons === 6 && share.liveCopy && share.nativeShare && share.linkRows === 6 && share.utmLinks >= 6 && share.noAutoPost, JSON.stringify({ copyButtons: share.copyButtons, altButtons: share.altButtons, linkRows: share.linkRows, utmLinks: share.utmLinks }));
+        add('share: hub names only Samuel Adeniyi as creator', share.creator && !share.names, `creator=${share.creator} names=${share.names}`);
+      }
+
       if (r.name === 'dashboard') {
         const dash = await cdp.eval(`(() => {
           const cards = [...document.querySelectorAll('[data-dashboard] [data-system]')].map(el => ({ system: el.dataset.system, result: el.dataset.result, text: el.innerText }));
@@ -229,7 +280,9 @@ async function main() {
         })()`);
         add('home: exact SOLUS / Digital Trust. Cybersecurity. Intelligence. lockup in hero and footer', brandInfo.lockup === 'SOLUS / Digital Trust. Cybersecurity. Intelligence.' && brandInfo.footLockup === 'SOLUS / Digital Trust. Cybersecurity. Intelligence.', brandInfo.lockup);
         add('home: PUBLIC BETA disclaimer states BUILT, NOT VALIDATED and the no-sensitive-data notice', brandInfo.beta.includes('PUBLIC BETA') && /prototype for evaluation/i.test(brandInfo.beta) && /System A is BUILT, NOT VALIDATED/.test(brandInfo.beta) && /Do not submit sensitive files, logs, or personal data/.test(brandInfo.beta), brandInfo.beta.replace(/\s+/g, ' ').slice(0, 150));
-        add('footer: links to Dashboard, Feedback, and Admin are present', ['#/dashboard', '#/feedback', '#/admin'].every(h => brandInfo.footLinks.includes(h)), `${brandInfo.footLinks.length} footer links`);
+        add('footer: links to Dashboard, Share & launch, Feedback, and Admin are present', ['#/dashboard', '#/share', '#/feedback', '#/admin'].every(h => brandInfo.footLinks.includes(h)), `${brandInfo.footLinks.length} footer links`);
+        const homeCreator = await cdp.eval(`(() => { const app = document.querySelector('#app'); const t = app.innerText; return { creator: /Created by Samuel Adeniyi\\./.test(t), share: !!app.querySelector('a[href="#/share"]'), names: /Ethan|Kristie|Birchenall|Bennett/i.test(t) || /Built by two students/i.test(t) || /under the team/i.test(t) }; })()`);
+        add('home: sole-creator line is present, Share & launch is linked, and no other creators are named', homeCreator.creator && homeCreator.share && !homeCreator.names, JSON.stringify(homeCreator));
         add('footer: closing four lines are preserved verbatim', brandInfo.closing.length === 4 && brandInfo.closing[0] === 'Turn on airplane mode. Watch it still work.' && brandInfo.closing[1] === 'It will be wrong sometimes, and it will say so.' && brandInfo.closing[2] === 'Trust should be accessible. Our core detection tools are free to use.' && brandInfo.closing[3] === 'Solus does not tell you what to trust. It shows you what the evidence supports.', brandInfo.closing.join(' | ').slice(0, 170));
       }
     }
@@ -460,7 +513,7 @@ async function main() {
     add('Desktop: zero console errors or uncaught exceptions', desktopErrors.length === 0, `${desktopErrors.length} error event(s)`);
 
     /* ---------------- mobile pass ---------------- */
-    const mobileRoutes = ['home', 'dashboard', 'console', 'benchmarks', 'download', 'feedback', 'admin'];
+    const mobileRoutes = ['home', 'dashboard', 'console', 'benchmarks', 'about', 'share', 'download', 'feedback', 'admin'];
     const mobileInfo = [];
     for (const name of mobileRoutes) {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

@@ -2,7 +2,7 @@
   "schema": "solus.media_benchmark/1",
   "measuredAt": "2026-12-19T02:04:43.875Z",
   "dataSource": "EXTERNAL PUBLIC DATASET (face images)",
-  "tag": "ACTUAL — measured on an external public dataset; not synthetic generation by this team",
+  "tag": "ACTUAL — measured on an external public dataset; not synthetic generation by Solus",
   "modelVersion": "signal-check/0.1.0-prototype",
   "pipeline": "assets/js/media.js analyzeImageFile() executed unchanged in headless Chrome; thresholds fixed a priori, not tuned on this set",
   "codeSha256": {

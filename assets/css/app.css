@@ -608,6 +608,37 @@ input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; accent-color
   .report-body { padding: 12px; }
 }
 
+/* ------------------------------ Share & launch hub ------------------------------ */
+.share-live-card, .share-qr-card { min-width: 0; }
+.share-url { font-size: clamp(1.05rem, 1.45vw, 1.35rem); letter-spacing: -.02em; overflow-wrap: anywhere; margin: 10px 0 14px; }
+.share-qr-card { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.share-qr { width: 132px; height: 132px; flex: 0 0 auto; border-radius: 10px; background: #f6f4ef; padding: 8px; }
+.share-channels { display: grid; gap: 16px; }
+.share-channel { overflow: visible; }
+.share-channel:hover, .share-asset:hover { transform: none; }
+.share-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 8px; }
+.share-head .eyebrow { margin-bottom: 6px; }
+.share-head h3 { margin-bottom: 4px; }
+.share-slot { margin: 0 0 10px; }
+.share-copy {
+  background: #080a0e; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin: 0 0 12px;
+  font-size: .84rem; line-height: 1.55; color: #d9dce2; overflow-wrap: anywhere; max-height: 280px; overflow: auto; white-space: pre-wrap;
+}
+.share-thread { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.share-tweet-meta { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.share-tweet-meta + .share-copy { margin-bottom: 0; max-height: 180px; }
+.share-script { margin: 10px 0 12px; }
+.share-assets { align-items: start; }
+.share-asset { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.share-asset img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; margin: 0 auto; border-radius: 6px; border: 1px solid var(--line); background: #050608; }
+.share-asset figcaption { font-size: .8rem; line-height: 1.45; color: #cfd3db; overflow-wrap: anywhere; }
+.share-asset .btn-row { gap: 6px; }
+.share-channel code, .share-slot code, .share-asset code { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 640px) {
+  .share-qr-card { align-items: flex-start; }
+  .share-copy { max-height: 220px; }
+}
+
 /* ------------------------------ Small screens ------------------------------ */
 @media (max-width: 640px) {
   h1 { font-size: clamp(2.1rem, 10vw, 2.9rem); }

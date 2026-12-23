@@ -1,6 +1,6 @@
 # Outstanding information request — Solus final readiness
 
-**As of:** 2026-12-22 US local / 2026-12-23 UTC.
+**As of:** 2026-12-23 UTC (deployment + launch pass; UTC receipts 2026-12-23 02:27–02:45).
 **Purpose:** one-page list of what only the team/owner can provide or authorize. Items marked **P0** block final review or submission. Do not send passwords, API keys, private keys, or full identity documents in chat.
 
 ## P0 — needed now for submission review
@@ -38,11 +38,10 @@ Existing master: 42,205,476 bytes, 3:54.63, SHA-256 `2863f37282ea804916a70b805e1
 
 ## P1 — deployment, security, and email decisions
 
-### 5. Legacy public site remediation and current beta deployment
-- [ ] A **legacy pre-beta GitHub Pages site is live** at <https://adeniyisamire.github.io/Solus/> and exposes the repository root (old 13-page PDF, tests, trial packet, evidence, benchmark manifest, logs). Decide whether to authorize replacing it with the staged `dist/` beta, taking it offline, and/or making the repository private; see `SECURITY_REVIEW.md`.
-- [ ] Do you approve a push/deploy of the current `dist/` beta? If yes, choose host (static `dist/` recommended: Netlify/Vercel/Cloudflare Pages for full headers, or GitHub Pages), domain/subdomain, and operator. No push/deploy is authorized yet.
-- [ ] Do you want hosted `server.mjs` with feedback/admin (Mode B)? If yes: Node 22.5+ host, persistent disk, HTTPS proxy, admin passphrase owner, backup/monitoring/operator contact for the Privacy page. See `PRODUCTION_RUNBOOK.md`.
-- [ ] Earlier deployment request was “December 25, 2026 at 03:14.” Confirm timezone (ET/PT/UTC/local) and whether it should be a scheduled human deploy; no schedule exists and none can be created without host access and explicit approval.
+### 5. Deployment and remaining hosting decisions
+- [x] **Done (owner-authorized):** the legacy root-upload Pages exposure was replaced by the allowlisted `dist/`-only workflow (commit `4850401`, run `51226597352` succeeded 2026-12-23T02:18:21Z). The current beta is **live** at <https://adeniyisamire.github.io/Solus/>, and old private URLs were externally verified 404. The launch/sole-creator update and `#/share` hub were verified live (R21–R22).
+- [ ] Remaining: decide whether to deploy Mode B (`server.mjs` feedback/admin) and/or a custom domain; choose host/domain/operator if so. GitHub Pages is static-only (no `/api/`, limited headers). The repository history is still public; decide repo visibility and enable MFA/branch protection/ruleset/Actions limits (do not send secrets).
+- [ ] The static beta is already live; if a different host/domain or a timed redeploy is still wanted (earlier request mentioned “December 25, 2026 at 03:14”), confirm timezone and details. No scheduled job exists.
 - [ ] GitHub owner actions (do **not** send secrets): enable MFA, review sessions/keys/tokens, enable branch protection/ruleset on `main`, restrict Actions, and decide repo visibility. Report what was done; do not paste recovery codes or tokens.
 - [ ] Optional: test install/offline on a real iPhone/iPad and Android phone and share device/OS/date results; an assistive-technology review is also still open.
 
@@ -53,18 +52,19 @@ Existing master: 42,205,476 bytes, 3:54.63, SHA-256 `2863f37282ea804916a70b805e1
 - [ ] If any public launch announcement is wanted, define **opt-in** recipients and an approved channel/message; no USA-wide mass email, purchased list, or unsolicited campaign exists or will be sent without compliant infrastructure and consent.
 
 ### 7. Social-media connection and launch
-- [ ] Read `SOCIAL_LAUNCH_PLAYBOOK.md`. No social-media account, API token, or connector exists here and none has been connected; do not send passwords, session cookies, recovery codes, or private keys in chat.
-- [ ] First authorize remediation of the legacy Pages exposure and deployment of the current beta to HTTPS; do not promote the legacy pre-beta URL or an undeployed site.
-- [ ] Choose official team/school accounts, an accountable adult/school-staff reviewer for posts, and whether to post manually (recommended; copy-paste kit) or via official platform APIs/approved scheduler with least-privilege tokens and explicit approval per post.
-- [ ] Confirm opt-in audiences and no-spam / no-endorsement wording (no unsolicited mass DMs/emails; no DOE/ORISE/school endorsement implication).
+- [x] **Built and verified:** `#/share` launch hub (six channels, UTM links, QR/cards/carousel, copy/native share, no auto-post), `assets/launch/launch-kit.json` (sole creator **Samuel Adeniyi**), `tools/social_publish.mjs` (dry-run default; X/LinkedIn/Instagram APIs; manual-only slots refused), `.github/workflows/social-publish.yml` (default `publish=false`, `social` environment, optional schedule off unless repo variables enable it). 10/10 social tests pass with mocked fetch; **nothing has been posted or scheduled**, and no account/token/app exists.
+- [ ] **Posting order:** complete and confirm the competition submission first; only then post.
+- [ ] Read `SOCIAL_LAUNCH_PLAYBOOK.md` (live beta and legacy remediation prerequisites are now satisfied). Choose the official **Samuel Adeniyi** accounts (plus an adult/school-staff reviewer for the school/club note), and either post manually from `#/share` (recommended) or create owner-controlled developer apps/tokens for API posting. Do not send passwords, session cookies, recovery codes, or private keys in chat.
+- [ ] For API posting: store `X_*`, `LINKEDIN_ACCESS_TOKEN`/`LINKEDIN_AUTHOR_URN`, `INSTAGRAM_USER_ID`/`META_ACCESS_TOKEN` only in GitHub secrets/env vars, configure the `social` environment, dry-run first, and explicitly confirm each `PUBLISH <slot>`.
+- [ ] Confirm opt-in audiences and no-spam / no-endorsement wording (no unsolicited mass DMs/emails; no DOE/ORISE/school endorsement implication; sole creator credit only).
 
 ## P2 — optional information / later validation
 
 - [ ] Decide whether to run a revised real-world validation study (larger balanced licensed media set; authorized real logs) or a new Skyline trial with a current post-AI kit and approvals. The planned 2026-12-21 trial was **not run**; its pre-AI kit is archived and must not collect new data unchanged.
 - [ ] Decide whether to extend the first-pass prior-art search with a librarian-assisted review (not required for submission; do not remove the “not systematic/no priority” disclosure).
-- [ ] Share any institutional/school constraints on public project names, logos, or email (no school logos were used; team/school names appear on the paper).
+- [ ] Share any institutional/school constraints on public project names, logos, or email (no school logos were used; the frozen competition paper lists the submission team/school, while the public site and launch copy credit only Samuel Adeniyi as sole creator).
 
 ## What is already done and does not need user input
 
-- Local beta code/UI/accessibility/error handling/offline/AI/PWA/server/security tests (165/165, 107/107, 35/35, 80/80); trial software tests (470 ok, 66/66); staged `dist/`; rebuilt documentation; team-confirmed current packet/video reviews (outdated-content warnings remain); security review; production runbook; email plan; social launch playbook; evidence receipts; ZIP archives with SHA-256.
-- Nothing below requires fabrication or guesswork: where the record lacks proof (registration acceptance, eligibility, physical-device install, real trial, production deployment), the documents say so plainly.
+- Local beta code/UI/accessibility/error handling/offline/AI/PWA/server/security tests (177/177, 107/107, 35/35, 89/89), social publisher tests 10/10, trial software tests (470 ok, 66/66); staged `dist/` (49 files, 39.97 MB); live static beta on GitHub Pages with old private paths verified 404; sole-creator public site + `#/share` launch hub + launch assets; dry-run publisher and owner-gated workflow; updated documentation; team-confirmed current packet/video reviews (outdated-content warnings remain); security review; production runbook; email plan; social launch playbook; evidence receipts; ZIP archives with SHA-256.
+- Nothing below requires fabrication or guesswork: where the record lacks proof (registration acceptance, eligibility, physical-device install, real trial, Mode B production deployment, actual social posting), the documents say so plainly.

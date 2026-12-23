@@ -1,0 +1,101 @@
+# Solus launch publisher — dry-run by default; owner-approval gated.
+#
+# Safety model:
+#   - Every manual run defaults to publish=false (dry-run; no network request).
+#   - Actual posting requires publish=true AND confirm="PUBLISH <slot>" AND
+#     owner-provided secrets, plus the "social" environment approval gate
+#     (configure required reviewers in Settings → Environments → social).
+#   - The daily schedule only publishes when repository variable
+#     SOLUS_SOCIAL_SCHEDULER_ENABLED=true, SOLUS_SOCIAL_SLOT is due today
+#     (UTC date match), and SOLUS_SOCIAL_CONFIRM exactly matches the slot.
+#     Otherwise it exits without network access.
+#   - Tokens are read only from environment variables / GitHub secrets and
+#     are never printed. No passwords, MFA codes, or session cookies belong here.
+name: Publish Solus launch post
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Launch slot from assets/launch/launch-kit.json
+        type: choice
+        required: true
+        default: day0-linkedin
+        options:
+          - day0-school
+          - day0-linkedin
+          - day0-x
+          - day1-instagram
+          - day2-shorts
+          - day0-github
+      publish:
+        description: Actually publish (leave false for a dry-run)
+        type: boolean
+        required: true
+        default: false
+      confirm:
+        description: 'For publish=true, type exactly: PUBLISH <slot>'
+        type: string
+        required: false
+        default: ''
+  schedule:
+    - cron: '0 15 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solus-social-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: social
+    env:
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+      LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+      LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate launch kit and publisher tests
+        run: |
+          node tools/social_publish.mjs --list
+          node --test tests/test_social.mjs
+
+      - name: Dry-run or publish selected slot
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SLOT: ${{ inputs.slot }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+          INPUT_CONFIRM: ${{ inputs.confirm }}
+          SCHEDULED_ENABLED: ${{ vars.SOLUS_SOCIAL_SCHEDULER_ENABLED }}
+          SCHEDULED_SLOT: ${{ vars.SOLUS_SOCIAL_SLOT }}
+          SCHEDULED_CONFIRM: ${{ vars.SOLUS_SOCIAL_CONFIRM }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$INPUT_PUBLISH" = "true" ]; then
+              node tools/social_publish.mjs --slot "$INPUT_SLOT" --publish --confirm "$INPUT_CONFIRM"
+            else
+              node tools/social_publish.mjs --slot "$INPUT_SLOT"
+            fi
+          else
+            SOLUS_SOCIAL_SCHEDULER_ENABLED="$SCHEDULED_ENABLED" \
+            SOLUS_SOCIAL_SLOT="$SCHEDULED_SLOT" \
+            SOLUS_SOCIAL_CONFIRM="$SCHEDULED_CONFIRM" \
+            node tools/social_publish.mjs --from-schedule
+          fi

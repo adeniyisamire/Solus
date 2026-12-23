@@ -1,0 +1,216 @@
+{
+  "schema": "solus.launch_kit/1",
+  "version": "1.1.0",
+  "createdAt": "2026-12-23T02:45:00Z",
+  "creator": "Samuel Adeniyi",
+  "creatorRole": "Sole creator",
+  "project": "Solus",
+  "liveUrl": "https://adeniyisamire.github.io/Solus/",
+  "shareUrl": "https://adeniyisamire.github.io/Solus/#/share",
+  "repoUrl": "https://github.com/adeniyisamire/Solus",
+  "thesis": "Solus brings three separate kinds of digital evidence together in one clear, inspectable console — on-device media analysis, signed Trust Cards for file integrity, and defensive log review — and keeps every verdict separate, never merged into one trust score.",
+  "caveat": "Internal truth reference (kept for review; not included in channel posts): Solus is a public-beta prototype for evaluation, not a validated product. System A (media check) is BUILT, NOT VALIDATED: its 80-image face benchmark is small and single-source, and it does not prove real-world accuracy. System C results shown use synthetic logs only. Do not upload sensitive media or logs. No U.S. government, DOE, ORISE, or school endorsement is implied.",
+  "safety": {
+    "postingOrder": "Submit competition deliverables first. Then confirm the live beta. Post only from owner-approved accounts, with an adult/school reviewer for school or club channels.",
+    "neverDo": [
+      "Do not request or store passwords, MFA/recovery codes, session cookies, or private keys.",
+      "Do not make unsolicited mass DMs, cold email blasts, or automated engagement.",
+      "Do not claim verified accuracy, 100% accuracy, trial results, or DOE/ORISE/government/school endorsement.",
+      "Do not upload benchmark images, private files, or admin screenshots.",
+      "Do not connect social accounts or publish without owner authorization.",
+      "Keep promotional posts benefit-led; keep detailed limitations on the site's Limits and Benchmarks pages."
+    ],
+    "automation": "tools/social_publish.mjs is dry-run by default. Actual posting requires --publish --confirm \"PUBLISH <slot>\" and owner-provided API secrets; the GitHub workflow adds a 'social' environment approval gate and keeps all tokens in environment variables."
+  },
+  "links": [
+    { "channel": "school", "url": "https://adeniyisamire.github.io/Solus/?utm_source=school&utm_medium=referral&utm_campaign=beta_launch" },
+    { "channel": "linkedin", "url": "https://adeniyisamire.github.io/Solus/?utm_source=linkedin&utm_medium=social&utm_campaign=beta_launch" },
+    { "channel": "x", "url": "https://adeniyisamire.github.io/Solus/?utm_source=x&utm_medium=social&utm_campaign=beta_launch" },
+    { "channel": "instagram", "url": "https://adeniyisamire.github.io/Solus/?utm_source=instagram&utm_medium=social&utm_campaign=beta_launch" },
+    { "channel": "shorts", "url": "https://adeniyisamire.github.io/Solus/?utm_source=shorts&utm_medium=social&utm_campaign=beta_launch" },
+    { "channel": "github", "url": "https://adeniyisamire.github.io/Solus/?utm_source=github&utm_medium=referral&utm_campaign=beta_launch" }
+  ],
+  "assets": [
+    {
+      "id": "social-card",
+      "path": "assets/launch/social-card-1200x630.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "alt": "Solus link card: dark background with the orange Solus mark, 'Evidence, not assurances.', on-device media checks, signed Trust Cards, defensive log review, Public beta, Created by Samuel Adeniyi, and the live URL."
+    },
+    {
+      "id": "square-card",
+      "path": "assets/launch/square-1080.jpg",
+      "width": 1080,
+      "height": 1080,
+      "type": "image/jpeg",
+      "alt": "Square Solus card with 'Evidence, not assurances.', three separated evidence systems — on-device media check, Trust Card SHA-256 + Ed25519, and defensive log review — Public beta, and Created by Samuel Adeniyi."
+    },
+    {
+      "id": "vertical-card",
+      "path": "assets/launch/vertical-1080x1920.jpg",
+      "width": 1080,
+      "height": 1920,
+      "type": "image/jpeg",
+      "alt": "Vertical Solus card with 'Evidence, not assurances.', on-device AI, signed Trust Cards, defensive log review, offline-ready PWA, QR code, live URL, and Created by Samuel Adeniyi."
+    },
+    {
+      "id": "qr-code",
+      "path": "assets/launch/qr-code.png",
+      "width": 720,
+      "height": 720,
+      "type": "image/png",
+      "alt": "QR code that opens the live Solus public beta at adeniyisamire.github.io/Solus."
+    },
+    {
+      "id": "qr-code-svg",
+      "path": "assets/launch/qr-code.svg",
+      "type": "image/svg+xml",
+      "alt": "Vector QR code that opens the live Solus public beta."
+    }
+  ],
+  "carousel": [
+    {
+      "asset": "assets/launch/instagram-01-home.jpg",
+      "alt": "Solus home page with the heading 'Evidence, not assurances.', the orange Solus mark, and links to the local dashboard, Evidence Console, and Trust Card verification."
+    },
+    {
+      "asset": "assets/launch/instagram-02-dashboard.jpg",
+      "alt": "Solus dashboard showing separate Media check, Trust Card, Log analyzer, and Explanation cards, plus the option to save the AI pack for offline use."
+    },
+    {
+      "asset": "assets/launch/instagram-03-console.jpg",
+      "alt": "Solus Evidence Console showing the separated media, verification, log monitoring, and report sections."
+    },
+    {
+      "asset": "assets/launch/instagram-04-verify.jpg",
+      "alt": "Solus Trust Card verification page showing a signed record and file-integrity verification."
+    },
+    {
+      "asset": "assets/launch/instagram-05-features.jpg",
+      "alt": "Solus feature card: on-device AI media analysis, Trust Card SHA-256 + Ed25519 signed records, five-rule defensive log review, and an offline-ready PWA."
+    },
+    {
+      "asset": "assets/launch/instagram-06-card.jpg",
+      "alt": "Solus square card with 'Evidence, not assurances.', Public beta, three separated evidence systems, and Created by Samuel Adeniyi."
+    }
+  ],
+  "channels": [
+    {
+      "id": "school",
+      "slot": "day0-school",
+      "name": "School / club announcement",
+      "provider": "manual",
+      "priority": 1,
+      "timing": "Day 0 · after submission is confirmed",
+      "suggestedFor": "2026-12-23T23:45:00Z",
+      "audience": "Local students, teachers, families, and club members",
+      "format": "Short factual note / newsletter blurb + live link",
+      "link": "https://adeniyisamire.github.io/Solus/?utm_source=school&utm_medium=referral&utm_campaign=beta_launch",
+      "text": "Solus is live in public beta — a free, local-first digital evidence app created by Samuel Adeniyi.\n\nHere is what it brings together:\n• On-device media analysis: a real Vision Transformer runs in the browser, paired with a transparent four-signal checklist that stays separate from the AI score.\n• Trust Cards: SHA-256 fingerprints and Ed25519 signatures make it simple to verify whether a file matches a signed record.\n• Defensive log review: five documented rules turn authorized logs into clear, reviewable alerts with rule IDs, risk levels, and an audit trail.\n• Evidence Console: all three systems in one clear workspace, with deterministic explanations tied to the recorded evidence.\n• Offline-ready web app: install it from the browser, save the on-device AI pack, and keep working in airplane mode.\n\nCore analysis runs locally on your device — no account required, no cloud inference, and no merged trust score. The published per-system benchmarks and full walkthrough are on the site.\n\nTry it: https://adeniyisamire.github.io/Solus/?utm_source=school&utm_medium=referral&utm_campaign=beta_launch\n\nCreated by Samuel Adeniyi · Independent student project",
+      "altText": "Solus public beta link card: 'Evidence, not assurances.' On-device media checks, signed Trust Cards, defensive log review, Public beta, Created by Samuel Adeniyi.",
+      "assets": ["assets/launch/social-card-1200x630.png"],
+      "notes": "Manual copy-paste only. Get adult/school approval before posting or emailing. Do not use school logos without permission. Send only to an opt-in school/club audience; no mass unsolicited email."
+    },
+    {
+      "id": "linkedin",
+      "slot": "day0-linkedin",
+      "name": "LinkedIn",
+      "provider": "linkedin",
+      "priority": 2,
+      "timing": "Day 0–1 · after submission is confirmed",
+      "suggestedFor": "2026-12-24T14:00:00Z",
+      "audience": "Educators, judges, local STEM and cybersecurity community",
+      "format": "Text post + link card image",
+      "link": "https://adeniyisamire.github.io/Solus/?utm_source=linkedin&utm_medium=social&utm_campaign=beta_launch",
+      "text": "I built Solus — a free, local-first public beta that brings three kinds of digital evidence into one clear, inspectable workflow.\n\n1. Media analysis on your device. A real Vision Transformer runs inside the browser, paired with a transparent four-signal checklist. The AI probability and the signal checks stay separate and are never averaged.\n2. Trust Cards for file integrity. SHA-256 fingerprints and Ed25519 signatures let someone verify whether a file matches a signed record in seconds.\n3. Defensive log review. Five documented rules surface repeated failures, unusual logins, high-impact setting changes, and unusual access volume as reviewable alerts with rule IDs, risk levels, and an audit trail.\n\nThe Evidence Console unites all three systems with a deterministic explanation layer, and Solus installs as an offline-ready web app — including the on-device AI pack — so it keeps working in airplane mode. Core analysis runs locally with no account and no cloud inference, and every verdict stays separate: no merged trust score.\n\nSolus is live now. Try it and share what you think: https://adeniyisamire.github.io/Solus/?utm_source=linkedin&utm_medium=social&utm_campaign=beta_launch\n\nCreated by Samuel Adeniyi. Independent student project.",
+      "altText": "Solus link card: 'Evidence, not assurances.' Public beta; on-device media checks, Trust Cards, and defensive log review; Created by Samuel Adeniyi.",
+      "assets": ["assets/launch/social-card-1200x630.png", "assets/launch/square-1080.jpg"],
+      "notes": "Post from the owner-approved personal/project LinkedIn account. API publishing uses LINKEDIN_ACCESS_TOKEN and LINKEDIN_AUTHOR_URN with the versioned /rest/posts endpoint."
+    },
+    {
+      "id": "x",
+      "slot": "day0-x",
+      "name": "X / Twitter",
+      "provider": "x",
+      "priority": 3,
+      "timing": "Day 0–1 · after submission is confirmed",
+      "suggestedFor": "2026-12-24T16:00:00Z",
+      "audience": "STEM, AI, and cybersecurity community",
+      "format": "4-post thread + link card",
+      "link": "https://adeniyisamire.github.io/Solus/?utm_source=x&utm_medium=social&utm_campaign=beta_launch",
+      "tweets": [
+        "I built Solus — a free, local-first public beta that brings media analysis, signed file records, and defensive log review into one inspectable console. On-device, no account, offline-ready. Created by Samuel Adeniyi. Try it: https://adeniyisamire.github.io/Solus/?utm_source=x&utm_medium=social&utm_campaign=beta_launch",
+        "System A runs a real Vision Transformer right in your browser, paired with a transparent four-signal checklist kept separate from the AI score. On-device AI, no cloud inference, and no merged trust score.",
+        "Trust Cards use SHA-256 + Ed25519 to verify whether a file matches a signed record. The defensive log analyzer turns authorized logs into reviewable alerts with rule IDs, risk levels, and audit trails. Explanations are deterministic and evidence-bound.",
+        "Install Solus as an offline-ready web app, save the on-device AI pack, and keep analyzing in airplane mode. Public beta — try it now: https://adeniyisamire.github.io/Solus/?utm_source=x&utm_medium=social&utm_campaign=beta_launch Created by Samuel Adeniyi."
+      ],
+      "altText": "Solus link card: 'Evidence, not assurances.' Public beta; on-device media checks, signed Trust Cards, defensive log review; Created by Samuel Adeniyi.",
+      "assets": ["assets/launch/social-card-1200x630.png"],
+      "notes": "Thread replies chain automatically via reply.in_reply_to_tweet_id in the publisher. Don’t mass-tag officials or use misleading trending tags. X counts links as 23 characters."
+    },
+    {
+      "id": "instagram",
+      "slot": "day1-instagram",
+      "name": "Instagram",
+      "provider": "instagram",
+      "priority": 4,
+      "timing": "Day 1–2 · after submission is confirmed",
+      "suggestedFor": "2026-12-25T16:00:00Z",
+      "audience": "Students and local community",
+      "format": "Carousel (6 images) + caption",
+      "link": "https://adeniyisamire.github.io/Solus/?utm_source=instagram&utm_medium=social&utm_campaign=beta_launch",
+      "text": "Evidence, not assurances.\n\nSolus is live in public beta — a free, local-first app that brings three kinds of digital evidence into one clear workflow:\n\n✦ On-device media analysis with a real Vision Transformer + a transparent four-signal checklist\n✦ Trust Cards: SHA-256 + Ed25519 verification for file integrity\n✦ Defensive log review: five documented rules, clear risk levels, and audit trails\n✦ Evidence Console with deterministic, evidence-bound explanations\n✦ Installable offline PWA with an on-device AI pack\n\nCore analysis runs right in your browser — no account, no file uploads, no cloud inference, and no merged trust score.\n\nSwipe through to see Solus in action, then try it live — link in bio.\n\nCreated by Samuel Adeniyi · Independent student project",
+      "altText": "Solus six-image carousel: home page, separated dashboard cards, Evidence Console, Trust Card verification, a feature card highlighting on-device AI and offline use, and a square Solus title card.",
+      "assets": [
+        "assets/launch/instagram-01-home.jpg",
+        "assets/launch/instagram-02-dashboard.jpg",
+        "assets/launch/instagram-03-console.jpg",
+        "assets/launch/instagram-04-verify.jpg",
+        "assets/launch/instagram-05-features.jpg",
+        "assets/launch/instagram-06-card.jpg"
+      ],
+      "notes": "Use the per-image alt text from the carousel list. Instagram Graph API requires a Business/Creator account, a linked Facebook Page, Instagram User ID, and a long-lived access token. Link in bio; no fabricated engagement."
+    },
+    {
+      "id": "shorts",
+      "slot": "day2-shorts",
+      "name": "TikTok / YouTube Shorts",
+      "provider": "manual",
+      "priority": 5,
+      "timing": "Day 2–3 · after submission is confirmed",
+      "suggestedFor": "2026-12-26T17:00:00Z",
+      "audience": "Students and broader short-form audience",
+      "format": "30–45 s screen-recorded demo + caption",
+      "link": "https://adeniyisamire.github.io/Solus/?utm_source=shorts&utm_medium=social&utm_campaign=beta_launch",
+      "text": "Evidence, not assurances. Solus is a free, local-first public beta that brings on-device media analysis, signed Trust Cards, and defensive log review into one clear console — with deterministic explanations, an offline-ready web app, and no merged trust score. Try it: https://adeniyisamire.github.io/Solus/?utm_source=shorts&utm_medium=social&utm_campaign=beta_launch Created by Samuel Adeniyi.",
+      "script": [
+        { "time": "0–4 s", "visual": "Open the live Home page.", "voice": "Three kinds of digital evidence. Three separate verdicts. That is why I built Solus." },
+        { "time": "4–15 s", "visual": "Show Dashboard and Evidence Console using the bundled demo log sample.", "voice": "Media analysis, signed file records, and defensive log review each get their own verdict. The Evidence Console shows the evidence behind every one." },
+        { "time": "15–27 s", "visual": "Run the Trust Card tamper test and Verify demo.", "voice": "Trust Cards use SHA-256 and Ed25519 to check whether a file matches a signed record. Log rules surface clear, reviewable alerts with rule IDs, risk levels, and audit trails." },
+        { "time": "27–37 s", "visual": "Dashboard: save the AI pack, then show the offline AI media result.", "voice": "A real Vision Transformer runs right in your browser, with a transparent checklist kept separate from the AI score. Save the AI pack and Solus keeps working in airplane mode." },
+        { "time": "37–45 s", "visual": "End card with live URL and QR code.", "voice": "Free, local-first, no account, no cloud inference, no merged trust score. Try it at adeniyisamire.github.io slash Solus. Evidence, not assurances. Created by Samuel Adeniyi." }
+      ],
+      "altText": "Solus short-demo storyboard: 30–45 second screen recording showing separated evidence systems, Trust Card verification, offline AI, and the live URL.",
+      "assets": ["assets/launch/vertical-1080x1920.jpg", "assets/launch/qr-code.png", "assets/launch/social-card-1200x630.png"],
+      "notes": "Record the deployed site with bundled demo samples only. No benchmark images, no admin screens, no fabricated people/results. Add captions; label synthetic TTS if used. For minors, get parent/teacher review before posting. Capture assets from the live beta first."
+    },
+    {
+      "id": "github",
+      "slot": "day0-github",
+      "name": "GitHub README / Release",
+      "provider": "manual",
+      "priority": 6,
+      "timing": "Day 0 · after submission is confirmed",
+      "suggestedFor": "2026-12-23T23:30:00Z",
+      "audience": "Developers, judges, and technical reviewers",
+      "format": "Release notes + README live link",
+      "link": "https://adeniyisamire.github.io/Solus/?utm_source=github&utm_medium=referral&utm_campaign=beta_launch",
+      "text": "Solus 1.1.0-beta.1 is live: https://adeniyisamire.github.io/Solus/\n\nSolus is a free, local-first digital evidence app created by Samuel Adeniyi. It brings together:\n\n- On-device media analysis: a Vision Transformer (ViT-Small INT8 ONNX) runs in the browser alongside a transparent four-signal checklist that stays separate from the AI probability.\n- Trust Cards: SHA-256 fingerprints and Ed25519 signatures for signing and verifying file records.\n- Defensive log review: five documented rules with alert IDs, risk levels, human review status, and an audit trail.\n- Evidence Console and deterministic explanations: every verdict stays separate — no merged trust score.\n- Offline-ready PWA: small core cache plus an on-device AI pack (~23 MB) for airplane-mode analysis.\n- Share & Launch hub: https://adeniyisamire.github.io/Solus/#/share with channel-ready copy, UTM links, social cards, a QR code, and a dry-run publishing workflow.\n\nDeployed as a fast static site from the allowlisted dist/ subset on GitHub Pages.\n\nRepository: https://github.com/adeniyisamire/Solus\nLive beta: https://adeniyisamire.github.io/Solus/\nLaunch hub: https://adeniyisamire.github.io/Solus/#/share\n\nPublic beta · Created by Samuel Adeniyi · Independent student project",
+      "altText": "Solus GitHub release card announcing the live public beta, three evidence systems, and offline-ready app.",
+      "assets": ["assets/launch/social-card-1200x630.png"],
+      "notes": "Owner-approved README/release update only; do not create a GitHub Release or change repository visibility without the account owner. No private files or archive hashes belong in release notes."
+    }
+  ]
+}

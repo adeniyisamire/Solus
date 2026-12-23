@@ -167,7 +167,7 @@ function staticChecks() {
   add('heavy AI pack (model + ORT runtime, ~38 MB) is excluded from install-time PRECACHE', heavy.every((h) => !urls.includes(h)), heavy.filter((h) => urls.includes(h)).join(', ') || 'not in install precache');
   const packMissing = packUrls.filter((u) => !fs.existsSync(path.join(ROOT, u)));
   add('OPTIONAL_PACK lists the on-device AI model and ORT runtime, all present on disk', heavy.every((h) => packUrls.includes(h)) && packUrls.length === 4 && packMissing.length === 0, packMissing.length ? `missing: ${packMissing.join(', ')}` : `${packUrls.length} pack files`);
-  add('service worker bumps its cache name, skips /api/, and handles the explicit warm message', sw.includes("'solus-offline-v5'") && sw.includes('url.pathname.startsWith(API_ROOT)') && sw.includes('SOLUS_CACHE_AI_PACK'), 'solus-offline-v5; /api/ skipped; SOLUS_CACHE_AI_PACK handled');
+  add('service worker bumps its cache name, skips /api/, and handles the explicit warm message', sw.includes("'solus-offline-v7'") && sw.includes('url.pathname.startsWith(API_ROOT)') && sw.includes('SOLUS_CACHE_AI_PACK'), 'solus-offline-v7; /api/ skipped; SOLUS_CACHE_AI_PACK handled');
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
   add('Content-Security-Policy allows WebAssembly for the local ONNX runtime and no remote scripts', html.includes("script-src 'self' 'wasm-unsafe-eval'") && !/script-src[^;]*https?:/.test(html), "script-src 'self' 'wasm-unsafe-eval'");
   add('index.html links the web manifest', /rel="manifest" href="manifest.webmanifest"/.test(html), 'manifest.webmanifest');
