@@ -14,9 +14,9 @@ def z1():
     def way(txt,c,h,hl):return (2.6,lambda im,t,T,d:(show(im,c,t,headline(im,t,txt,s=90,hl=hl)+20,.1,2.6),flash(im,t))[1],[(0,'hit')])
     return [(4.2,q,[(.7,'hit')]+count(3,1.2)),way('1. A code in your glasses.',lens,504,('1','code')),way('2. A note in the room.',nt,604,('2','note')),way('3. Your lips. AI can guess some of the words.',lips,600,('3','lips')),LAB("That's our research. The beta checks these today:",('research',)),end('Which one surprised you? 1, 2 or 3?')]
 def z2():
-    blur=note('7.43.03 AM (2)','crop=900:576:0:0',(900,576),23,5);last=note('7.43.04 AM (1)','crop=700:470:120:50',(900,604),26,1)
+    blur=note('7.43.04 AM','crop=900:576:0:0',(900,576),10,19);last=note('7.43.04 AM (1)','crop=700:470:120:50',(900,604),26,1)
     def q(im,t,T,d):
-        y=headline(im,t,'What does this note say? 4 seconds.',first=True,s=92,hl=('note','4'));k=t*12%8;place(im,blur((k if k<=4 else 8-k)/30+.001),t,y,zoom=.05,dur=5,pop=False)
+        y=headline(im,t,'What does this note say? 4 seconds.',first=True,s=92,hl=('note','4'));place(im,blur(t),t,y,zoom=.05,dur=5,pop=False)
         if t>.6:ring(im,max(.001,4.6-t),4,y=y+720)
     def a(im,t,T,d):
         y=headline(im,t,'X4Q7. One sharp frame gave it away.',first=True,s=92,hl=('X4Q7',));show(im,last,0,y+10,0,3);return flash(shake(im,t),t)
