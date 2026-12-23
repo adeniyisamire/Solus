@@ -34,7 +34,7 @@ def mask(w,h):
 def end(H,line='Try it free in your browser.'):
     im=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(im);orbit(d,W//2,int(H*.29))
     y=int(H*.29)+330
-    for t,f,c,g in((line,F('InterDisplay-Bold',72),CREAM,110),('adeniyisamire.github.io/Solus',F('Inter-SemiBold',50),OR,100),('No account. Files stay on your device.',F('Inter-Regular',38),CREAM,70),('Public beta. Created by Samuel Adeniyi.',F('Inter-Regular',34),MUT,60)):
+    for t,f,c,g in((line,F('InterDisplay-Bold',72),CREAM,110),('adeniyisamire.github.io/Solus',F('Inter-SemiBold',50),OR,100),('No account. Files stay on your device.',F('Inter-Regular',38),CREAM,70),('Public beta. From two co-founders.',F('Inter-Regular',34),MUT,60)):
         for l in wrap(d,t,f,900):d.text((W/2,y),l,font=f,fill=c,anchor='ma');y+=int(f.size*1.15)
         y+=g-int(f.size*1.15)+10
     return im

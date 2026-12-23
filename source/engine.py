@@ -98,7 +98,7 @@ def endcard(im,t,q):
     f=F('InterDisplay-ExtraBold',80)
     for l in wrap(q,f,900):d.text((540,y),l,font=f,fill=CREAM,anchor='ma');y+=92
     y+=36;p=8*math.sin(t*6);rr(d,(110-p,y-p/2,970+p,y+122+p/2),61,fill=OR);d.text((540,y+61),'adeniyisamire.github.io/Solus',font=F('Inter-Bold',50),fill=(20,12,8),anchor='mm')
-    d.text((540,y+165),'Free. No account. Runs on your device.',font=F('Inter-Medium',38),fill=CREAM,anchor='ma');d.text((540,y+228),'Public beta. Created by Samuel Adeniyi.',font=F('Inter-Regular',33),fill=MUT,anchor='ma')
+    d.text((540,y+165),'No account. Runs on your device.',font=F('Inter-Medium',38),fill=CREAM,anchor='ma');d.text((540,y+230),'Free public beta. From two co-founders.',font=F('Inter-Regular',34),fill=MUT,anchor='ma')
 def audio(T,cues,path,seed=1):
     n=int(T*SR);a=np.zeros(n);R=np.random.default_rng(seed);t=np.arange(n)/SR;bpm=112;b=60/bpm;roots=[55,65.41,49,58.27] if seed%2 else [58.27,49,55,43.65]
     def add(at,s,g):
