@@ -1,0 +1,549 @@
+{
+  "schema": "solus.server_test/1",
+  "suite": "Solus public-beta server security tests",
+  "ranAt": "2026-12-23T01:02:41.383Z",
+  "runtime": "Node.js v26.15.1",
+  "database": "in-memory SQLite via node:sqlite",
+  "total": 107,
+  "passed": 107,
+  "failed": 0,
+  "allPassed": true,
+  "note": "Runs a real local HTTP server against an in-memory database; no production credentials, network, or persistent data are used.",
+  "checks": [
+    {
+      "name": "scrypt hash format is scrypt$N$r$p$salt$hash",
+      "pass": true,
+      "detail": "scrypt$16384$8$1$20a945b9c5b16…"
+    },
+    {
+      "name": "same password gets a different salt and hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "correct password verifies",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong password is rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed stored hash is rejected without throwing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "plaintext password is not present in the hash string",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin username is validated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin password minimum length is enforced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin password maximum length is enforced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "duplicate admin is rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin row stores only a scrypt hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation accepts a well-formed report",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects missing consent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects non-boolean consent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects short title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects overlong title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects short details",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects overlong details",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects unknown type",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation rejects unknown system",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "result report requires a system and outcome",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "result report with system + outcome passes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report validation strips control characters and trims",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "publicRelPath allows the public site allowlist",
+      "pass": true,
+      "detail": "13 allowed paths"
+    },
+    {
+      "name": "publicRelPath denies non-public files and traversal",
+      "pass": true,
+      "detail": "30 denied paths"
+    },
+    {
+      "name": "GET / serves index.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static response has locked-down CSP",
+      "pass": true,
+      "detail": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'u…"
+    },
+    {
+      "name": "static response has HSTS, nosniff, no-referrer, DENY framing, COOP/CORP, Permissions-Policy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sw.js is served with no-cache and Service-Worker-Allowed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "public JS asset is served with revalidating cache and JS content type",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "assets get the public, max-age=3600, must-revalidate cache header",
+      "pass": true,
+      "detail": "public, max-age=3600, must-revalidate"
+    },
+    {
+      "name": "HTTP deny /server.mjs → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /tests/run_tests.mjs → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /submission/Solus_2027_Trailblazer_Skyline.pdf → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /trial/anything → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /docs/screenshots/home.png → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /tools/stage_public.py → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /var/solus-beta.sqlite → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /.git/config → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /evidence/data_boundary.md → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /package.json → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /%2e%2e/server.mjs → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HTTP deny /assets/%2e%2e/server.mjs → 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "HEAD /assets/css/app.css returns headers without a body",
+      "pass": true,
+      "detail": "length 40667"
+    },
+    {
+      "name": "POST to a static file is rejected with 405 + Allow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/health reports the beta service with no-store",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown API route returns 404 JSON",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid report is stored with a SOL reference",
+      "pass": true,
+      "detail": "SOL-20261223-0CD4DB"
+    },
+    {
+      "name": "stored report has trimmed title, status new, and no IP column",
+      "pass": true,
+      "detail": "{\"title\":\"First public beta bug\",\"status\":\"new\"}"
+    },
+    {
+      "name": "reports table has no IP or user-agent columns",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cross-origin report is blocked with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "same-origin report with Origin header is accepted",
+      "pass": true,
+      "detail": "status 201"
+    },
+    {
+      "name": "non-JSON Content-Type is rejected with 415",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed JSON is rejected with 400",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON array body is rejected with 400",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "oversized JSON body is rejected with 413",
+      "pass": true,
+      "detail": "status 413"
+    },
+    {
+      "name": "report without consent is rejected with 422",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "honeypot report gets a fake 201 reference and is not stored",
+      "pass": true,
+      "detail": "SOL-20261223-HONEY"
+    },
+    {
+      "name": "unexpected body fields (file, media, status, admin_note) are ignored",
+      "pass": true,
+      "detail": "201"
+    },
+    {
+      "name": "HTML/script payload is stored as plain text (escaped at render time)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report submission is limited to 5 per IP per window, then 429 + Retry-After",
+      "pass": true,
+      "detail": "statuses 201,201,201,201,201 → 429"
+    },
+    {
+      "name": "admin session probe returns 200 authenticated:false when signed out",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin reports endpoint requires auth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin audit endpoint requires auth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong admin password returns generic 401",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SQL-injection style username fails with 401",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cross-origin admin login is blocked with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "correct admin login returns user + CSRF token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "session cookie is HttpOnly, SameSite=Strict, Path=/, Max-Age, and not Secure over HTTP",
+      "pass": true,
+      "detail": "solus_admin_session=<redacted>; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800"
+    },
+    {
+      "name": "login response never includes the password hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Secure flag is added to the cookie when the request is HTTPS",
+      "pass": true,
+      "detail": "solus_admin_session=<redacted>; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800; Secure"
+    },
+    {
+      "name": "session endpoint returns authenticated user + CSRF with cookie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forged session cookie is rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "login attempts are limited to 8 per IP+username, then 429 even with the right password",
+      "pass": true,
+      "detail": "statuses 401,401,401,401,401,401,401,401 → 429"
+    },
+    {
+      "name": "admin report list returns reports, total, and per-status counts",
+      "pass": true,
+      "detail": "total 12"
+    },
+    {
+      "name": "admin list can filter by type",
+      "pass": true,
+      "detail": "1 feature reports"
+    },
+    {
+      "name": "admin list can search id/title/details",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search escapes LIKE wildcards and SQL injection text",
+      "pass": true,
+      "detail": "% → 0, injection → 0"
+    },
+    {
+      "name": "admin list honors limit/offset pagination",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin list rejects non-numeric limit safely",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PATCH without CSRF token is rejected with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PATCH with wrong CSRF token is rejected with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PATCH with wrong Origin is rejected with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PATCH without a session is rejected with 401",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PATCH with invalid status is rejected with 422",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PATCH with overlong admin note is rejected with 422",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid PATCH updates status and admin note",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "status filter returns the updated report",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single report GET returns the updated report",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "missing report returns 404",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single report GET requires auth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DELETE without CSRF token is rejected with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid DELETE removes the report",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deleting an already-deleted report returns 404",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "audit log records login, update, delete in order",
+      "pass": true,
+      "detail": "report.delete,report.update,admin.login,admin.login"
+    },
+    {
+      "name": "audit update entry names the actor, target, and status change",
+      "pass": true,
+      "detail": "{\"id\":3,\"at\":\"2026-12-23T01:02:41.185Z\",\"actor\":\"admin\",\"action\":\"report.update\",\"targetId\":\"SOL-20261223-5C461D\",\"detail\":\"status new -> triaged\"}"
+    },
+    {
+      "name": "audit log does not contain password or session token data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "logout without CSRF token is rejected with 403",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "logout clears the cookie with Max-Age=0 and deletes the session",
+      "pass": true,
+      "detail": "solus_admin_session=<redacted>; Path=/; HttpOnly; SameSite=Strict; Max-Age=0"
+    },
+    {
+      "name": "audit log records admin.logout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retention purge deletes reports older than the retention window",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retention purge keeps recent reports",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retention purge trims old audit entries but keeps recent ones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retention purge removes expired sessions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tools/stage_public.py runs successfully",
+      "pass": true,
+      "detail": "Staged 37 public files (38.20 MB) into C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\.stage-test-koSYab\r"
+    },
+    {
+      "name": "staged public site contains the required public files",
+      "pass": true,
+      "detail": "37 files staged"
+    },
+    {
+      "name": "staged public site excludes private, test, server, and database files",
+      "pass": true,
+      "detail": "no forbidden files"
+    }
+  ]
+}

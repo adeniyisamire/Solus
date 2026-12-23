@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-23T00:52:56Z",
+  "scannedTextFiles": 111,
+  "binarySkipped": 0,
+  "trackedFiles": 125,
+  "suspiciousTrackedNames": [],
+  "findings": [
+    {
+      "pattern": "assignment",
+      "file": "DEPLOY.md",
+      "line": 66,
+      "excerpt": "SOLUS_DB_PATH=/data/solus-beta.sqlite SOLUS_ADMIN_PASSWORD='<long-unique-passphrase>' node server.mjs --create-admin admin"
+    },
+    {
+      "pattern": "assignment",
+      "file": "QUICKSTART.md",
+      "line": 25,
+      "excerpt": "$env:SOLUS_ADMIN_PASSWORD = \"use-a-long-unique-passphrase-here\""
+    },
+    {
+      "pattern": "assignment",
+      "file": "README.md",
+      "line": 33,
+      "excerpt": "$env:SOLUS_ADMIN_PASSWORD = \"use-a-long-unique-passphrase-here\""
+    },
+    {
+      "pattern": "assignment",
+      "file": "README.md",
+      "line": 67,
+      "excerpt": "$env:SOLUS_ADMIN_PASSWORD = \"temp-verify-only-passphrase\""
+    },
+    {
+      "pattern": "assignment",
+      "file": "README.md",
+      "line": 72,
+      "excerpt": "$env:SOLUS_VERIFY_ADMIN_USER = \"verifyadmin\"; $env:SOLUS_VERIFY_ADMIN_PASSWORD = \"temp-verify-only-passphrase\""
+    }
+  ],
+  "gitBranchLine": "## main...origin/main",
+  "gitStatusEntries": 85
+}

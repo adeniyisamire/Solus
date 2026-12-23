@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solus video — why separation</title>
+<style>
+@font-face { font-family: "Geist Variable"; font-weight: 100 900; font-display: block; src: url("/assets/fonts/geist-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("/assets/fonts/plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: block; src: url("/assets/fonts/plex-mono-500.woff2") format("woff2"); }
+:root { --bg:#06070a; --line:rgba(255,255,255,.13); --text:#f4f6fa; --warm:#f5f2ec; --muted:#9aa3b5; --faint:#6e778a; --orange:#ff7943; --blue:#8bb4ff; --green:#7fe3b4; --amber:#ffc078; --red:#ff9c9c; --lav:#c9b8ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Geist Variable", "Segoe UI", sans-serif; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(50% 44% at 82% -6%, rgba(255,121,67,.14), transparent 64%),
+  radial-gradient(46% 40% at 4% 24%, rgba(95,135,255,.12), transparent 64%),
+  radial-gradient(42% 36% at 52% 108%, rgba(255,192,120,.07), transparent 70%), var(--bg); }
+.bg::after { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px); background-size: 84px 84px; mask-image: radial-gradient(78% 82% at 50% 44%, #000 10%, transparent 94%); }
+.top { position: absolute; top: 44px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 13px; font-size: 25px; font-weight: 600; letter-spacing: -.03em; color: var(--warm); }
+.brand .dot { width: 14px; height: 14px; border-radius: 3px; background: var(--orange); box-shadow: 0 0 24px rgba(255,121,67,.7); }
+.brand small { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 14px; letter-spacing: .04em; color: var(--faint); border-left: 1px solid var(--line); padding-left: 16px; margin-left: 6px; }
+.ep { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.chapter { position: absolute; top: 114px; left: 72px; display: flex; align-items: center; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #c8c4c0; z-index: 5; }
+.chapter::before { content:""; width: 34px; height: 2px; background: var(--orange); }
+.chapter b { color: var(--orange); font-weight: 500; }
+.src { position: absolute; bottom: 34px; left: 72px; right: 72px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .02em; color: var(--faint); z-index: 6; display: flex; justify-content: space-between; }
+.src b { color: var(--muted); font-weight: 400; }
+.phase { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.phase.on { opacity: 1; }
+
+/* Phase A */
+#phaseA { padding: 196px 140px 0; }
+.a-head { text-align: center; }
+.a-head .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 16px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.a-head h2 { margin: 14px 0 0; font-size: 64px; line-height: 1.05; letter-spacing: -.045em; font-weight: 560; color: var(--warm); }
+.a-head h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--orange); }
+.cards3 { display: flex; gap: 34px; margin-top: 50px; justify-content: center; }
+.pcard { width: 520px; height: 270px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(18,21,29,.94), rgba(9,11,16,.94)); padding: 34px 36px; position: relative; overflow: hidden; opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.85,.3,1), filter .5s ease; box-shadow: 0 24px 60px rgba(0,0,0,.42); }
+.pcard.on { opacity: 1; transform: none; }
+.pcard::before { content:""; position:absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.pcard .tag { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 10px; }
+.pcard .icon { width: 44px; height: 44px; border-radius: 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.035); display: grid; place-items: center; position: absolute; right: 28px; top: 28px; color: var(--c); font-family: "IBM Plex Mono", monospace; font-size: 14px; }
+.pcard h3 { margin: 26px 0 0; font-size: 42px; letter-spacing: -.045em; font-weight: 580; color: var(--warm); line-height: 1.05; }
+.pcard p { margin: 14px 0 0; font-size: 22px; color: #b9bdc7; line-height: 1.35; letter-spacing: -.015em; max-width: 24ch; }
+.pcard.p1 { --c: var(--orange); } .pcard.p2 { --c: var(--amber); } .pcard.p3 { --c: var(--green); }
+.pcard.dim { filter: saturate(.25) brightness(.62); transform: scale(.97); }
+.merge { position: absolute; left: 50%; top: 660px; transform: translateX(-50%); width: 760px; height: 230px; opacity: 0; transition: opacity .4s ease; }
+.merge.on { opacity: 1; }
+.streams { position: absolute; left: 0; right: 0; top: -72px; height: 92px; display: flex; justify-content: center; gap: 330px; pointer-events: none; }
+.stream { width: 3px; height: 0; border-radius: 2px; transition: height .5s cubic-bezier(.2,.8,.2,1); opacity: .85; }
+.stream.on { height: 92px; }
+.stream.f1 { background: linear-gradient(180deg, transparent, var(--orange)); margin-left: -30px; }
+.stream.f2 { background: linear-gradient(180deg, transparent, var(--amber)); }
+.stream.f3 { background: linear-gradient(180deg, transparent, var(--green)); margin-right: -30px; }
+.trustbox { position: absolute; inset: 0; border-radius: 20px; border: 1px solid rgba(255,156,156,.35); background: rgba(20,11,12,.92); display: flex; align-items: center; justify-content: space-between; padding: 0 46px; overflow: hidden; }
+.trustbox .tk { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.trustbox .tv { font-size: 132px; font-weight: 620; letter-spacing: -.06em; color: var(--warm); line-height: 1; font-variant-numeric: tabular-nums; }
+.trustbox .tl { font-size: 26px; color: #d3d6de; line-height: 1.3; max-width: 22ch; letter-spacing: -.02em; }
+.trustbox .stamp2 { position: absolute; right: 34px; bottom: 28px; transform: rotate(-4deg) scale(1.15); opacity: 0; border: 3px solid var(--red); color: var(--red); border-radius: 8px; padding: 7px 16px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 20px; letter-spacing: .08em; background: rgba(6,7,10,.86); transition: opacity .2s ease, transform .25s cubic-bezier(.2,1.4,.4,1); white-space: nowrap; }
+.trustbox .stamp2.on { opacity: 1; transform: rotate(-4deg) scale(1); }
+.trustbox.slam { animation: slam .4s linear; }
+@keyframes slam { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-8px,3px)} 50%{transform:translate(7px,-3px)} 75%{transform:translate(-4px,-2px)} }
+
+/* Phase B */
+#phaseB { padding: 190px 140px 0; }
+.b-head { text-align: center; margin-bottom: 38px; }
+.b-head .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 16px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.b-head h2 { margin: 14px 0 0; font-size: 60px; letter-spacing: -.045em; font-weight: 560; color: var(--warm); line-height: 1.05; }
+.b-head h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--orange); }
+.rows { display: flex; flex-direction: column; gap: 24px; }
+.nrow { display: grid; grid-template-columns: 1fr 150px 1fr; align-items: center; gap: 22px; padding: 27px 40px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(17,20,28,.94), rgba(9,11,16,.94)); opacity: 0; transform: translateY(26px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.85,.3,1); box-shadow: 0 18px 46px rgba(0,0,0,.36); position: relative; overflow: hidden; }
+.nrow.on { opacity: 1; transform: none; }
+.nrow .left { display: flex; flex-direction: column; gap: 7px; }
+.nrow .lbl { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--c); }
+.nrow .obj { font-size: 33px; font-weight: 570; letter-spacing: -.03em; color: var(--warm); line-height: 1.1; }
+.nrow .det { font-size: 19px; color: var(--muted); letter-spacing: -.01em; }
+.nrow .neq { display: flex; align-items: center; justify-content: center; gap: 6px; font-family: "IBM Plex Mono", monospace; font-size: 15px; color: var(--red); letter-spacing: .06em; }
+.nrow .neq b { font-family: "Geist Variable", sans-serif; font-size: 76px; line-height: 1; font-weight: 500; letter-spacing: -.05em; color: var(--red); }
+.nrow .right { padding-left: 8px; }
+.nrow .no { font-size: 33px; font-weight: 570; letter-spacing: -.03em; color: var(--red); line-height: 1.1; }
+.nrow .why { font-size: 19px; color: var(--muted); margin-top: 8px; letter-spacing: -.01em; }
+.nrow.n1 { --c: var(--amber); } .nrow.n2 { --c: var(--green); } .nrow.n3 { --c: var(--blue); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="top"><div class="brand"><span class="dot"></span>Solus<small>Evidence, not assurances.</small></div><div class="ep">2027 Presidential SI Challenge · Trailblazer Track</div></div>
+<div class="chapter"><b>02</b> Why separation</div>
+
+<section class="phase" id="phaseA">
+  <div class="a-head">
+    <div class="eyebrow">Three questions — not one</div>
+    <h2>Fake media, tampered files, suspicious logins: <em>different problems.</em></h2>
+  </div>
+  <div class="cards3">
+    <div class="pcard p1" id="pc1"><span class="tag">System A · Media</span><span class="icon">◉</span><h3>Fake media</h3><p>Is this image or video manipulated?</p></div>
+    <div class="pcard p2" id="pc2"><span class="tag">System B · Provenance</span><span class="icon">#</span><h3>Tampered files</h3><p>Does the file match a signed record?</p></div>
+    <div class="pcard p3" id="pc3"><span class="tag">System C · Logs</span><span class="icon">≡</span><h3>Suspicious logins</h3><p>Is there a pattern in authorized logs?</p></div>
+  </div>
+  <div class="merge" id="merge">
+    <div class="streams"><div class="stream f1" id="st1"></div><div class="stream f2" id="st2"></div><div class="stream f3" id="st3"></div></div>
+    <div class="trustbox" id="trustbox">
+      <div><div class="tk">Illustrative collapse</div><div class="tv" id="tnum">0</div></div>
+      <div class="tl">One trust score = the evidence and its uncertainty disappear.</div>
+      <div class="stamp2" id="stamp2">EVIDENCE HIDDEN</div>
+    </div>
+  </div>
+</section>
+
+<section class="phase" id="phaseB">
+  <div class="b-head">
+    <div class="eyebrow">What does not follow</div>
+    <h2>A record, an alert, a score — <em>none is a verdict.</em></h2>
+  </div>
+  <div class="rows">
+    <div class="nrow n1" id="nr1">
+      <div class="left"><span class="lbl">Provenance record</span><span class="obj">Signed · hash matches · unchanged</span><span class="det">SHA-256 + Ed25519 · valid Trust Card</span></div>
+      <div class="neq"><b>≠</b></div>
+      <div class="right"><div class="no">The video is true</div><div class="why">Integrity since signing does not make content authentic, truthful, or unmanipulated.</div></div>
+    </div>
+    <div class="nrow n2" id="nr2">
+      <div class="left"><span class="lbl">Login alert</span><span class="obj">Unusual sign-in pattern</span><span class="det">Rule ID · evidence event IDs · risk level</span></div>
+      <div class="neq"><b>≠</b></div>
+      <div class="right"><div class="no">An attack occurred</div><div class="why">An alert is a question for a human reviewer — never a confirmed attack.</div></div>
+    </div>
+    <div class="nrow n3" id="nr3">
+      <div class="left"><span class="lbl">Detector score</span><span class="obj">Model output 0.998</span><span class="det">Uncalibrated fake-class probability</span></div>
+      <div class="neq"><b>≠</b></div>
+      <div class="right"><div class="no">A verdict or proof</div><div class="why">Model evidence supports review; System A abstains when scores are borderline or conflict.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="src">
+  <span><b>Readings:</b> C2PA 2.1 [5] · NIST SP 800-92 [6] · Alahmadi et al., USENIX Security 2022 [7] · Solus paper §1–2</span>
+  <span>SI = Super Intelligence (Guidebook, Oct 2026, p. 3) · demo illustrations, not measurements</span>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const timers = [];
+const T = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
+window.play = function () {
+  timers.forEach(clearTimeout); timers.length = 0;
+  // s1a: 0.35–8.25 — three different problems, then collapse → hidden evidence
+  T(300, () => $('phaseA').classList.add('on'));
+  T(380, () => $('pc1').classList.add('on'));
+  T(1350, () => $('pc2').classList.add('on'));
+  T(2300, () => $('pc3').classList.add('on'));
+  // "Collapse them into one trust score and you hide the evidence." ≈ 4.5–8.25
+  T(4450, () => { $('pc1').classList.add('dim'); $('pc2').classList.add('dim'); $('pc3').classList.add('dim'); });
+  T(4650, () => { $('merge').classList.add('on'); $('st1').classList.add('on'); $('st2').classList.add('on'); $('st3').classList.add('on'); });
+  T(5100, () => {
+    const n = $('tnum'); const start = performance.now();
+    const step = (now) => { const t = Math.min(1, (now - start) / 950); const e = 1 - Math.pow(1 - t, 3); n.textContent = String(Math.round(87 * e)); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  T(6350, () => { $('stamp2').classList.add('on'); $('trustbox').classList.add('slam'); });
+  T(7450, () => { $('phaseA').classList.remove('on'); });
+  // s1b: 8.25–16.31 — one non-implication per sentence
+  T(7950, () => { $('phaseB').classList.add('on'); });
+  T(8380, () => { $('nr1').classList.add('on'); });
+  T(11400, () => { $('nr2').classList.add('on'); });
+  T(13700, () => { $('nr3').classList.add('on'); });
+};
+</script>
+</body>
+</html>

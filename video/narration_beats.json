@@ -1,0 +1,46 @@
+{
+  "voice": "Microsoft Zira Desktop",
+  "rate": 1,
+  "beats": [
+    {"id": "s0a", "scene": "s0", "text": "In 2023, U.S. consumers reported losing over ten billion dollars to fraud. And one deepfake video call in 2024 cost a company twenty-five million."},
+    {"id": "s0b", "scene": "s0", "gap": 0.8, "text": "And most tools answer with one confident number. Solus answers differently: here is the evidence, here is what it does not prove, and here is what it cannot determine."},
+
+    {"id": "s1a", "scene": "s1", "text": "Fake media, tampered files, and suspicious logins are different problems. Collapse them into one trust score and you hide the evidence."},
+    {"id": "s1b", "scene": "s1", "gap": 0.7, "text": "A provenance record does not make a video true. A login alert does not prove an attack. And a detector's score is not a verdict."},
+
+    {"id": "s2a", "scene": "s2", "text": "Solus is a free, local-first web app: four modules, three separate evidence systems."},
+    {"id": "s2b", "scene": "s2", "text": "System A runs a real vision transformer right inside your browser, beside a separate signal checklist."},
+    {"id": "s2c", "scene": "s2", "text": "System B checks SHA-256 file integrity and Ed25519 signatures."},
+    {"id": "s2d", "scene": "s2", "text": "System C reads authorized logs with documented rules."},
+    {"id": "s2e", "scene": "s2", "gap": 0.7, "text": "System D is the explanation layer: it states only what recorded evidence supports, and refuses everything else. They never collapse into one score."},
+
+    {"id": "s2f", "scene": "s2b", "text": "The novelty is not a new detection algorithm. It is enforced separation: separate evidence IDs, separate reports, and a regression test that rejects any combined-score key."},
+    {"id": "s2g", "scene": "s2b", "gap": 0.9, "text": "Our recorded prior-art search found no citable system binding all three with a tested no-composite rule, so we claim integration and validation, not priority."},
+
+    {"id": "s3a1", "scene": "s3a", "gap": 1.8, "text": "Let's run it live. In the Evidence Console, I load a real public-domain NASA portrait and analyze it."},
+    {"id": "s3a2", "scene": "s3a", "text": "The AI panel returns clear, with a fake-class probability near zero."},
+    {"id": "s3a3", "scene": "s3a", "gap": 0.8, "text": "The signal checklist is shown separately, and here it cannot determine."},
+
+    {"id": "s3b1", "scene": "s3b", "gap": 2.0, "text": "Now the synthetic face, a StyleGAN image clearly labeled as a demo sample. Analyze."},
+    {"id": "s3b2", "scene": "s3b", "gap": 0.8, "text": "Detected, with a fake-class probability near one. Two separate panels, never averaged."},
+
+    {"id": "s4a1", "scene": "s4a", "gap": 0.4, "text": "Next, provenance. Prepare a synthetic demo card, then verify it: valid signature and matching file hash."},
+    {"id": "s4a2", "scene": "s4a", "gap": 0.9, "text": "One tampered field, and verification fails with an invalid signature."},
+
+    {"id": "s4b1", "scene": "s4b", "gap": 0.5, "text": "Now authorized logs. The bundled sample is labeled synthetic: two alerts, and an evidence-bound explanation with six fields."},
+    {"id": "s4b2", "scene": "s4b", "gap": 0.4, "text": "Ask for one overall trust score, and Solus refuses. No combined score exists."},
+    {"id": "s4b3", "scene": "s4b", "gap": 0.9, "text": "Nothing leaves the browser: media and logs stay on this device, and only a human reviewer can confirm an alert."},
+
+    {"id": "s5a", "scene": "s5", "gap": 0.3, "text": "On one small external benchmark of eighty face images, the model separated forty fakes from forty reals."},
+    {"id": "s5b", "scene": "s5", "gap": 0.4, "text": "But hear the caveats. The set is small, single-source, and class-confounded. The model and thresholds were chosen using a pass over the same images, so this is not a clean generalization test."},
+    {"id": "s5c", "scene": "s5", "gap": 0.4, "text": "The earlier checklist caught zero of forty fakes; that negative result stays visible. We followed one rule: publish only what a receipt proves. When a test failed, we kept the failure and fixed the claim."},
+    {"id": "s5d", "scene": "s5", "gap": 1.0, "text": "System A is built, not validated. And the real Skyline trial has not been run."},
+
+    {"id": "s6a1", "scene": "s6", "text": "Now turn off the network, and reload. The app boots from its offline cache,"},
+    {"id": "s6a2", "scene": "s6", "gap": 2.0, "text": "and the same on-device model still runs: synthetic face, detected, with no network at all."},
+    {"id": "s6b", "scene": "s6", "text": "It runs in modern browsers, installs to a home screen, and needs no account or server."},
+    {"id": "s6c", "scene": "s6", "gap": 1.0, "text": "Free to use for students, librarians, and small newsrooms; private by design; and honest about uncertainty."},
+
+    {"id": "s7", "scene": "s7", "gap": 0.6, "text": "Solus does not tell you what to trust. It shows you what the evidence supports."}
+  ]
+}

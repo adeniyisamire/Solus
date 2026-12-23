@@ -1,6 +1,8 @@
-# Facilitator script — Monday, December 21, 2026
+# Facilitator script — archived pre-AI kit (planned Monday, December 21, 2026; NOT RUN)
 
-**Goal:** complete 8–10 anonymous sessions with real Skyline volunteers, back up every 1–2 sessions, and leave with clean raw exports and a paper log.
+> **ARCHIVED / NOT RUN (2026-12-22).** The planned December 21, 2026 trial was not run; no participant data exist. This script and its packet predate the 2026-12-22 on-device AI integration, and the spoken debrief below quotes the archived checklist-only baseline (0/40 fakes detected; 53.8% abstention). Do not use this kit to collect new data without revising the cases, packet, and checks.
+
+**Goal (original plan):** complete 8–10 anonymous sessions with real Skyline volunteers, back up every 1–2 sessions, and leave with clean raw exports and a paper log.
 
 **Who does what:** one facilitator runs the laptop and reads the script; a second helper manages the sign-in/waitlist, keeps time, and witnesses backups. Both facilitators should read this once and do one practice run (`?practice=1`) before the first participant. Neither facilitator may be a participant.
 

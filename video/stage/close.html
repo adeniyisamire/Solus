@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solus video — closing</title>
+<style>
+@font-face { font-family: "Geist Variable"; font-weight: 100 900; font-display: block; src: url("/assets/fonts/geist-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("/assets/fonts/plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: block; src: url("/assets/fonts/plex-mono-500.woff2") format("woff2"); }
+:root { --bg:#06070a; --line:rgba(255,255,255,.13); --text:#f4f6fa; --warm:#f5f2ec; --muted:#9aa3b5; --faint:#6e778a; --orange:#ff7943; --blue:#8bb4ff; --green:#7fe3b4; --amber:#ffc078; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Geist Variable", "Segoe UI", sans-serif; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(48% 44% at 80% 2%, rgba(255,121,67,.18), transparent 64%),
+  radial-gradient(44% 38% at 6% 30%, rgba(95,135,255,.11), transparent 64%),
+  radial-gradient(44% 40% at 52% 108%, rgba(127,227,180,.08), transparent 70%), var(--bg); }
+.bg::after { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px); background-size: 84px 84px; mask-image: radial-gradient(78% 82% at 50% 44%, #000 10%, transparent 94%); }
+.vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 220px 40px rgba(0,0,0,.55); }
+.top { position: absolute; top: 44px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 13px; font-size: 25px; font-weight: 600; letter-spacing: -.03em; color: var(--warm); }
+.brand .dot { width: 14px; height: 14px; border-radius: 3px; background: var(--orange); box-shadow: 0 0 24px rgba(255,121,67,.7); }
+.brand small { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 14px; letter-spacing: .04em; color: var(--faint); border-left: 1px solid var(--line); padding-left: 16px; margin-left: 6px; }
+.ep { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.chapter { position: absolute; top: 114px; left: 72px; display: flex; align-items: center; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #c8c4c0; z-index: 5; }
+.chapter::before { content:""; width: 34px; height: 2px; background: var(--orange); }
+.chapter b { color: var(--orange); font-weight: 500; }
+
+/* Phase A — the closing manifesto */
+#closeA { position: absolute; left: 0; right: 0; top: 194px; padding: 0 160px; opacity: 0; transition: opacity .55s ease; }
+#closeA.on { opacity: 1; }
+.kick { text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); opacity: 0; transform: translateY(10px); transition: all .45s ease; }
+.kick.on { opacity: 1; transform: none; }
+.clines { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.cline { font-size: 37px; line-height: 1.2; letter-spacing: -.035em; color: #b8bdc8; font-weight: 420; opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.85,.3,1); text-align: center; }
+.cline.on { opacity: 1; transform: none; }
+.cline b { color: var(--warm); font-weight: 560; }
+.cline.c4 { margin-top: 22px; padding: 27px 44px 30px; font-size: 50px; line-height: 1.16; letter-spacing: -.048em; color: var(--warm); font-weight: 560; border-radius: 20px; border: 1px solid rgba(255,121,67,.32); background: linear-gradient(180deg, rgba(26,19,15,.93), rgba(11,9,8,.95)); box-shadow: 0 26px 70px rgba(0,0,0,.5); max-width: 1500px; }
+.cline.c4 em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--orange); letter-spacing: -.04em; }
+
+/* Phase B — final lockup and production credits */
+#closeB { position: absolute; left: 0; right: 0; top: 124px; text-align: center; opacity: 0; transform: translateY(20px) scale(.985); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.85,.3,1); }
+#closeB.on { opacity: 1; transform: none; }
+.lockbrand { display: inline-flex; align-items: center; gap: 22px; font-size: 112px; line-height: .9; font-weight: 600; letter-spacing: -.065em; color: var(--warm); }
+.lockbrand .dot { width: 44px; height: 44px; border-radius: 9px; background: var(--orange); box-shadow: 0 0 46px rgba(255,121,67,.75); }
+.tagline { margin-top: 13px; font-size: 43px; font-weight: 440; letter-spacing: -.045em; color: #b9bdc7; }
+.tagline em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--orange); }
+.principle2 { margin: 22px auto 0; max-width: 920px; font-size: 25px; line-height: 1.32; color: #d7dae2; letter-spacing: -.02em; }
+.principle2 b { color: var(--warm); font-weight: 560; }
+.rule { width: 72px; height: 2px; margin: 26px auto 24px; background: linear-gradient(90deg, transparent, var(--orange), transparent); }
+.team { font-size: 28px; font-weight: 560; letter-spacing: -.025em; color: var(--warm); }
+.event { margin-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 14.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.creditbox { margin: 36px auto 0; width: 1500px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; text-align: left; padding: 19px 24px 20px; border-radius: 15px; border: 1px solid var(--line); background: rgba(12,14,20,.82); font-size: 13.5px; line-height: 1.55; color: #99a1b1; letter-spacing: .002em; }
+.creditbox b { color: #d9dce3; font-weight: 560; }
+.creditbox .warn { color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="vignette"></div>
+<div class="top"><div class="brand"><span class="dot"></span>Solus<small>Evidence, not assurances.</small></div><div class="ep">2027 Presidential SI Challenge · Trailblazer Track</div></div>
+<div class="chapter"><b>05</b> What we ask you to remember</div>
+
+<section id="closeA">
+  <div class="kick" id="kick">Four lines we will leave you with</div>
+  <div class="clines">
+    <div class="cline" id="cl1">Turn on airplane mode. <b>Watch it still work.</b></div>
+    <div class="cline" id="cl2">It will be wrong sometimes, <b>and it will say so.</b></div>
+    <div class="cline" id="cl3">Trust should be accessible. <b>Our core detection tools are free to use.</b></div>
+    <div class="cline c4" id="cl4">Solus does not tell you what to trust. <em>It shows you what the evidence supports.</em></div>
+  </div>
+</section>
+
+<section id="closeB">
+  <div class="lockbrand"><span class="dot"></span>Solus</div>
+  <div class="tagline">Evidence, <em>not assurances.</em></div>
+  <div class="principle2">Solus does not tell you what to trust. <b>It shows you what the evidence supports.</b></div>
+  <div class="rule"></div>
+  <div class="team">Samuel Adeniyi · Ethan Birchenall · Skyline High School</div>
+  <div class="event">2027 Presidential SI Challenge · Trailblazer Track</div>
+  <div class="creditbox">
+    <div><b>Live capture</b> of the local Solus build in Chrome · 2026-12-22 · <b>narration</b> synthetic text-to-speech (Microsoft Zira Desktop) · <b>demo images</b> NASA/Sean Smith, “Katherine Johnson in 2008,” and StyleGAN “Woman 1” by Owlsmcgee (public domain, Wikimedia Commons) — not benchmark images.</div>
+    <div><b>No fabricated footage, participants, or results.</b> System A: <span class="warn">BUILT, NOT VALIDATED</span> · real Skyline trial: <span class="warn">not yet run</span> · paper and evidence pack accompany this video.</div>
+  </div>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const timers = [];
+const T = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
+window.play = function () {
+  timers.forEach(clearTimeout); timers.length = 0;
+  // s7: narration "Solus does not tell you what to trust..." runs 0.51–5.63.
+  T(120, () => $('closeA').classList.add('on'));
+  T(220, () => $('kick').classList.add('on'));
+  T(300, () => $('cl1').classList.add('on'));
+  T(640, () => $('cl2').classList.add('on'));
+  T(980, () => $('cl3').classList.add('on'));
+  T(1320, () => $('cl4').classList.add('on'));
+  T(6050, () => { $('closeA').classList.remove('on'); });
+  T(6250, () => { $('closeB').classList.add('on'); });
+};
+</script>
+</body>
+</html>

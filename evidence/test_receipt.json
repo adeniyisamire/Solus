@@ -1,10 +1,10 @@
 {
   "suite": "Solus self-tests",
-  "ranAt": "2026-12-22T19:17:05.535Z",
+  "ranAt": "2026-12-23T01:02:38.545Z",
   "runtime": "Node.js v26.15.1",
   "explanationTemplates": "templates/1.0.0",
-  "total": 111,
-  "passed": 111,
+  "total": 165,
+  "passed": 165,
   "failed": 0,
   "groups": [
     {
@@ -36,6 +36,16 @@
       "group": "Separation — no composite score",
       "passed": 12,
       "total": 12
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "passed": 25,
+      "total": 25
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "passed": 29,
+      "total": 29
     }
   ],
   "results": [
@@ -702,6 +712,330 @@
     {
       "group": "Separation — no composite score",
       "name": "report JSON has no merged AI+heuristic field",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "formatLimit renders MB, KB, and bytes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "preflight rejects missing file",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight accepts JPEG with matching magic bytes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight accepts PNG with matching magic bytes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight accepts WebP with matching magic bytes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight rejects a JPEG name with non-JPEG bytes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight accepts MP4, MOV, and WebM containers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight rejects video bytes mislabeled as MP4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight rejects unsupported media types",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight rejects an image over the 20 MB cap before reading it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "media preflight rejects a video over the 100 MB cap before reading it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "log preflight accepts JSONL, CSV, and text logs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "log preflight rejects binary, empty, oversized, and unsupported files",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "trust card preflight accepts JSON text and rejects non-JSON, NUL bytes, and oversized files",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "sign preflight accepts a small arbitrary file and rejects over 100 MB",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "verify-media preflight accepts a file and rejects over 100 MB",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "unknown preflight kind is rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "feedback draft validator accepts a valid report",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "feedback draft validator requires explicit consent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "feedback draft validator enforces title limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "feedback draft validator enforces details limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "feedback draft validator enforces outcome and contact limits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "feedback draft validator rejects unknown type and system",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "result reports require a system and an observed outcome",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Validation — file preflight + report draft",
+      "name": "REPORT_TYPES exposes exactly bug, feature, result, general",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "exact brand lockup appears in index.html and on the landing hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "landing includes a public-beta disclaimer with BUILT, NOT VALIDATED and no-sensitive-data notice",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "landing preserves honest evidence copy and the hero heading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "beta routes dashboard, feedback, and admin are registered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "local dashboard shows Systems A, B, C separately with explicit NULL missing state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "feedback form calls the same-origin API only on submit and requires explicit consent fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "admin UI uses CSRF header for PATCH/DELETE/logout and never stores credentials",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "client preflight guards file inputs and analysis actions",
+      "pass": true,
+      "detail": "10 calls"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "every table rendered by the app has a caption",
+      "pass": true,
+      "detail": "17 tables"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "route changes move focus and announce through a live region",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "service worker cache was bumped and skips /api/",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "core PRECACHE exists on disk, includes validation.js, and omits the heavy AI pack",
+      "pass": true,
+      "detail": "27 core entries"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "optional AI pack lists the model and ORT runtime and all exist on disk",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "service worker handles the explicit SOLUS_CACHE_AI_PACK warm message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP index has all required directives, no remote sources, no plain unsafe-eval",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP headers has all required directives, no remote sources, no plain unsafe-eval",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP headers includes frame-ancestors 'none'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP netlify has all required directives, no remote sources, no plain unsafe-eval",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP netlify includes frame-ancestors 'none'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP vercel has all required directives, no remote sources, no plain unsafe-eval",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP vercel includes frame-ancestors 'none'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP server has all required directives, no remote sources, no plain unsafe-eval",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "CSP server includes frame-ancestors 'none'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "HSTS is set in _headers, netlify.toml, vercel.json, and server.mjs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "static hosts publish only the staged dist/ subset via stage_public.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "GitHub Pages workflow runs tests, stages the allowlist, and uploads dist (not the repo root)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "robots.txt disallows /api/ and gitignore ignores var/ and dist/",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "package.json exposes beta server, staging, and test scripts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "Public beta — pages, service worker, headers, staging",
+      "name": "closing four lines are preserved verbatim in index.html",
       "pass": true,
       "detail": ""
     }

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solus video — enforced separation and prior art</title>
+<style>
+@font-face { font-family: "Geist Variable"; font-weight: 100 900; font-display: block; src: url("/assets/fonts/geist-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("/assets/fonts/plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: block; src: url("/assets/fonts/plex-mono-500.woff2") format("woff2"); }
+:root { --bg:#06070a; --line:rgba(255,255,255,.13); --text:#f4f6fa; --warm:#f5f2ec; --muted:#9aa3b5; --faint:#6e778a; --orange:#ff7943; --blue:#8bb4ff; --green:#7fe3b4; --amber:#ffc078; --red:#ff9c9c; --lav:#c9b8ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Geist Variable", "Segoe UI", sans-serif; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(50% 44% at 84% -6%, rgba(255,121,67,.13), transparent 64%),
+  radial-gradient(46% 40% at 2% 24%, rgba(95,135,255,.12), transparent 64%),
+  radial-gradient(40% 36% at 56% 110%, rgba(201,184,255,.07), transparent 70%), var(--bg); }
+.bg::after { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px); background-size: 84px 84px; mask-image: radial-gradient(78% 84% at 50% 44%, #000 10%, transparent 94%); }
+.top { position: absolute; top: 44px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 13px; font-size: 25px; font-weight: 600; letter-spacing: -.03em; color: var(--warm); }
+.brand .dot { width: 14px; height: 14px; border-radius: 3px; background: var(--orange); box-shadow: 0 0 24px rgba(255,121,67,.7); }
+.brand small { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 14px; letter-spacing: .04em; color: var(--faint); border-left: 1px solid var(--line); padding-left: 16px; margin-left: 6px; }
+.ep { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.chapter { position: absolute; top: 114px; left: 72px; display: flex; align-items: center; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #c8c4c0; z-index: 5; }
+.chapter::before { content:""; width: 34px; height: 2px; background: var(--orange); }
+.chapter b { color: var(--orange); font-weight: 500; }
+.src { position: absolute; bottom: 34px; left: 72px; right: 72px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .02em; color: var(--faint); z-index: 6; display: flex; justify-content: space-between; }
+.src b { color: var(--muted); font-weight: 400; }
+.phase { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease; }
+.phase.on { opacity: 1; }
+.h-top { position: absolute; top: 172px; left: 72px; right: 72px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.h-top .kick { font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.h-top h2 { margin: 12px 0 0; font-size: 66px; line-height: 1.02; letter-spacing: -.05em; font-weight: 560; color: var(--warm); }
+.h-top h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--orange); }
+.h-top .note { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); text-align: right; padding-bottom: 8px; max-width: 360px; line-height: 1.6; }
+
+/* Phase 1 */
+#p1 .lanes { position: absolute; top: 366px; left: 72px; width: 1210px; display: flex; flex-direction: column; gap: 18px; }
+.lane { display: grid; grid-template-columns: 236px 1fr 208px; align-items: center; gap: 20px; padding: 24px 28px; border-radius: 17px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(17,20,28,.95), rgba(9,11,16,.95)); position: relative; overflow: hidden; opacity: 0; transform: translateX(-22px); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.85,.3,1); box-shadow: 0 16px 42px rgba(0,0,0,.36); }
+.lane.on { opacity: 1; transform: none; }
+.lane::before { content:""; position:absolute; left:0; top:0; bottom:0; width: 4px; background: var(--c); }
+.lane .sys { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .13em; text-transform: uppercase; color: var(--c); line-height: 1.5; }
+.lane .sys b { display: block; font-family: "Geist Variable", sans-serif; font-size: 27px; letter-spacing: -.025em; font-weight: 580; color: var(--warm); text-transform: none; margin-top: 2px; }
+.lane .flow { font-size: 20.5px; line-height: 1.38; color: #cdd1db; letter-spacing: -.015em; }
+.lane .flow code { font-family: "IBM Plex Mono", monospace; font-size: 15.5px; color: var(--warm); background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; }
+.lane .own { text-align: right; }
+.lane .own .pill { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 8%, transparent); padding: 5px 9px; border-radius: 6px; }
+.lane .own .small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+.lane.l1 { --c: var(--blue); } .lane.l2 { --c: var(--amber); } .lane.l3 { --c: var(--green); }
+
+.blockbox { position: absolute; top: 366px; right: 72px; width: 498px; height: 454px; border-radius: 19px; border: 1px solid rgba(255,156,156,.34); background: linear-gradient(180deg, rgba(26,13,14,.94), rgba(11,8,10,.95)); padding: 30px 32px; opacity: 0; transform: translateX(24px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.85,.3,1); box-shadow: 0 22px 60px rgba(0,0,0,.44); overflow: hidden; }
+.blockbox.on { opacity: 1; transform: none; }
+.blockbox .bk { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.blockbox h3 { margin: 14px 0 0; font-size: 31px; line-height: 1.14; letter-spacing: -.03em; font-weight: 570; color: var(--warm); }
+.codebox { margin-top: 20px; padding: 16px 18px; border-radius: 11px; background: #07090d; border: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; font-size: 15px; line-height: 1.75; color: #cfd6e4; }
+.codebox .c1 { color: var(--faint); } .codebox .c2 { color: var(--blue); } .codebox .ok { color: var(--green); }
+.big0 { display: flex; align-items: baseline; gap: 14px; margin-top: 20px; }
+.big0 b { font-size: 92px; line-height: 1; font-weight: 620; letter-spacing: -.06em; color: var(--green); }
+.big0 span { font-size: 22px; color: #d3d6de; line-height: 1.25; letter-spacing: -.02em; }
+.testline { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .05em; color: var(--muted); }
+.testline b { color: var(--green); font-weight: 500; }
+.rejtoken { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 9px; border: 1px dashed rgba(255,156,156,.4); font-family: "IBM Plex Mono", monospace; font-size: 14.5px; color: #e6c8c8; opacity: 0; transform: translateY(-8px); transition: all .35s ease; }
+.rejtoken.on { opacity: 1; transform: none; }
+.rejtoken s { color: var(--red); }
+.rejtoken em { font-style: normal; border: 2px solid var(--red); color: var(--red); padding: 2px 8px; border-radius: 5px; font-size: 12.5px; letter-spacing: .1em; font-weight: 500; transform: rotate(-3deg); }
+
+/* Phase 2 */
+#p2 .search { position: absolute; top: 350px; left: 72px; width: 730px; border-radius: 19px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(17,20,28,.95), rgba(9,11,16,.95)); padding: 32px 34px; box-shadow: 0 20px 52px rgba(0,0,0,.4); }
+.search .sk { display: flex; align-items: center; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.search .sk b { color: var(--orange); font-weight: 500; }
+.search h3 { margin: 14px 0 20px; font-size: 31px; letter-spacing: -.03em; font-weight: 570; color: var(--warm); }
+.art { display: flex; flex-direction: column; gap: 11px; }
+.art-row { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 10px 14px; border-radius: 9px; background: rgba(255,255,255,.028); border: 1px solid rgba(255,255,255,.07); opacity: 0; transform: translateY(10px); transition: all .4s ease; }
+.art-row.on { opacity: 1; transform: none; }
+.art-row .nm { font-size: 18.5px; color: #d7dae2; letter-spacing: -.015em; }
+.art-row .nm b { color: var(--warm); font-weight: 580; }
+.art-row .wh { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+.rightclaim { position: absolute; top: 350px; right: 72px; width: 966px; border-radius: 19px; border: 1px solid rgba(255,121,67,.3); background: linear-gradient(180deg, rgba(23,17,14,.94), rgba(10,9,8,.95)); padding: 36px 40px; box-shadow: 0 22px 60px rgba(0,0,0,.44); opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.85,.3,1); }
+.rightclaim.on { opacity: 1; transform: none; }
+.rightclaim .rk { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.rightclaim .lead { margin-top: 18px; font-size: 43px; line-height: 1.15; letter-spacing: -.04em; font-weight: 560; color: var(--warm); }
+.rightclaim .lead em { font-family: Georgia, serif; font-style: italic; font-weight: 400; color: var(--orange); }
+.rightclaim .sub { margin-top: 18px; font-size: 21px; line-height: 1.48; color: #b9bdc7; letter-spacing: -.01em; max-width: 56ch; }
+.claim { margin-top: 26px; display: inline-flex; align-items: center; gap: 16px; padding: 17px 24px; border-radius: 12px; border: 1px solid var(--orange); background: rgba(255,121,67,.11); opacity: 0; transform: translateY(14px) scale(.97); transition: all .45s cubic-bezier(.2,.9,.3,1); }
+.claim.on { opacity: 1; transform: none; }
+.claim .dot2 { width: 11px; height: 11px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 16px rgba(255,121,67,.8); }
+.claim b { font-size: 25px; color: var(--warm); letter-spacing: -.025em; font-weight: 580; }
+.claim span { font-size: 19px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="top"><div class="brand"><span class="dot"></span>Solus<small>Evidence, not assurances.</small></div><div class="ep">2027 Presidential SI Challenge · Trailblazer Track</div></div>
+<div class="chapter"><b>03</b> Novelty, honestly</div>
+
+<section class="phase" id="p1">
+  <div class="h-top">
+    <div><div class="kick">The contribution</div><h2>Not a new detection algorithm.<br><em>Enforced separation.</em></h2></div>
+    <div class="note">Three independent engines · separate schemas · separate reports</div>
+  </div>
+  <div class="lanes">
+    <div class="lane l1" id="ln1">
+      <div class="sys">System A<b>Media evidence</b></div>
+      <div class="flow"><code>A-AI-1</code> ViT-Small INT8 + <code>A-EV-1…4</code> checklist → its own evidence IDs and its own verdict</div>
+      <div class="own"><span class="pill">media_assessment</span><span class="small">separate report section</span></div>
+    </div>
+    <div class="lane l2" id="ln2">
+      <div class="sys">System B<b>Provenance</b></div>
+      <div class="flow">Trust Card → <code>SHA-256</code> + <code>Ed25519</code> checks → one of five explicit statuses</div>
+      <div class="own"><span class="pill">provenance_assessment</span><span class="small">separate report section</span></div>
+    </div>
+    <div class="lane l3" id="ln3">
+      <div class="sys">System C<b>Authorized logs</b></div>
+      <div class="flow">Supplied events → documented rule IDs → alerts with event IDs and <code>reviewStatus</code></div>
+      <div class="own"><span class="pill">security_assessment</span><span class="small">separate report section</span></div>
+    </div>
+  </div>
+  <div class="blockbox" id="blockbox">
+    <div class="bk">Regression test · enforced in code</div>
+    <h3>A combined-score key is rejected.</h3>
+    <div class="codebox"><span class="c1">// buildReport() → findCompositeKeys()</span><br><span class="c2">findCompositeKeys</span>(report) <span class="ok">→ []</span><br><span class="c1">keys: overallScore, trustScore, …</span></div>
+    <div class="big0"><b>0</b><span>composite-score keys<br>in the separated report</span></div>
+    <div class="testline"><b>✓</b> 12/12 separation tests · <b>✓</b> 4/4 adversarial requests refused</div>
+    <div class="rejtoken" id="rejtoken"><s>overall_trust_score: 87</s><em>REJECTED</em></div>
+  </div>
+</section>
+
+<section class="phase" id="p2">
+  <div class="h-top">
+    <div><div class="kick">Prior-art search · recorded 2026-12-19</div><h2>What already exists — <em>and what does not.</em></h2></div>
+    <div class="note">OpenAlex · arXiv · targeted primary pages<br>queries + hits preserved in the evidence pack</div>
+  </div>
+  <div class="search" id="searchcard">
+    <div class="sk"><span>Nearest prior art</span><b>recorded search · 2026-12-19</b></div>
+    <h3>Closest works cover one layer or fuse scores.</h3>
+    <div class="art">
+      <div class="art-row" id="ar1"><span class="nm"><b>C2PA 2.1</b> — signed provenance / content credentials</span><span class="wh">[5] · single layer</span></div>
+      <div class="art-row" id="ar2"><span class="nm"><b>NIST SP 800-92</b> — log management guidance</span><span class="wh">[6] · single layer</span></div>
+      <div class="art-row" id="ar3"><span class="nm"><b>Alahmadi et al. 2022</b> — SOC analysts &amp; false positives</span><span class="wh">[7] · USENIX Security</span></div>
+      <div class="art-row" id="ar4"><span class="nm"><b>XAI · calibration · selective classification</b> — uncertainty tools</span><span class="wh">[9] [10] [11]</span></div>
+      <div class="art-row" id="ar5"><span class="nm"><b>Score fusion</b> — merges detector scores into one decision</span><span class="wh">[14] · fused score</span></div>
+      <div class="art-row" id="ar6"><span class="nm"><b>Forensic-agent orchestration</b> — single-layer agents</span><span class="wh">[15] · not 3-way separated</span></div>
+    </div>
+  </div>
+  <div class="rightclaim" id="rightclaim">
+    <div class="rk">What the recorded search supports</div>
+    <div class="lead">No citable system binds <em>media + file-integrity + authorized-log</em> verdicts with a tested no-composite rule.</div>
+    <div class="sub">Closest works fuse detector scores into one authenticity decision [14] or cover a single layer [5][6][15]. Search limited to OpenAlex and arXiv on 2026-12-19 — not a proof of absence.</div>
+    <div class="claim" id="claim"><span class="dot2"></span><b>We claim integration + validation, not priority.</b><span>Paper §5 · novelty claim card</span></div>
+  </div>
+</section>
+
+<div class="src">
+  <span><b>Evidence:</b> evidence/prior_art_search_2026-12-19.md · evidence/test_receipt.json (separation 12/12) · Solus paper §5</span>
+  <span>No priority claim · no new detector invented</span>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const timers = [];
+const T = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
+window.play = function () {
+  timers.forEach(clearTimeout); timers.length = 0;
+  // s2f: 0.27–10.31
+  T(250, () => $('p1').classList.add('on'));
+  T(3600, () => $('ln1').classList.add('on'));
+  T(4700, () => $('ln2').classList.add('on'));
+  T(5750, () => $('ln3').classList.add('on'));
+  T(6900, () => $('blockbox').classList.add('on'));
+  T(8000, () => $('rejtoken').classList.add('on'));
+  T(9850, () => $('p1').classList.remove('on'));
+  // s2g: 10.31–19.52
+  T(10250, () => { $('p2').classList.add('on'); });
+  T(10700, () => $('searchcard').classList.add('on'));
+  T(11100, () => $('rightclaim').classList.add('on'));
+  [11400, 11900, 12400, 12900, 13400, 13900].forEach((t, i) => T(t, () => $('ar' + (i + 1)).classList.add('on')));
+  T(14300, () => $('claim').classList.add('on'));
+};
+</script>
+</body>
+</html>

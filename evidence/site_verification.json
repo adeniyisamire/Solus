@@ -1,7 +1,7 @@
 {
   "schema": "solus.site_verification/1",
-  "ranAt": "2026-12-22T19:16:10.566Z",
-  "baseUrl": "http://127.0.0.1:8080/",
+  "ranAt": "2026-12-23T01:03:16.997Z",
+  "baseUrl": "http://127.0.0.1:18080/",
   "browser": "Chrome/159.0.8154.108",
   "viewport": {
     "desktop": "1440x1000",
@@ -12,19 +12,34 @@
     "os": "win32 10.0.26300"
   },
   "summary": {
-    "passed": 50,
-    "total": 50,
+    "passed": 80,
+    "total": 80,
     "allPassed": true
   },
   "desktopConsoleErrors": 0,
   "mobileConsoleErrors": 0,
-  "systemASectionText": "SYSTEM A · MEDIA\nHeld-out media benchmark: strong separation on one small set ACTUAL — EXTERNAL DATASET\n\nExternal public dataset ts0pwo/20K_real_and_deepfake_images (revision 4939e63b), n=80: 40 fake/deepfake faces vs 40 real faces (0 errors). The real analyzeImageFile() pipeline ran unchanged in headless Chrome: image decode, on-device ViT-Small INT8 ONNX inference through ONNX Runtime Web (WebAssembly, single-thread), then the separate signal checklist. Model load 476 ms + warm-up 1331 ms; measured 12/22/2026, 11:06:15 AM.\n\nAUROC · RANKING\n1.00\n95% CI 1.00–1.00 · ranking only\nAUPRC · RANKING\n1.00\n95% CI 1.00–1.00 · base rate 0.50\nRECALL · FIXED RULE\n1.00\n40 of 40 fake images detected · FN 0\nSPECIFICITY · FIXED RULE\n1.00\n0 of 40 real images flagged · FP 0 · abstained 0.0%\nAT THE FIXED RULE (POSITIVE = DETECTED)\tVALUE\nAI cutoffs (fixed in code before this run)\tdetected ≥ 0.65 · clear ≤ 0.35\nTrue positives / false positives\t40 / 0\nFalse negatives / true negatives\t0 / 40\nRecall (sensitivity)\t1.00\nPrecision\t1.00\nSpecificity / FPR / FNR\t1.00 / 0.00 / 0.00\nAbstention overall (coverage)\t0.0% (100.0% decided; selective risk 0.0%)\nTHREE OUTCOMES BY TRUE CLASS\tDETECTED\tNO DETECTION\tCANNOT D",
+  "tables": {
+    "total": 9,
+    "missingCaption": 0
+  },
+  "publicBetaFlows": {
+    "apiAvailable": true,
+    "feedbackSubmitted": true,
+    "adminCredentialsProvided": true
+  },
+  "systemASectionText": "SYSTEM A · MEDIA\nHeld-out media benchmark: strong separation on one small set ACTUAL — EXTERNAL DATASET\n\nExternal public dataset ts0pwo/20K_real_and_deepfake_images (revision 4939e63b), n=80: 40 fake/deepfake faces vs 40 real faces (0 errors). The real analyzeImageFile() pipeline ran unchanged in headless Chrome: image decode, on-device ViT-Small INT8 ONNX inference through ONNX Runtime Web (WebAssembly, single-thread), then the separate signal checklist. Model load 1378 ms + warm-up 3886 ms; measured 12/22/2026, 11:46:52 AM.\n\nAUROC · RANKING\n1.00\n95% CI 1.00–1.00 · ranking only\nAUPRC · RANKING\n1.00\n95% CI 1.00–1.00 · base rate 0.50\nRECALL · FIXED RULE\n1.00\n40 of 40 fake images detected · FN 0\nSPECIFICITY · FIXED RULE\n1.00\n0 of 40 real images flagged · FP 0 · abstained 0.0%\nSystem A fixed-rule classification results at the pre-set thresholds\nAT THE FIXED RULE (POSITIVE = DETECTED)\tVALUE\nAI cutoffs (fixed in code before this run)\tdetected ≥ 0.65 · clear ≤ 0.35\nTrue positives / false positives\t40 / 0\nFalse negatives / true negatives\t0 / 40\nRecall (sensitivity)\t1.00\nPrecision\t1.00\nSpecificity / FPR / FNR\t1.00 / 0.00 / 0.00\nAbstention overall (coverage)\t0.0% (100.0% decided; selective ",
   "mobile": [
     {
       "route": "home",
       "overflow": 0,
       "width": 390,
       "h1Size": "49.6px"
+    },
+    {
+      "route": "dashboard",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": null
     },
     {
       "route": "console",
@@ -43,13 +58,25 @@
       "overflow": 0,
       "width": 390,
       "h1Size": null
+    },
+    {
+      "route": "feedback",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": null
+    },
+    {
+      "route": "admin",
+      "overflow": 0,
+      "width": 390,
+      "h1Size": null
     }
   ],
   "checks": [
     {
       "name": "desktop route #/home renders",
       "pass": true,
-      "detail": "Solus — Evidence, not assurances."
+      "detail": "Solus — Digital Trust. Cybersecurity. Intelligence."
     },
     {
       "name": "desktop #/home has no horizontal overflow",
@@ -59,12 +86,12 @@
     {
       "name": "home: offline canvas lattice renders on-device (non-blank pixels)",
       "pass": true,
-      "detail": "canvas 626x367px, 564 sampled lit pixels, button \"Pause motion\""
+      "detail": "canvas 626x367px, 567 sampled lit pixels, button \"Pause motion\""
     },
     {
       "name": "home: lattice animates while running",
       "pass": true,
-      "detail": "frame hash 3121670260 -> 4232959018 over 480 ms"
+      "detail": "frame hash 1025743365 -> 1617250931 over 480 ms"
     },
     {
       "name": "home: Pause motion control stops the animation",
@@ -80,6 +107,56 @@
       "name": "home: SI (Super Intelligence) framing, guidebook citation, and AI-assistance disclosure shown",
       "pass": true,
       "detail": "{\"si\":true,\"noOracle\":true,\"ai\":true,\"cite\":true}"
+    },
+    {
+      "name": "home: exact SOLUS / Digital Trust. Cybersecurity. Intelligence. lockup in hero and footer",
+      "pass": true,
+      "detail": "SOLUS / Digital Trust. Cybersecurity. Intelligence."
+    },
+    {
+      "name": "home: PUBLIC BETA disclaimer states BUILT, NOT VALIDATED and the no-sensitive-data notice",
+      "pass": true,
+      "detail": "PUBLIC BETA Public beta: prototype for evaluation. System A is BUILT, NOT VALIDATED. Do not submit sensitive files, logs, or personal data. Results ar"
+    },
+    {
+      "name": "footer: links to Dashboard, Feedback, and Admin are present",
+      "pass": true,
+      "detail": "12 footer links"
+    },
+    {
+      "name": "footer: closing four lines are preserved verbatim",
+      "pass": true,
+      "detail": "Turn on airplane mode. Watch it still work. | It will be wrong sometimes, and it will say so. | Trust should be accessible. Our core detection tools are free to use. | So"
+    },
+    {
+      "name": "desktop route #/dashboard renders",
+      "pass": true,
+      "detail": "Local dashboard · Solus"
+    },
+    {
+      "name": "desktop #/dashboard has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop #/dashboard highlights its nav item",
+      "pass": true,
+      "detail": "#/dashboard"
+    },
+    {
+      "name": "dashboard: Systems A, B, C are three separate cards, each null before analysis",
+      "pass": true,
+      "detail": "A:null, B:null, C:null"
+    },
+    {
+      "name": "dashboard: System D starts null and no combined trust score is displayed",
+      "pass": true,
+      "detail": "D:null"
+    },
+    {
+      "name": "dashboard: explicit offline AI pack card and feedback link are present",
+      "pass": true,
+      "detail": "Save AI pack for offline use"
     },
     {
       "name": "desktop route #/how renders",
@@ -192,9 +269,94 @@
       "detail": "scrollWidth - clientWidth = 0px"
     },
     {
+      "name": "desktop route #/feedback renders",
+      "pass": true,
+      "detail": "Feedback · Solus"
+    },
+    {
+      "name": "desktop #/feedback has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "desktop route #/admin renders",
+      "pass": true,
+      "detail": "Admin · Solus"
+    },
+    {
+      "name": "desktop #/admin has no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
       "name": "self-hosted Geist font is applied to the hero heading",
       "pass": true,
       "detail": "\"Geist Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+    },
+    {
+      "name": "all tables rendered across desktop routes include a caption",
+      "pass": true,
+      "detail": "9 tables across routes, 0 missing a caption"
+    },
+    {
+      "name": "route change moves focus to #app and announces the new page in a polite live region",
+      "pass": true,
+      "detail": "{\"activeId\":\"app\",\"liveText\":\"How it works · Solus loaded\",\"role\":\"status\",\"ariaLive\":\"polite\",\"atomic\":\"true\",\"mainTab\":\"-1\"}"
+    },
+    {
+      "name": "feedback: text-only form has typed fields, consent checkbox, hidden honeypot, and no file input",
+      "pass": true,
+      "detail": "{\"fields\":true,\"honeypot\":true,\"textareaMax\":\"4000\",\"titleMax\":\"120\",\"noAttach\":true}"
+    },
+    {
+      "name": "feedback: empty submit is rejected client-side and focuses the invalid title field",
+      "pass": true,
+      "detail": "Add a short title (at least 3 characters). / focus #fb-title"
+    },
+    {
+      "name": "feedback: valid text report returns a SOL reference, focuses the success card, and announces it",
+      "pass": true,
+      "detail": "SOL-20261223-9EC386; focused=true; live=\"Report stored. Reference SOL-20261223-9EC386.\""
+    },
+    {
+      "name": "admin: signed-out visitor sees only the sign-in form (no reports, no audit log)",
+      "pass": true,
+      "detail": "{\"hasLogin\":true,\"reportsVisible\":0,\"auditVisible\":false,\"pwType\":\"password\",\"autocomplete\":\"current-password\",\"noDefault\":true}"
+    },
+    {
+      "name": "admin: valid credentials open the feedback inbox",
+      "pass": true,
+      "detail": "signed in; inbox rendered"
+    },
+    {
+      "name": "admin: submitted report appears in the inbox with its SOL reference",
+      "pass": true,
+      "detail": "SOL-20261223-9EC386; 1 report(s) listed"
+    },
+    {
+      "name": "admin: stored HTML/script payload renders as literal escaped text and never executes",
+      "pass": true,
+      "detail": "{\"xssExecuted\":false,\"injectedImg\":false,\"literalTitle\":true,\"literalDetails\":true,\"scriptTags\":0}"
+    },
+    {
+      "name": "admin: status and internal note update persists with a confirmation notice",
+      "pass": true,
+      "detail": "Saved SOL-20261223-9EC386 as Triaged."
+    },
+    {
+      "name": "admin: audit log toggle shows login and update entries in a captioned table",
+      "pass": true,
+      "detail": "Latest admin audit log entries; expanded=true"
+    },
+    {
+      "name": "admin: deleting a report removes it from the inbox and records the deletion",
+      "pass": true,
+      "detail": "Deleted SOL-20261223-9EC386"
+    },
+    {
+      "name": "admin: sign out ends the session and returns to the sign-in form",
+      "pass": true,
+      "detail": "login form restored"
     },
     {
       "name": "self-hosted fonts reported loaded by the browser",
@@ -244,12 +406,12 @@
     {
       "name": "Console: demo real portrait runs real on-device AI → clear (prob ≤ 0.35)",
       "pass": true,
-      "detail": "{\"verdict\":\"No manipulation detected by the available checks.\",\"cls\":\"clear\",\"probText\":\"0.000042 (0.004%)\",\"prob\":0.000042,\"timing\":\"825.4 ms inference · 5.9 ms preprocess · model load 456 ms\",\"runtime\":\"ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)\",\"model\":\"CommunityForensics DeepfakeDet ViT-Small (INT8)\",\"checklist\":\"cannot\",\"checklistScore\":\"0.478\",\"noAverage\":true,\"done\":true}"
+      "detail": "{\"verdict\":\"No manipulation detected by the available checks.\",\"cls\":\"clear\",\"probText\":\"0.000042 (0.0042%)\",\"prob\":0.000042,\"timing\":\"971.3 ms inference · 8.0 ms preprocess · model load 652 ms\",\"runtime\":\"ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)\",\"model\":\"CommunityForensics DeepfakeDet ViT-Small (INT8)\",\"checklist\":\"cannot\",\"checklistScore\":\"0.478\",\"noAverage\":true,\"done\":true}"
     },
     {
       "name": "Console: demo synthetic face runs real on-device AI → detected (prob ≥ 0.65)",
       "pass": true,
-      "detail": "{\"verdict\":\"Evidence of manipulation detected.\",\"cls\":\"detected\",\"probText\":\"0.999998 (100.000%)\",\"prob\":0.999998,\"timing\":\"729.5 ms inference · 4.5 ms preprocess · model load 456 ms\",\"runtime\":\"ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)\",\"model\":\"CommunityForensics DeepfakeDet ViT-Small (INT8)\",\"checklist\":\"clear\",\"checklistScore\":\"0.106\",\"noAverage\":true,\"done\":true}"
+      "detail": "{\"verdict\":\"Evidence of manipulation detected.\",\"cls\":\"detected\",\"probText\":\"0.999998 (99.9998%)\",\"prob\":0.999998,\"timing\":\"850.5 ms inference · 5.2 ms preprocess · model load 652 ms\",\"runtime\":\"ONNX Runtime Web 1.31.1 (WebAssembly CPU, single-thread)\",\"model\":\"CommunityForensics DeepfakeDet ViT-Small (INT8)\",\"checklist\":\"clear\",\"checklistScore\":\"0.106\",\"noAverage\":true,\"done\":true}"
     },
     {
       "name": "Console: AI probability and signal checklist are shown separately, never averaged",
@@ -277,6 +439,11 @@
       "detail": "350x300px, right edge 370px"
     },
     {
+      "name": "mobile (390px) #/dashboard: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
       "name": "mobile (390px) #/console: no horizontal overflow",
       "pass": true,
       "detail": "scrollWidth - clientWidth = 0px"
@@ -288,6 +455,16 @@
     },
     {
       "name": "mobile (390px) #/download: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "mobile (390px) #/feedback: no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth - clientWidth = 0px"
+    },
+    {
+      "name": "mobile (390px) #/admin: no horizontal overflow",
       "pass": true,
       "detail": "scrollWidth - clientWidth = 0px"
     },

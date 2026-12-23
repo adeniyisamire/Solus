@@ -1,0 +1,216 @@
+{
+  "checkedAt": "2026-12-23T00:52:55Z",
+  "site": "https://adeniyisamire.github.io/Solus",
+  "pages": {
+    "/": {
+      "status": 200,
+      "bytes": 4569,
+      "sha256": "2d7fdbe4958854e9f576005e0bbe61573cb2c361b17b7c2cdb3a4f6c705f929f",
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/",
+      "title": "Solus — Evidence, not assurances.",
+      "hasHsts": true,
+      "hasMetaCsp": true,
+      "headerNames": [
+        "Accept-Ranges",
+        "Access-Control-Allow-Origin",
+        "Age",
+        "Cache-Control",
+        "Connection",
+        "Content-Length",
+        "Content-Type",
+        "Date",
+        "ETag",
+        "Last-Modified",
+        "Server",
+        "Strict-Transport-Security",
+        "Vary",
+        "Via",
+        "X-Cache",
+        "X-Cache-Hits",
+        "X-Fastly-Request-ID",
+        "X-GitHub-Request-Id",
+        "X-Served-By",
+        "X-Timer",
+        "expires",
+        "x-github-edge-region",
+        "x-proxy-cache"
+      ]
+    },
+    "/submission/Solus_2027_Trailblazer_Skyline.pdf": {
+      "status": 200,
+      "bytes": 448142,
+      "sha256": "3c6876ff684e7e9cc4127975fdc808dffe2597ebcef57aad42b5bc663d97e6a5",
+      "contentType": "application/pdf",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/submission/Solus_2027_Trailblazer_Skyline.pdf"
+    },
+    "/submission/solus_submission.html": {
+      "status": 200,
+      "bytes": 68390,
+      "sha256": "8a5b52885f6305ebcb03d721ec0a2b35112be802b4172c6115e5fad74054d828",
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/submission/solus_submission.html"
+    },
+    "/tests/run_tests.mjs": {
+      "status": 200,
+      "bytes": 26232,
+      "sha256": "ca6bf6b4bbc0311057cfa2344b15b2d3793304b1f47114e37d8f589ec89c3462",
+      "contentType": "text/javascript; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/tests/run_tests.mjs"
+    },
+    "/trial/Solus_Trial_Facilitator_Packet.pdf": {
+      "status": 200,
+      "bytes": 940985,
+      "sha256": "4718b0d3bf491d61c6a99e478c64dd14dba45f44e88d8b7fb5a4f02a5abffbf7",
+      "contentType": "application/pdf",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/trial/Solus_Trial_Facilitator_Packet.pdf"
+    },
+    "/evidence/receipts.md": {
+      "status": 200,
+      "bytes": 31952,
+      "sha256": "12049bc1ce628bfb4bbd801a03ada15fd947cd5e219cb1dbb325f9024eade816",
+      "contentType": "text/markdown; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/evidence/receipts.md"
+    },
+    "/evidence/team_identity_and_registration.md": {
+      "status": 200,
+      "bytes": 4407,
+      "sha256": "cb988a6e2548793a5a06dd7c8bf7871fb1ae7b0d33e72ab304b7c78f5df5aed5",
+      "contentType": "text/markdown; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/evidence/team_identity_and_registration.md"
+    },
+    "/submission/build_receipt.json": {
+      "status": 200,
+      "bytes": 10227,
+      "sha256": "1ff64ad344d692e95143ec1eca514547d64176969313036e72168a89c6f02d48",
+      "contentType": "application/json; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/submission/build_receipt.json"
+    },
+    "/benchmark_media/manifest.json": {
+      "status": 200,
+      "bytes": 47177,
+      "sha256": "d62aa7e883736ff17c74c99dac9bf5e875ef256c9f9378161cf2ae8c4dd7122f",
+      "contentType": "application/json; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/benchmark_media/manifest.json"
+    },
+    "/data/logs_train.jsonl": {
+      "status": 200,
+      "bytes": 124230,
+      "sha256": "4b80af3c8afffdf7de4f9677bb53eab75a9684c70232f51cf953ebcf0a89c5e6",
+      "contentType": "application/octet-stream",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/data/logs_train.jsonl"
+    },
+    "/README.md": {
+      "status": 200,
+      "bytes": 23662,
+      "sha256": "c7349bbedd8b004caa5a3f6d56142d200a903cc7bceb2df816d15de1950a4d6a",
+      "contentType": "text/markdown; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/README.md"
+    },
+    "/docs/screenshots/benchmarks.png": {
+      "status": 200,
+      "bytes": 417599,
+      "sha256": "471e06bbd42e39ab2acf605b5af872c5cca70b0babf28dbd3317d9a6cdc90dfb",
+      "contentType": "image/png",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/docs/screenshots/benchmarks.png"
+    },
+    "/package.json": {
+      "status": 200,
+      "bytes": 288,
+      "sha256": "92aa588eb38595a25ecc5889ab7d4bd62cd0e94d241af21296f915ebb25d98da",
+      "contentType": "application/json; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/package.json"
+    },
+    "/evidence/claim_evidence_ledger.md": {
+      "status": 200,
+      "bytes": 15978,
+      "sha256": "e880f866e73bb4f207dfef142630ddc0896c47c407fd48b6fe8327eca47349e5",
+      "contentType": "text/markdown; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/evidence/claim_evidence_ledger.md"
+    },
+    "/tools/analyze_trial.py": {
+      "status": 200,
+      "bytes": 39262,
+      "sha256": "c715f00bfd530934e8f917495936381e3cd7053138f8cdb767455e3fe8148bf5",
+      "contentType": "application/octet-stream",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/tools/analyze_trial.py"
+    },
+    "/tests/fixtures/sample_gradient.png": {
+      "status": 200,
+      "bytes": 755877,
+      "sha256": "b7e0834abc34dc66bd48ed9dab85f16fed6fa96736cb5ce15593afc9ed94aa89",
+      "contentType": "image/png",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/tests/fixtures/sample_gradient.png"
+    },
+    "/robots.txt": {
+      "status": 404,
+      "bytes": 9379,
+      "sha256": null,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/robots.txt"
+    },
+    "/server.mjs": {
+      "status": 404,
+      "bytes": 9379,
+      "sha256": null,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/server.mjs"
+    },
+    "/sw.js": {
+      "status": 200,
+      "bytes": 3167,
+      "sha256": "5b3fbf081cdd0b4ba03241c918a53e96b6eb5b49651ff1f3c00e38ae9c7a8072",
+      "contentType": "application/javascript; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/sw.js",
+      "swCache": "solus-offline-v3"
+    },
+    "/manifest.webmanifest": {
+      "status": 200,
+      "bytes": 1408,
+      "sha256": "51eb1fb861b5e4d6c3d393675905b4c2efa4f6b4f577f728c4b5a8f271952ecc",
+      "contentType": "application/manifest+json; charset=utf-8",
+      "finalUrl": "https://adeniyisamire.github.io/Solus/manifest.webmanifest"
+    }
+  },
+  "repo": {
+    "status": 200,
+    "full_name": "adeniyisamire/Solus",
+    "private": false,
+    "default_branch": "main",
+    "pushed_at": "2026-12-22T19:26:36Z",
+    "updated_at": "2026-12-22T19:26:42Z",
+    "html_url": "https://github.com/adeniyisamire/Solus",
+    "visibility": "public"
+  },
+  "runs": {
+    "status": 200,
+    "total_count": 1,
+    "runs": [
+      {
+        "id": 51148864508,
+        "name": "Deploy Solus to GitHub Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-22T19:26:42Z",
+        "updated_at": "2026-12-22T19:33:41Z",
+        "head_sha": "b12c97baaf50aee8683658e4e8b575754d99cb43",
+        "event": "push",
+        "html_url": "https://github.com/adeniyisamire/Solus/actions/runs/51148864508"
+      }
+    ]
+  },
+  "branches": {
+    "status": 200,
+    "name": "main",
+    "sha": "b12c97baaf50aee8683658e4e8b575754d99cb43",
+    "protected": false
+  },
+  "protection": {
+    "status": 401,
+    "message": "Requires authentication"
+  },
+  "actionsPermissions": {
+    "status": 401,
+    "message": "Requires authentication"
+  }
+}

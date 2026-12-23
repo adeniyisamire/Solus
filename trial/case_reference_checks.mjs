@@ -6,7 +6,8 @@
  *   - C1/C2/C3/C5: scoreFeatures() thresholds and verdict labels (media.js)
  *   - C4: Ed25519 Trust Card status label and limits (trustcard.js, crypto.js)
  *   - C6: R2 alert fields from the supplied-log fixture (logs.js, parse/analyze)
- *   - benchmark figures quoted in the cards match evidence/media_benchmark.json
+ *   - benchmark figures quoted in the cards match the archived pre-AI baseline
+ *     evidence/media_benchmark_heuristic_v1.json (this trial kit predates the AI model)
  *   - answer-key structure: one correct diagnostic and one correct action per case
  *
  * Run: node trial/case_reference_checks.mjs --write
@@ -34,7 +35,7 @@ const { scoreFeatures, VERDICT } = await import('../assets/js/media.js');
 const { parseLogs, analyzeLogs, RULES } = await import('../assets/js/logs.js');
 const { generateSigningKey, canonicalize } = await import('../assets/js/crypto.js');
 const { createTrustCard, verifyTrustCard, STATUS } = await import('../assets/js/trustcard.js');
-const benchmark = JSON.parse(load('evidence/media_benchmark.json'));
+const benchmark = JSON.parse(load('evidence/media_benchmark_heuristic_v1.json'));
 
 /* ---- answer-key structure ---- */
 const ids = CASES.map((c) => c.id).join(',');

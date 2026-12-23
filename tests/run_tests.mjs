@@ -3,7 +3,7 @@
  * System A scoring logic (pure part), and the no-composite separation rule.
  * Writes evidence/test_receipt.json and evidence/adversarial_results.json.
  */
-import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
@@ -23,6 +23,7 @@ import {
   AI_THRESHOLD_DETECTED, AI_THRESHOLD_CLEAR, AI_MIN_SIDE,
 } from '../assets/js/media.js';
 import { buildReport, reportToMarkdown, findCompositeKeys } from '../assets/js/report.js';
+import { LIMITS, MIB, REPORT_TYPES, formatLimit, preflightFile, validateReportDraft } from '../assets/js/validation.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -296,6 +297,102 @@ check('report never claims a confirmed attack', !/\bis a confirmed attack\b/i.te
 check('media report keeps AI evidence separate from heuristic checklist', report.media_assessment.ai?.probability === 0.05 && report.media_assessment.ai?.classification === 'clear' && report.media_assessment.heuristic?.verdict === 'clear' && report.media_assessment.score === 0.05);
 check('media export names both AI evidence and separate checklist', md.includes('AI evidence (A-AI-1)') && md.includes('Checklist verdict (separate)') && md.includes('never averaged with AI'));
 check('report JSON has no merged AI+heuristic field', !JSON.stringify(report).match(/combined(Score|Trust|Risk)|trustScore|overallScore/i));
+
+/* ============================ PUBLIC-BETA VALIDATION ============================ */
+group('Validation — file preflight + report draft');
+const u8 = (...arr) => new Uint8Array(arr);
+const mkFile = (content, name, type = '') => new File([typeof content === 'string' ? new TextEncoder().encode(content) : content], name, { type });
+const fakeLarge = (name, type, size) => ({ name, type, size, slice() { throw new Error('oversized file should be rejected before reading'); } });
+const jpegBytes = u8(0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01);
+const pngBytes = u8(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d);
+const webpBytes = new TextEncoder().encode('RIFF\x24\x00\x00\x00WEBPVP8 ');
+const mp4Bytes = u8(0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0x00, 0x00, 0x02, 0x00);
+const movBytes = u8(0x00, 0x00, 0x00, 0x14, 0x66, 0x74, 0x79, 0x70, 0x71, 0x74, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00);
+const webmBytes = u8(0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x86, 0x81, 0x01, 0x42, 0xf7, 0x81, 0x01);
+
+check('formatLimit renders MB, KB, and bytes', formatLimit(20 * MIB) === '20 MB' && formatLimit(256 * 1024) === '256 KB' && formatLimit(512) === '512 B');
+check('preflight rejects missing file', (await preflightFile(null, 'media')).ok === false);
+check('media preflight accepts JPEG with matching magic bytes', (await preflightFile(mkFile(jpegBytes, 'a.jpg', 'image/jpeg'), 'media')).ok);
+check('media preflight accepts PNG with matching magic bytes', (await preflightFile(mkFile(pngBytes, 'a.png', 'image/png'), 'media')).ok);
+check('media preflight accepts WebP with matching magic bytes', (await preflightFile(mkFile(webpBytes, 'a.webp', 'image/webp'), 'media')).ok);
+check('media preflight rejects a JPEG name with non-JPEG bytes', !(await preflightFile(mkFile('not an image at all', 'a.jpg', 'image/jpeg'), 'media')).ok);
+check('media preflight accepts MP4, MOV, and WebM containers', (await preflightFile(mkFile(mp4Bytes, 'a.mp4', 'video/mp4'), 'media')).ok && (await preflightFile(mkFile(movBytes, 'a.mov', 'video/quicktime'), 'media')).ok && (await preflightFile(mkFile(webmBytes, 'a.webm', 'video/webm'), 'media')).ok);
+check('media preflight rejects video bytes mislabeled as MP4', !(await preflightFile(mkFile('not a video', 'a.mp4', 'video/mp4'), 'media')).ok);
+check('media preflight rejects unsupported media types', !(await preflightFile(mkFile('GIF89a', 'a.gif', 'image/gif'), 'media')).ok);
+check('media preflight rejects an image over the 20 MB cap before reading it', !(await preflightFile(fakeLarge('big.jpg', 'image/jpeg', LIMITS.imageBytes + 1), 'media')).ok);
+check('media preflight rejects a video over the 100 MB cap before reading it', !(await preflightFile(fakeLarge('big.mp4', 'video/mp4', LIMITS.videoBytes + 1), 'media')).ok);
+check('log preflight accepts JSONL, CSV, and text logs', (await preflightFile(mkFile('{"event_id":"E1"}\n', 'events.jsonl'), 'log')).ok && (await preflightFile(mkFile('event_id,timestamp\nE1,2026-01-01T00:00:00Z\n', 'events.csv', 'text/csv'), 'log')).ok && (await preflightFile(mkFile('line one\nline two\n', 'events.txt', 'text/plain'), 'log')).ok);
+check('log preflight rejects binary, empty, oversized, and unsupported files', !(await preflightFile(mkFile(u8(0x41, 0x00, 0x42), 'events.txt', 'text/plain'), 'log')).ok && !(await preflightFile(mkFile('', 'events.txt', 'text/plain'), 'log')).ok && !(await preflightFile(fakeLarge('big.log', 'text/plain', LIMITS.logFileBytes + 1), 'log')).ok && !(await preflightFile(mkFile('MZ', 'payload.exe', 'application/x-msdownload'), 'log')).ok);
+check('trust card preflight accepts JSON text and rejects non-JSON, NUL bytes, and oversized files', (await preflightFile(mkFile('{"schema":"solus.trustcard/1"}', 'card.json', 'application/json'), 'trustcard')).ok && !(await preflightFile(mkFile('{}', 'card.json', 'image/png'), 'trustcard')).ok && !(await preflightFile(mkFile(u8(0x7b, 0x00, 0x7d), 'card.json', 'application/json'), 'trustcard')).ok && !(await preflightFile(fakeLarge('big.json', 'application/json', LIMITS.trustCardBytes + 1), 'trustcard')).ok);
+check('sign preflight accepts a small arbitrary file and rejects over 100 MB', (await preflightFile(mkFile('hello', 'note.txt', 'text/plain'), 'sign')).ok && !(await preflightFile(fakeLarge('big.bin', 'application/octet-stream', LIMITS.signFileBytes + 1), 'sign')).ok);
+check('verify-media preflight accepts a file and rejects over 100 MB', (await preflightFile(mkFile('hello', 'note.txt', 'text/plain'), 'verify-media')).ok && !(await preflightFile(fakeLarge('big.bin', 'application/octet-stream', LIMITS.verifyMediaBytes + 1), 'verify-media')).ok);
+check('unknown preflight kind is rejected', !(await preflightFile(mkFile('x', 'x.txt', 'text/plain'), 'other')).ok);
+
+const validDraft = { type: 'bug', title: 'Short title', details: 'Enough detail to describe the issue clearly.', system: 'not_applicable', outcome: '', contact: '', consent: true };
+check('feedback draft validator accepts a valid report', validateReportDraft(validDraft).ok === true);
+check('feedback draft validator requires explicit consent', validateReportDraft({ ...validDraft, consent: false }).field === 'consent' && validateReportDraft({ ...validDraft, consent: 'true' }).ok === false);
+check('feedback draft validator enforces title limits', validateReportDraft({ ...validDraft, title: 'ab' }).field === 'title' && validateReportDraft({ ...validDraft, title: 'x'.repeat(LIMITS.reportTitle + 1) }).field === 'title');
+check('feedback draft validator enforces details limits', validateReportDraft({ ...validDraft, details: 'short' }).field === 'details' && validateReportDraft({ ...validDraft, details: 'x'.repeat(LIMITS.reportDetails + 1) }).field === 'details');
+check('feedback draft validator enforces outcome and contact limits', validateReportDraft({ ...validDraft, outcome: 'x'.repeat(LIMITS.reportOutcome + 1) }).field === 'outcome' && validateReportDraft({ ...validDraft, contact: 'x'.repeat(LIMITS.reportContact + 1) }).field === 'contact');
+check('feedback draft validator rejects unknown type and system', !validateReportDraft({ ...validDraft, type: 'other' }).ok && !validateReportDraft({ ...validDraft, system: 'Z' }).ok);
+check('result reports require a system and an observed outcome', validateReportDraft({ ...validDraft, type: 'result' }).field === 'outcome' && validateReportDraft({ ...validDraft, type: 'result', system: 'A', outcome: 'Clear on demo portrait' }).ok === true);
+check('REPORT_TYPES exposes exactly bug, feature, result, general', REPORT_TYPES.map((t) => t.value).join(',') === 'bug,feature,result,general');
+
+/* ============================ BETA PAGES + CONFIG ============================ */
+group('Public beta — pages, service worker, headers, staging');
+const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
+const appSrc = readFileSync(join(root, 'assets', 'js', 'app.js'), 'utf8');
+const swSrc = readFileSync(join(root, 'sw.js'), 'utf8');
+const headersSrc = readFileSync(join(root, '_headers'), 'utf8');
+const netlifySrc = readFileSync(join(root, 'netlify.toml'), 'utf8');
+const vercelSrc = readFileSync(join(root, 'vercel.json'), 'utf8');
+const serverSrc = readFileSync(join(root, 'server.mjs'), 'utf8');
+const workflowSrc = readFileSync(join(root, '.github', 'workflows', 'pages.yml'), 'utf8');
+const gitignoreSrc = readFileSync(join(root, '.gitignore'), 'utf8');
+const robotsSrc = readFileSync(join(root, 'robots.txt'), 'utf8');
+const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+
+const LOCKUP = 'SOLUS / Digital Trust. Cybersecurity. Intelligence.';
+check('exact brand lockup appears in index.html and on the landing hero', indexHtml.includes(LOCKUP) && appSrc.includes(LOCKUP) && /class="brand-lockup"[^>]*>SOLUS \/ Digital Trust\. Cybersecurity\. Intelligence\.</.test(appSrc));
+check('landing includes a public-beta disclaimer with BUILT, NOT VALIDATED and no-sensitive-data notice', /PUBLIC BETA/.test(appSrc) && appSrc.includes('Public beta: prototype for evaluation.') && /System A is BUILT, NOT VALIDATED/.test(appSrc) && /Do not submit sensitive files, logs, or personal data/.test(appSrc) && indexHtml.includes('aria-live="polite"'));
+check('landing preserves honest evidence copy and the hero heading', ['Evidence,', 'No combined trust', 'Super Intelligence', 'AI coding agent', 'narrow AI system'].every((s) => appSrc.includes(s)));
+check('beta routes dashboard, feedback, and admin are registered', ['dashboard', 'feedback', 'admin'].every((r) => new RegExp(`\\b${r}:\\s*\\{\\s*title:`).test(appSrc)));
+check('local dashboard shows Systems A, B, C separately with explicit NULL missing state', /viewDashboard\(/.test(appSrc) && /data-dashboard/.test(appSrc) && ['A', 'B', 'C'].every((s) => appSrc.includes(`data-system="${s}"`)) && appSrc.includes("'NULL'") && /No data for this system/.test(appSrc));
+check('feedback form calls the same-origin API only on submit and requires explicit consent fields', appSrc.includes("fetch('api/reports'") && appSrc.includes("credentials: 'same-origin'") && appSrc.includes('name="consent"') && appSrc.includes('website') && appSrc.includes('maxlength="${LIMITS.reportTitle}"'));
+check('admin UI uses CSRF header for PATCH/DELETE/logout and never stores credentials', appSrc.includes("'X-CSRF-Token'") && /method: 'PATCH'/.test(appSrc) && /method: 'DELETE'/.test(appSrc) && appSrc.includes("fetch('api/admin/login'") && !/localStorage[^\n]*password/i.test(appSrc));
+check('client preflight guards file inputs and analysis actions', (appSrc.match(/preflightFile\(/g) || []).length >= 8, `${(appSrc.match(/preflightFile\(/g) || []).length} calls`);
+check('every table rendered by the app has a caption', (() => { const tables = appSrc.match(/<table[^>]*>[\s\S]{0,200}/g) || []; return tables.length >= 17 && tables.every((t) => t.includes('<caption')); })(), `${(appSrc.match(/<table/g) || []).length} tables`);
+check('route changes move focus and announce through a live region', indexHtml.includes('id="live"') && appSrc.includes('app.focus({ preventScroll: true })') && appSrc.includes('function announce(') && appSrc.includes('announce('));
+
+const precacheBlock = (swSrc.match(/const PRECACHE = \[([\s\S]*?)\];/) || [])[1] || '';
+const packBlock = (swSrc.match(/const OPTIONAL_PACK = \[([\s\S]*?)\];/) || [])[1] || '';
+const precache = [...precacheBlock.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+const pack = [...packBlock.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+check('service worker cache was bumped and skips /api/', swSrc.includes("'solus-offline-v5'") && swSrc.includes("url.pathname.startsWith(API_ROOT)"));
+check('core PRECACHE exists on disk, includes validation.js, and omits the heavy AI pack', precache.length >= 25 && precache.filter(Boolean).every((u) => existsSync(join(root, u))) && precache.includes('assets/js/validation.js') && !precache.includes('assets/models/communityforensics-vit-int8.onnx') && !precache.some((u) => u.startsWith('assets/vendor/ort/')), `${precache.length} core entries`);
+check('optional AI pack lists the model and ORT runtime and all exist on disk', pack.length === 4 && pack.includes('assets/models/communityforensics-vit-int8.onnx') && pack.filter((u) => u.startsWith('assets/vendor/ort/')).length === 3 && pack.every((u) => existsSync(join(root, u))));
+check('service worker handles the explicit SOLUS_CACHE_AI_PACK warm message', swSrc.includes("addEventListener('message'") && swSrc.includes('SOLUS_CACHE_AI_PACK') && appSrc.includes('SOLUS_CACHE_AI_PACK') && appSrc.includes("data-action=\"cache-ai-pack\""));
+
+const cspIndex = (indexHtml.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
+const cspHeaders = ((headersSrc.match(/Content-Security-Policy:\s*([^\r\n]+)/) || [])[1] || '').trim();
+const cspNetlify = (netlifySrc.match(/Content-Security-Policy = "([^"]+)"/) || [])[1] || '';
+const cspServer = (serverSrc.match(/const CSP = "([^"]+)";/) || [])[1] || '';
+let cspVercel = '';
+try { const v = JSON.parse(vercelSrc); cspVercel = v.headers?.[0]?.headers?.find((h) => h.key === 'Content-Security-Policy')?.value || ''; } catch { /* checked below */ }
+const cspBase = ["default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "script-src-attr 'none'", "worker-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' blob: data:", "media-src 'self' blob:", "font-src 'self'", "connect-src 'self'", "manifest-src 'self'", "object-src 'none'", "frame-src 'none'", "base-uri 'self'", "form-action 'self'"];
+const cspMap = { index: cspIndex, headers: cspHeaders, netlify: cspNetlify, vercel: cspVercel, server: cspServer };
+for (const [name, csp] of Object.entries(cspMap)) {
+  const missing = cspBase.filter((d) => !csp.includes(d));
+  const plainUnsafeEval = /(^|[\s;])'unsafe-eval'/.test(csp);
+  check(`CSP ${name} has all required directives, no remote sources, no plain unsafe-eval`, csp.length > 100 && missing.length === 0 && !plainUnsafeEval && !/https?:/.test(csp), missing.join(' | ') || 'ok');
+  if (name !== 'index') check(`CSP ${name} includes frame-ancestors 'none'`, csp.includes("frame-ancestors 'none'"));
+}
+check('HSTS is set in _headers, netlify.toml, vercel.json, and server.mjs', headersSrc.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains') && netlifySrc.includes('Strict-Transport-Security = "max-age=31536000; includeSubDomains"') && vercelSrc.includes('"Strict-Transport-Security"') && vercelSrc.includes('max-age=31536000; includeSubDomains') && serverSrc.includes("'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'"));
+check('static hosts publish only the staged dist/ subset via stage_public.py', /publish = "dist"/.test(netlifySrc) && /stage_public\.py/.test(netlifySrc) && vercelSrc.includes('"outputDirectory": "dist"') && vercelSrc.includes('stage_public.py'));
+check('GitHub Pages workflow runs tests, stages the allowlist, and uploads dist (not the repo root)', workflowSrc.includes('node tests/run_tests.mjs') && workflowSrc.includes('tools/stage_public.py') && /path:\s*dist\b/.test(workflowSrc) && !/path:\s*\.\s*$/m.test(workflowSrc));
+check('robots.txt disallows /api/ and gitignore ignores var/ and dist/', /Disallow:\s*\/api\//.test(robotsSrc) && gitignoreSrc.includes('var/') && gitignoreSrc.includes('dist/') && gitignoreSrc.includes('*.sqlite'));
+check('package.json exposes beta server, staging, and test scripts', ['start', 'test', 'test:server', 'test:pwa', 'test:site', 'stage'].every((k) => typeof pkg.scripts?.[k] === 'string'));
+check('closing four lines are preserved verbatim in index.html', indexHtml.includes('Turn on airplane mode. <em>Watch it still work.</em>') && indexHtml.includes('It will be wrong sometimes, <em>and it will say so.</em>') && indexHtml.includes('Trust should be accessible. <span>Our core detection tools are free to use.</span>') && indexHtml.includes('Solus does not tell you what to trust. It shows you what the evidence supports.'));
 
 /* ============================ RECEIPTS ============================ */
 const passed = results.filter((r) => r.pass).length;

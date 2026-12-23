@@ -26,3 +26,10 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local public-beta runtime data and staged static output
+var/
+dist/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

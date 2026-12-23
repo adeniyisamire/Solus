@@ -2,7 +2,7 @@
   "schema": "solus.trial.packet_build/1",
   "what": "Printable facilitator packet for the Solus counterbalanced A/B display-comparison trial",
   "notTrialData": true,
-  "builtAt": "2026-12-20T17:20:37Z",
+  "builtAt": "2026-12-22T22:09:46Z",
   "source": {
     "path": "trial/packet_print.html",
     "sha256": "3ab2c68915be6c88f956888f0ad675fd5262743d86486ef37c535a3bc39e7df8",

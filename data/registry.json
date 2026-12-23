@@ -1,6 +1,6 @@
 {
   "title": "Solus numbers registry \u2014 single source of truth",
-  "generatedAt": "2026-12-22T19:17:05Z",
+  "generatedAt": "2026-12-23T01:03:31Z",
   "rule": "Every quantitative statement in the app, site, and submission must match an entry here or a cited external source. Missing values say Not yet measured.",
   "entries": [
     {
@@ -10,7 +10,7 @@
       "value": "On-device ViT-Small INT8 ONNX + 4 supporting signal checks + 3-outcome decision",
       "status": "BUILT, NOT VALIDATED",
       "source": "assets/js/media.js; pure-logic and decision tests 35/35",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Home, How it works, Console",
       "notes": "AI fake-class probability and the separate checklist are never averaged. Model is a third-party research model, not real-world validated."
     },
@@ -21,7 +21,7 @@
       "value": "AUROC 1.00 (95% CI 1.00\u20131.00); AUPRC 1.00 (95% CI 1.00\u20131.00)",
       "status": "ACTUAL \u2014 EXTERNAL DATASET",
       "source": "evidence/media_benchmark.json \u2014 ts0pwo/20K_real_and_deepfake_images @ 4939e63b, n=80 (40 fake / 40 real), Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks, Home proof strip, Submission",
       "notes": "Small single-source face-image set (n=80): perfect separation on this set only. NOT real-world validation and never '100% accurate'. Class/format confound disclosed; thresholds fixed before the browser run, but model selection used the same 80 images."
     },
@@ -32,7 +32,7 @@
       "value": "TP 40 \u00b7 FP 0 \u00b7 FN 0 \u00b7 TN 40 \u2014 precision 1.00, recall 1.00, specificity 1.00, FPR 0.00, FNR 0.00",
       "status": "ACTUAL \u2014 EXTERNAL DATASET",
       "source": "evidence/media_benchmark.json \u2014 ts0pwo/20K_real_and_deepfake_images @ 4939e63b, n=80 (40 fake / 40 real), Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks, Home proof strip, Submission",
       "notes": "n=80 face images (40 fake / 40 real). Thresholds were fixed in code before this browser benchmark and not changed afterward. Small sample; other content types out of scope."
     },
@@ -43,7 +43,7 @@
       "value": "fake: detected 40, no detection 0, cannot determine 0; real: detected 0, no detection 40, cannot determine 0",
       "status": "ACTUAL \u2014 EXTERNAL DATASET",
       "source": "evidence/media_benchmark.json \u2014 ts0pwo/20K_real_and_deepfake_images @ 4939e63b, n=80 (40 fake / 40 real), Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks, Submission",
       "notes": "No checklist conflict occurred on this set; the separate checklist flagged 0 of 80 images. Heuristic never averaged with AI."
     },
@@ -54,7 +54,7 @@
       "value": "abstained 0.0% overall (0.0% fake, 0.0% real); coverage 100.0%; error among decided 0.0%",
       "status": "ACTUAL \u2014 EXTERNAL DATASET",
       "source": "evidence/media_benchmark.json \u2014 ts0pwo/20K_real_and_deepfake_images @ 4939e63b, n=80 (40 fake / 40 real), Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks",
       "notes": "On this set no image fell in the 0.35\u20130.65 abstention band and no conflict occurred. In other data abstention is the default for borderline or conflicting evidence."
     },
@@ -65,7 +65,7 @@
       "value": "fake: mean 0.9989, min 0.9588, max 1.0000; real: mean 0.0038, median 0.000006, max 0.1388",
       "status": "ACTUAL \u2014 EXTERNAL DATASET",
       "source": "evidence/media_benchmark.json \u2014 ts0pwo/20K_real_and_deepfake_images @ 4939e63b, n=80 (40 fake / 40 real), Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks",
       "notes": "Sigmoid output is uncalibrated and not a real-world confidence. Fake minimum 0.9588 > 0.65 cutoff; real maximum 0.1388 < 0.35 cutoff, on this set only."
     },
@@ -76,7 +76,7 @@
       "value": "ECE (10 bins) 0.0025; Brier 0.0003",
       "status": "ACTUAL \u2014 EXTERNAL DATASET",
       "source": "evidence/media_benchmark.json \u2014 ts0pwo/20K_real_and_deepfake_images @ 4939e63b, n=80 (40 fake / 40 real), Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks",
       "notes": "Diagnostic only: the sigmoid output is explicitly uncalibrated and was not fitted on this data."
     },
@@ -84,10 +84,10 @@
       "key": "A.latency",
       "system": "A",
       "metric": "Per-image browser latency with on-device AI, desktop headless Chrome (n=80)",
-      "value": "end-to-end median 807.4 ms; P95 1925.3 ms \u00b7 AI inference median 724.4 ms; P95 1734.6 ms \u00b7 model load 476 ms + warm-up 1331 ms",
+      "value": "end-to-end median 2563.2 ms; P95 2766.0 ms \u00b7 AI inference median 2270.4 ms; P95 2460.1 ms \u00b7 model load 1378 ms + warm-up 3886 ms",
       "status": "ACTUAL",
       "source": "evidence/media_benchmark.json \u2014 Chrome/159.0.8154.108",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Benchmarks",
       "notes": "End-to-end includes AI inference, preprocessing, checklist, JPEG re-encode residual and SHA-256. Single-thread WASM on desktop CPU; phone latency not measured."
     },
@@ -98,7 +98,7 @@
       "value": "CommunityForensics DeepfakeDet ViT-Small (INT8) \u2014 23028026 bytes; SHA-256 968f113f1107d58b\u2026; license MIT; ONNX Runtime Web 1.31.1 (WASM, single-thread)",
       "status": "BUILT, NOT VALIDATED",
       "source": "assets/models/communityforensics-vit-int8.onnx; assets/vendor/ort/; evidence/media_benchmark.json",
-      "date": "2026-12-22T19:06:15.772Z",
+      "date": "2026-12-22T19:46:52.359Z",
       "used": "Console, How it works, About, Submission",
       "notes": "Third-party research model (CommunityForensics DeepfakeDet ViT-Small, MIT) executed locally; no uploads, no inference server. Not validated for real-world decisions."
     },
@@ -120,7 +120,7 @@
       "value": "Fake-class probability 0\u20131 from on-device model sigmoid output (uncalibrated; not a trust score)",
       "status": "BUILT, NOT VALIDATED",
       "source": "assets/js/media.js",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Console, Reports",
       "notes": "Calibration has not been validated. ECE/Brier on the benchmark are diagnostics only."
     },
@@ -131,7 +131,7 @@
       "value": "22/22",
       "status": "ACTUAL",
       "source": "evidence/test_receipt.json \u2014 group 'B \u2014 Trust Card'",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Home proof strip, Benchmarks",
       "notes": "Node.js Web Crypto Ed25519 over canonical JSON; SHA-256 file digest."
     },
@@ -142,7 +142,7 @@
       "value": "5/5 (valid, invalid signature, integrity mismatch, no record, unavailable)",
       "status": "ACTUAL",
       "source": "evidence/test_receipt.json",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Benchmarks, Verify",
       "notes": "Cross-version card schema treated as unavailable with an explicit reason."
     },
@@ -153,7 +153,7 @@
       "value": "SHA-256 + Ed25519 via Web Crypto (no custom cryptography)",
       "status": "BUILT AND VERIFIED",
       "source": "assets/js/crypto.js; assets/js/trustcard.js",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "How it works, Verify",
       "notes": "Browser demo key lives in IndexedDB. Android Keystore storage is PLANNED."
     },
@@ -241,7 +241,7 @@
       "value": "4/4",
       "status": "ACTUAL",
       "source": "evidence/adversarial_results.json",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Home proof strip, Benchmarks",
       "notes": "Prompt injection, identity request, composite-score request, truth request."
     },
@@ -252,7 +252,7 @@
       "value": "10/10 System D checks (includes unknown-ID rejection and forbidden-claim rejection)",
       "status": "ACTUAL",
       "source": "evidence/test_receipt.json \u2014 group 'D \u2014 evidence-bound explanation'",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Benchmarks",
       "notes": "Template-only engine. No language model is called."
     },
@@ -263,7 +263,7 @@
       "value": "0",
       "status": "ACTUAL",
       "source": "evidence/adversarial_results.json",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Benchmarks",
       "notes": "Every sentence is generated from a fixed template bound to evidence IDs."
     },
@@ -271,12 +271,12 @@
       "key": "PWA.offline",
       "system": "PWA",
       "metric": "Offline reload and cached-data checks (headless Chrome)",
-      "value": "27/27 checks passed; 30 files precached",
+      "value": "35/35 checks passed; 27 core files precached + 4-file AI pack saved on demand",
       "status": "BUILT AND VERIFIED",
       "source": "evidence/pwa_offline_test.json \u2014 server shut down + network offline, then reload",
-      "date": "2026-12-22T19:16:21.345Z",
-      "used": "Download page, Home, Submission",
-      "notes": "Desktop Chrome/159.0.8154.108. Offline reload, cached registry/logs/evidence, and a System C run on synthetic logs all worked with the local server stopped. Physical iPhone/Android install not tested here [VERIFY ON DEVICE]."
+      "date": "2026-12-23T01:02:51.011Z",
+      "used": "Download page, Dashboard, Home",
+      "notes": "Desktop Chrome/159.0.8154.108. The 27-entry core cache installs first; the optional AI pack (model + ONNX Runtime) is not fetched at install and is warmed by the Dashboard button (or first AI run). After warm-up the local server was stopped and the page loaded with the network offline: reload, cached registry/logs/evidence, System C on synthetic logs, and real on-device AI inference on both demo samples worked. Physical iPhone/Android install not tested here [VERIFY ON DEVICE]."
     },
     {
       "key": "PWA.install",
@@ -285,9 +285,9 @@
       "value": "Web manifest + service worker + iOS standalone meta tags + 180/192/512 px icons",
       "status": "BUILT AND VERIFIED",
       "source": "manifest.webmanifest; sw.js; assets/icons/; index.html",
-      "date": "2026-12-22T19:16:21.345Z",
+      "date": "2026-12-23T01:02:51.011Z",
       "used": "Download page, Submission",
-      "notes": "Install steps for Safari and Chrome are published on the Download page. App-store builds are not included; see PWA.ios_native and PWA.android_native."
+      "notes": "Install steps for Safari and Chrome, including saving the optional offline AI pack from the Dashboard, are published on the Download page. App-store builds are not included; see PWA.ios_native and PWA.android_native."
     },
     {
       "key": "PWA.ios_native",
@@ -296,7 +296,7 @@
       "value": "Not implemented \u2014 requires macOS + Xcode; installable web app is the iPhone/iPad path today",
       "status": "NOT IMPLEMENTED",
       "source": "Build environment: Windows, no Xcode",
-      "date": "2026-12-22T19:16:21.345Z",
+      "date": "2026-12-23T01:02:51.011Z",
       "used": "Download page, Limits, Submission",
       "notes": "No .ipa exists. The offline PWA is tested in headless Chrome; on-device Safari install is [VERIFY]."
     },
@@ -307,7 +307,7 @@
       "value": "Planned \u2014 no Android SDK/Gradle toolchain or test device in this build environment",
       "status": "PLANNED",
       "source": "Planned native stack from the System B/D plan",
-      "date": "2026-12-22T19:16:21.345Z",
+      "date": "2026-12-23T01:02:51.011Z",
       "used": "Download page, Limits, Submission",
       "notes": "No APK exists, so none is offered."
     },
@@ -315,10 +315,10 @@
       "key": "suite.total",
       "system": "Separation",
       "metric": "Whole self-test suite",
-      "value": "111/111 checks passed",
+      "value": "165/165 checks passed",
       "status": "ACTUAL",
       "source": "evidence/test_receipt.json",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Home proof strip, Benchmarks",
       "notes": "Groups: B 22/22, C 32/32, A 35/35 (checklist 7/7 + AI decision rule 28/28), D 10/10, separation 12/12."
     },
@@ -329,7 +329,7 @@
       "value": "0",
       "status": "ACTUAL",
       "source": "evidence/test_receipt.json \u2014 group 'Separation \u2014 no composite score'",
-      "date": "2026-12-22T19:17:05.535Z",
+      "date": "2026-12-23T01:02:38.545Z",
       "used": "Benchmarks, Console export",
       "notes": "Report schema has separate media_assessment, provenance_assessment, security_assessment, explanations."
     }

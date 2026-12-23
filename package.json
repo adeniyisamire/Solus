@@ -1,11 +1,20 @@
 {
   "name": "solus",
-  "version": "1.0.0",
+  "version": "1.1.0-beta.1",
   "private": true,
   "type": "module",
-  "description": "Solus — separated evidence for media, file integrity, and defensive log analysis.",
+  "description": "Solus public beta — separated evidence for media, file integrity, and defensive log analysis, plus an optional text-feedback backend.",
+  "engines": {
+    "node": ">=22.5"
+  },
   "scripts": {
+    "start": "node server.mjs",
     "test": "node tests/run_tests.mjs",
-    "bench": "node tests/bench_logs.mjs"
+    "test:server": "node tests/test_server.mjs",
+    "test:pwa": "node tests/test_pwa.mjs",
+    "test:site": "node tests/verify_site.mjs",
+    "test:trial": "node tests/test_trial.mjs",
+    "bench": "node tests/bench_logs.mjs",
+    "stage": "python tools/stage_public.py"
   }
 }

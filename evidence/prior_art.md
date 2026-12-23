@@ -8,7 +8,7 @@
 - Tolosana, Vera-Rodriguez, Fierrez, Morales, "DeepFakes and Beyond: A Survey of Face Manipulation and Fake Detection" (Information Fusion, 2020). https://arxiv.org/abs/2001.00179
 - Guo, Pleiss, Sun, Weinberger, "On Calibration of Modern Neural Networks" (ICML 2017). https://proceedings.mlr.press/v70/guo17a.html
 - Geifman & El-Yaniv, "Selective Classification for Deep Neural Networks" (NeurIPS 2017). https://arxiv.org/abs/1705.08500
-- Solus System A applies a-priori thresholds and abstention with **no validated model**; the held-out external benchmark is a negative result (AUROC 0.73, recall 0.00, 53.8% abstention). See `evidence/media_benchmark.json`.
+- Solus System A runs an on-device open-source ViT-Small classifier (CommunityForensics DeepfakeDet, INT8 ONNX via ONNX Runtime Web WASM) with a separate deterministic checklist and abstention; it remains **BUILT NOT VALIDATED**. On one small external face-image set (n=80, single source, class-confounded, model/threshold selection caveat) the browser AI pipeline scored AUROC 1.00 with 40/40 fakes detected and 0/40 reals flagged, while the earlier checklist-only benchmark is archived as a negative baseline (AUROC 0.73, recall 0.00, 53.8% abstention). See `evidence/media_benchmark.json`, `evidence/media_benchmark_heuristic_v1.json`, and `tests/bench_media_protocol.md`.
 
 ### Provenance and file integrity
 - Coalition for Content Provenance and Authenticity (C2PA), "C2PA Technical Specification 2.1." https://spec.c2pa.org/specifications/specifications/2.1/index.html

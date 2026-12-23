@@ -2,11 +2,14 @@
 /* Solus — offline PWA verification (headless Chrome, no npm dependencies).
  *
  * 1. Static checks: manifest JSON is valid, every icon exists, every URL in the
- *    service-worker PRECACHE list exists on disk, index.html wires the manifest
- *    and iOS meta tags.
+ *    service-worker PRECACHE list exists on disk, the small core cache excludes
+ *    the lazy AI pack, index.html wires the manifest and iOS meta tags.
  * 2. Browser checks: load the site in headless Chrome (fresh profile), wait for
- *    the service worker to cache the app shell, disable the network in the
- *    browser, reload, and verify the app still boots and serves its cached data.
+ *    the service worker to cache the core shell, confirm the 38 MB AI pack is
+ *    NOT downloaded at install, press "Save AI pack for offline use" on the
+ *    local dashboard to warm it through the service worker, then disable the
+ *    network and shut the server down, reload, and verify the app still boots,
+ *    serves cached data, and runs real on-device AI inference offline.
  * 3. Writes evidence/pwa_offline_test.json.
  *
  * Usage: node tests/test_pwa.mjs   (from solus/; Chrome/Edge required)
@@ -146,27 +149,35 @@ function staticChecks() {
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
   const m = sw.match(/const PRECACHE = \[([\s\S]*?)\];/);
   const urls = m ? [...m[1].matchAll(/'([^']*)'/g)].map((x) => x[1]) : [];
+  const pm = sw.match(/const OPTIONAL_PACK = \[([\s\S]*?)\];/);
+  const packUrls = pm ? [...pm[1].matchAll(/'([^']*)'/g)].map((x) => x[1]) : [];
   const missing = urls.filter((u) => u !== '' && !fs.existsSync(path.join(ROOT, u)));
   add('service worker PRECACHE list found', urls.length > 10, `${urls.length} entries`);
   add('every precached URL exists on disk', missing.length === 0 && urls.length > 10, missing.length ? `missing: ${missing.join(', ')}` : 'all present');
   const required = [
-    'index.html', 'assets/css/app.css', 'assets/js/app.js', 'assets/js/media.js', 'data/registry.json',
-    'data/logs_sample.jsonl', 'assets/fonts/geist-latin-var.woff2',
-    'assets/models/communityforensics-vit-int8.onnx',
-    'assets/vendor/ort/ort.wasm.min.js', 'assets/vendor/ort/ort-wasm-simd-threaded.mjs', 'assets/vendor/ort/ort-wasm-simd-threaded.wasm',
+    'index.html', 'assets/css/app.css', 'assets/js/app.js', 'assets/js/media.js', 'assets/js/validation.js',
+    'data/registry.json', 'data/logs_sample.jsonl', 'assets/fonts/geist-latin-var.woff2',
     'assets/samples/demo_real_portrait.jpg', 'assets/samples/demo_synthetic_face.jpg',
   ];
-  add('key offline assets (incl. on-device AI model, ORT WASM runtime, demo samples) are precached', required.every((r) => urls.includes(r)), required.filter((r) => !urls.includes(r)).join(', ') || 'shell, fonts, registry, logs, model, runtime, samples');
+  add('core offline assets (shell, fonts, registry, synthetic logs, validation, demo samples) are precached', required.every((r) => urls.includes(r)), required.filter((r) => !urls.includes(r)).join(', ') || `${urls.length} core entries`);
+  const heavy = [
+    'assets/models/communityforensics-vit-int8.onnx',
+    'assets/vendor/ort/ort.wasm.min.js', 'assets/vendor/ort/ort-wasm-simd-threaded.mjs', 'assets/vendor/ort/ort-wasm-simd-threaded.wasm',
+  ];
+  add('heavy AI pack (model + ORT runtime, ~38 MB) is excluded from install-time PRECACHE', heavy.every((h) => !urls.includes(h)), heavy.filter((h) => urls.includes(h)).join(', ') || 'not in install precache');
+  const packMissing = packUrls.filter((u) => !fs.existsSync(path.join(ROOT, u)));
+  add('OPTIONAL_PACK lists the on-device AI model and ORT runtime, all present on disk', heavy.every((h) => packUrls.includes(h)) && packUrls.length === 4 && packMissing.length === 0, packMissing.length ? `missing: ${packMissing.join(', ')}` : `${packUrls.length} pack files`);
+  add('service worker bumps its cache name, skips /api/, and handles the explicit warm message', sw.includes("'solus-offline-v5'") && sw.includes('url.pathname.startsWith(API_ROOT)') && sw.includes('SOLUS_CACHE_AI_PACK'), 'solus-offline-v5; /api/ skipped; SOLUS_CACHE_AI_PACK handled');
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
   add('Content-Security-Policy allows WebAssembly for the local ONNX runtime and no remote scripts', html.includes("script-src 'self' 'wasm-unsafe-eval'") && !/script-src[^;]*https?:/.test(html), "script-src 'self' 'wasm-unsafe-eval'");
   add('index.html links the web manifest', /rel="manifest" href="manifest.webmanifest"/.test(html), 'manifest.webmanifest');
   add('iOS standalone meta tags present', html.includes('apple-mobile-web-app-capable') && html.includes('apple-touch-icon') && html.includes('apple-mobile-web-app-status-bar-style'), 'capable, status bar style, touch icon');
   add('theme-color and viewport-fit present', html.includes('name="theme-color"') && html.includes('viewport-fit=cover'), '#06070a');
   add('service worker registration present in app.js', fs.readFileSync(path.join(ROOT, 'assets', 'js', 'app.js'), 'utf-8').includes("serviceWorker.register('sw.js')"), "navigator.serviceWorker.register('sw.js')");
-  return { checks, precacheCount: urls.length };
+  return { checks, precacheCount: urls.length, precachePaths: urls, packPaths: packUrls };
 }
 
-async function browserChecks(port, server) {
+async function browserChecks(port, server, precachePaths, packPaths) {
   const checks = [];
   const add = (name, pass, detail) => checks.push({ name, pass: !!pass, detail });
   const browserPath = findBrowser();
@@ -189,25 +200,69 @@ async function browserChecks(port, server) {
     cdp = new CDP(target.webSocketDebuggerUrl);
     await cdp.open();
     await cdp.send('Page.enable'); await cdp.send('Runtime.enable'); await cdp.send('Network.enable');
-    // Wait for app boot + service worker ready + controller.
+    // Wait for app boot + service worker ready + controller + ALL core shell assets cached.
     await poll(() => cdp.eval(`document.querySelector('#app .view') ? true : false`), 15000, 'app boot');
-    const swState = await cdp.eval(`(async () => {
-      const reg = await navigator.serviceWorker.ready;
-      const start = Date.now();
-      while (!navigator.serviceWorker.controller && Date.now() - start < 12000) await new Promise(r => setTimeout(r, 100));
-      let keys = [];
-      let cached = 0;
-      while (Date.now() - start < 20000) {
-        keys = await caches.keys();
-        cached = 0;
-        for (const k of keys) { const c = await caches.open(k); cached += (await c.keys()).length; }
-        if (navigator.serviceWorker.controller && cached >= 28) break;
-        await new Promise(r => setTimeout(r, 150));
-      }
-      return { active: !!reg.active, controller: !!navigator.serviceWorker.controller, scope: reg.scope, cacheNames: keys, cachedRequests: cached };
-    })()`, true);
+    const swState = await poll(async () => {
+      const v = await cdp.eval(`(async () => {
+        const reg = await navigator.serviceWorker.ready;
+        const keys = await caches.keys();
+        const want = ${JSON.stringify(precachePaths)}.map(p => new URL(p, location.href).href);
+        let cached = 0, present = 0, name = '';
+        for (const k of keys) {
+          const c = await caches.open(k);
+          const reqs = (await c.keys()).map(r => r.url);
+          const p = want.filter(u => reqs.includes(u)).length;
+          if (p > present) { present = p; cached = reqs.length; name = k; }
+        }
+        return { active: !!reg.active, controller: !!navigator.serviceWorker.controller, scope: reg.scope, cacheNames: keys, cachedRequests: cached, corePresent: present, coreWanted: want.length, cacheName: name };
+      })()`, true);
+      return v.active && v.controller && v.corePresent === v.coreWanted ? v : null;
+    }, 30000, 'service worker core cache');
     add('service worker is active with a controller', swState.active && swState.controller, `scope ${swState.scope}`);
-    add('app shell, AI model, and ORT runtime are cached for offline use', swState.cachedRequests >= 28, `${swState.cacheNames.join(', ')} holds ${swState.cachedRequests} cached responses`);
+    add('core app shell is cached at install', swState.corePresent === swState.coreWanted && swState.cachedRequests >= swState.coreWanted, `${swState.cacheName} holds ${swState.cachedRequests} cached responses (${swState.corePresent}/${swState.coreWanted} core assets present)`);
+
+    // The heavy AI pack must NOT have been downloaded during install/boot.
+    const beforeWarm = await cdp.eval(`(async () => {
+      const want = ${JSON.stringify(packPaths)}.map(p => new URL(p, location.href).href);
+      const keys = await caches.keys();
+      let found = 0, cached = 0;
+      for (const k of keys) { const c = await caches.open(k); const reqs = (await c.keys()).map(r => r.url); cached += reqs.length; found += want.filter(u => reqs.includes(u)).length; }
+      return { found, cached, wanted: want.length };
+    })()`, true);
+    add('AI model and ORT runtime are NOT downloaded until needed (lazy AI pack)', beforeWarm.found === 0, `${beforeWarm.found}/${beforeWarm.wanted} AI pack files cached after boot; ${beforeWarm.cached} core responses`);
+
+    // Local dashboard: separated null cards + explicit AI-pack warm-up action.
+    await cdp.eval(`location.hash = '#/dashboard'`);
+    await poll(() => cdp.eval(`!!document.querySelector('[data-action="cache-ai-pack"]')`), 10000, 'dashboard offline-pack card');
+    await cdp.eval(`document.fonts ? document.fonts.ready.then(() => true) : true`, true);
+    const dashBefore = await cdp.eval(`(() => {
+      const cards = [...document.querySelectorAll('[data-dashboard] [data-system]')].map(el => ({ system: el.dataset.system, result: el.dataset.result, text: el.innerText }));
+      const d = document.querySelector('[data-system="D"]');
+      const btn = document.querySelector('[data-action="cache-ai-pack"]');
+      return { cards: cards.map(c => ({ system: c.system, result: c.result, nullCopy: /No data for this system/i.test(c.text) })), d: d ? d.dataset.result : null, btn: btn ? btn.textContent.trim() : '', merged: /combined trust score of|overall trust score/i.test(document.querySelector('#app').innerText) };
+    })()`);
+    add('dashboard: Systems A, B, C render as separate null cards before any analysis', dashBefore.cards.length === 3 && dashBefore.cards.every(c => ['A','B','C'].includes(c.system) && c.result === 'null' && c.nullCopy), dashBefore.cards.map(c => c.system + ':' + c.result).join(', '));
+    add('dashboard: System D explanation card starts null (missing result is never a pass)', dashBefore.d === 'null', `D:${dashBefore.d}`);
+    add('dashboard: offline pack card asks before caching the AI pack', /Save AI pack for offline use/.test(dashBefore.btn), dashBefore.btn);
+
+    await cdp.eval(`document.querySelector('[data-action="cache-ai-pack"]').click()`);
+    const warm = await poll(async () => {
+      const v = await cdp.eval(`(async () => {
+        const want = ${JSON.stringify(packPaths)}.map(p => new URL(p, location.href).href);
+        const keys = await caches.keys();
+        let present = 0, reqsAll = 0, name = '';
+        for (const k of keys) { const c = await caches.open(k); const reqs = (await c.keys()).map(r => r.url); const p = want.filter(u => reqs.includes(u)).length; if (p > present) { present = p; reqsAll = reqs.length; name = k; } }
+        const btn = document.querySelector('[data-action="cache-ai-pack"]');
+        return { present, wanted: want.length, reqsAll, name, btn: btn ? btn.textContent.trim() : '', disabled: btn ? btn.disabled : false };
+      })()`, true);
+      return v.present === v.wanted && /AI pack saved offline/.test(v.btn) ? v : null;
+    }, 90000, 'AI pack warm cache');
+    add('dashboard "Save AI pack for offline use" warms the AI model and ORT runtime into the service-worker cache', warm.present === warm.wanted && warm.disabled, `${warm.present}/${warm.wanted} pack files cached in ${warm.name}; ${warm.reqsAll} responses total; button "${warm.btn}"`);
+
+    // Back to the landing page so the offline reload below starts from home.
+    await cdp.eval(`location.hash = '#/home'`);
+    await poll(() => cdp.eval(`!!document.querySelector('.hero h1')`), 10000, 'home before offline');
+    await sleep(250);
 
     // True offline test: shut the local server down completely AND disable the page's network stack.
     // After this point no request can succeed from the server; only the service worker cache can answer.
@@ -328,7 +383,7 @@ async function browserChecks(port, server) {
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     add('no uncaught page exceptions during the test', cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length === 0, `${cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length} exceptions`);
 
-    return { checks, browser: versionInfo.Browser || 'unknown', cache: swState };
+    return { checks, browser: versionInfo.Browser || 'unknown', cache: { ...swState, warm, lazyBeforeWarm: beforeWarm } };
   } finally {
     if (cdp) { try { await cdp.send('Browser.close'); } catch { /* ignore */ } cdp.close(); }
     try { child.kill(); } catch { /* ignore */ }
@@ -339,11 +394,11 @@ async function browserChecks(port, server) {
 }
 
 async function main() {
-  const { checks: sChecks, precacheCount } = staticChecks();
+  const { checks: sChecks, precacheCount, precachePaths, packPaths } = staticChecks();
   const { server, port } = await startServer();
   let bResult = null;
   try {
-    bResult = await browserChecks(port, server);
+    bResult = await browserChecks(port, server, precachePaths, packPaths);
   } finally {
     if (server.listening) await stopServer(server);
   }
@@ -354,7 +409,7 @@ async function main() {
   const receipt = {
     schema: 'solus.pwa_offline_test/1',
     ranAt: new Date().toISOString(),
-    what: 'Installable offline web app (PWA): static manifest/service-worker checks, then a headless-Chrome load with a fresh profile, a wait for the service worker to cache the app shell, the local HTTP server shut down AND the page network stack set offline, followed by a reload and offline interactions.',
+    what: 'Installable offline web app (PWA): static manifest/service-worker checks (small core PRECACHE, lazy AI pack), then a headless-Chrome load with a fresh profile, a wait for the service worker to cache the core shell, proof the AI pack is not fetched at install, explicit warm-up of the AI pack via the dashboard button, then the local HTTP server shut down AND the page network stack set offline, followed by a reload and offline interactions including real on-device AI inference.',
     caveat: 'Desktop headless Chrome on Windows. Not a physical iPhone, iPad, or Android device; Safari Home Screen install, Android install prompt and phone rendering are not tested here.',
     browser: bResult.browser,
     runtime: { node: process.version, os: `${os.platform()} ${os.release()}`, arch: os.arch() },

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Solus — Evidence, not assurances.</title>
-  <meta name="description" content="Solus separates media-manipulation, file-integrity, and authorized security evidence — and never collapses them into one trust score." />
+  <title>Solus — Digital Trust. Cybersecurity. Intelligence.</title>
+  <meta name="description" content="Solus separates media-manipulation, file-integrity, and authorized security evidence — and never collapses them into one trust score. Public beta." />
   <meta name="theme-color" content="#06070a" />
   <meta name="color-scheme" content="dark" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- Installable web app (PWA): works offline on iPhone/iPad and Android home screens. Native store builds are not included. -->
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -27,17 +27,18 @@
       <a class="brand" href="#/home" aria-label="Solus home">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-word">Solus</span>
-        <small>Evidence, not assurances.</small>
+        <small>Digital Trust. Cybersecurity. Intelligence.</small>
       </a>
       <nav class="main" aria-label="Primary">
-        <a href="#/how"><small>01</small>How it works</a>
-        <a href="#/console"><small>02</small>Console</a>
-        <a href="#/verify"><small>03</small>Verify</a>
-        <a href="#/benchmarks"><small>04</small>Benchmarks</a>
-        <a href="#/limits"><small>05</small>Limits</a>
-        <a href="#/about"><small>06</small>About</a>
+        <a href="#/dashboard"><small>01</small>Dashboard</a>
+        <a href="#/how"><small>02</small>How it works</a>
+        <a href="#/console"><small>03</small>Console</a>
+        <a href="#/verify"><small>04</small>Verify</a>
+        <a href="#/benchmarks"><small>05</small>Benchmarks</a>
+        <a href="#/limits"><small>06</small>Limits</a>
+        <a href="#/about"><small>07</small>About</a>
       </nav>
-      <a class="header-cta" href="#/console">Open Console <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#/dashboard">Open dashboard <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -54,8 +55,10 @@
         <p class="principle">Solus does not tell you what to trust. It shows you what the evidence supports.</p>
       </div>
       <div class="footer-meta">
+        <p class="footer-brand" data-brand-lockup>SOLUS / Digital Trust. Cybersecurity. Intelligence.</p>
         <nav class="footer-nav" aria-label="All pages">
           <a href="#/home">Home</a>
+          <a href="#/dashboard">Dashboard</a>
           <a href="#/how">How it works</a>
           <a href="#/console">Console</a>
           <a href="#/verify">Verify</a>
@@ -64,9 +67,11 @@
           <a href="#/limits">Limits</a>
           <a href="#/about">About</a>
           <a href="#/download">Download &amp; install</a>
+          <a href="#/feedback">Feedback</a>
+          <a href="#/admin">Admin</a>
         </nav>
         <div class="footer-notes">
-          <span>Solus · narrow SI (Super Intelligence) · runs locally in your browser · no uploads, no accounts, no telemetry</span>
+          <span>Solus · public beta · analysis runs locally in your browser · optional text feedback is sent only when you submit it</span>
           <span>Status labels: BUILT AND VERIFIED · BUILT, NOT VALIDATED · PROTOTYPE · PLANNED</span>
         </div>
       </div>
@@ -74,6 +79,7 @@
   </footer>
 
   <div class="toast" id="toast" aria-live="polite"></div>
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

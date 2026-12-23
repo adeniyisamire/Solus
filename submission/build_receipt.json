@@ -1,20 +1,20 @@
 {
   "schema": "solus.submission_build/1",
-  "builtAt": "2026-12-22T19:21:06Z",
-  "builder": "python submission/build_submission.py",
+  "builtAt": "2026-12-22T22:10:29Z",
+  "builder": "python submission/build_submission.py --final",
   "source": {
     "html": "submission/solus_submission.html",
-    "htmlSha256": "8a5b52885f6305ebcb03d721ec0a2b35112be802b4172c6115e5fad74054d828",
-    "htmlBytes": 68390
+    "htmlSha256": "eb1f6ca7392ab4ad8f41537aa62aa8be8ec701b67b386265a3d13e7091fc39a1",
+    "htmlBytes": 66131
   },
   "pdf": {
     "path": "submission/Solus_2027_Trailblazer_Skyline.pdf",
-    "sha256": "3c6876ff684e7e9cc4127975fdc808dffe2597ebcef57aad42b5bc663d97e6a5",
-    "bytes": 448142,
-    "megabytes": 0.427,
-    "pages": 13,
+    "sha256": "9e1b19a4b588c434c832f6a2c276b3452f0cdb1e4a38ed1fe8b5fb39f7819852",
+    "bytes": 435570,
+    "megabytes": 0.415,
+    "pages": 11,
     "titlePages": 1,
-    "contentPages": 12,
+    "contentPages": 10,
     "pageSizePt": [
       612.0,
       792.0
@@ -36,22 +36,22 @@
       "<file-uri-of-submission/solus_submission.html>"
     ],
     "stdoutTail": "",
-    "stderrTail": "448142 bytes written to file C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\submission\\Solus_2027_Trailblazer_Skyline.pdf\n"
+    "stderrTail": "435570 bytes written to file C:\\Users\\Adeni\\OneDrive\\Documents\\Default Project\\solus\\submission\\Solus_2027_Trailblazer_Skyline.pdf\n"
   },
   "wordCounts": {
-    "titlePage": 225,
-    "summary": 484,
-    "objective": 343,
-    "solution": 2376,
-    "safety": 660,
-    "research": 884,
-    "learning": 594,
-    "next": 296,
-    "guide": 465,
-    "marketing": 221,
-    "references": 658,
-    "contentTotal": 6981,
-    "wholeDocument": 7206
+    "titlePage": 215,
+    "summary": 437,
+    "objective": 293,
+    "solution": 2131,
+    "safety": 626,
+    "research": 861,
+    "learning": 560,
+    "next": 286,
+    "guide": 448,
+    "marketing": 208,
+    "references": 676,
+    "contentTotal": 6526,
+    "wholeDocument": 6741
   },
   "fontSizes": {
     "cssPtDeclared": [
@@ -71,13 +71,13 @@
   "checks": [
     {
       "id": "page-count-11",
-      "ok": false,
-      "detail": "13 page(s) = 1 title page + 12 content page(s); expected 11"
+      "ok": true,
+      "detail": "11 page(s) = 1 title page + 10 content page(s); expected 11"
     },
     {
       "id": "pdf-under-30mb",
       "ok": true,
-      "detail": "448,142 bytes (0.43 MB); limit 30 MB"
+      "detail": "435,570 bytes (0.42 MB); limit 30 MB"
     },
     {
       "id": "page-size-letter",
@@ -102,7 +102,7 @@
     {
       "id": "closing-lines-verbatim-in-order-at-end",
       "ok": true,
-      "detail": "endsWithClosing=True; inOrder=True; eachOnce=True; last line of page 13: 'Solus does not tell you what to trust. It shows you what the evidence supports.'"
+      "detail": "endsWithClosing=True; inOrder=True; eachOnce=True; last line of page 11: 'Solus does not tell you what to trust. It shows you what the evidence supports.'"
     },
     {
       "id": "closing-third-line-followed-by-principle",
@@ -127,7 +127,7 @@
     {
       "id": "section-order-pdf",
       "ok": true,
-      "detail": "01 · Summary=1528; 02 · The objective=4615; 03 · The solution=6784; 04 · Safety=21843; 05 · Research supporting the novel approach=26276; 06 · Learning achievements=32407; 07 · Next steps=36311; 08 · User guide=38264; 09 · Marketing plan=41045; 10 · References and acknowledgements=42565"
+      "detail": "01 · Summary=1482; 02 · The objective=4305; 03 · The solution=6182; 04 · Safety=19788; 05 · Research supporting the novel approach=23990; 06 · Learning achievements=30010; 07 · Next steps=33707; 08 · User guide=35614; 09 · Marketing plan=38306; 10 · References and acknowledgements=39755"
     },
     {
       "id": "takeaway-one-sentence-each-section",
@@ -137,7 +137,7 @@
     {
       "id": "paragraphs-max-4-sentences",
       "ok": true,
-      "detail": "97 paragraphs/list items checked; max 4 sentences; violations: none"
+      "detail": "94 paragraphs/list items checked; max 4 sentences; violations: none"
     },
     {
       "id": "figures-labelled-sourced",
@@ -172,7 +172,7 @@
     {
       "id": "evidence-tags-only-allowed",
       "ok": true,
-      "detail": "allowed tag counts: {'ACTUAL': 29, 'FACT': 2, 'ESTIMATE': 3, 'PLANNED': 6, 'SYNTHETIC': 6, 'UNVALIDATED': 7, 'VERIFY': 5}; numeric citations: 34; disallowed: none"
+      "detail": "allowed tag counts: {'ACTUAL': 29, 'FACT': 1, 'ESTIMATE': 3, 'PLANNED': 6, 'SYNTHETIC': 6, 'UNVALIDATED': 7, 'VERIFY': 5}; numeric citations: 34; disallowed: none"
     },
     {
       "id": "numbers-match-registry-and-evidence",
@@ -192,25 +192,18 @@
     {
       "id": "pdf-observed-min-font-12pt",
       "ok": true,
-      "detail": "smallest observed PDF font units: 16.0 (= 12.00 pt); distribution: {16.0: 46620, 16.66: 283, 17.33: 79, 18.66: 21, 22.0: 162, 25.33: 88}"
+      "detail": "smallest observed PDF font units: 16.0 (= 12.00 pt); distribution: {16.0: 44003, 16.66: 283, 17.33: 79, 18.66: 21, 22.0: 162, 25.33: 88}"
     }
   ],
-  "checksPassed": 24,
+  "checksPassed": 25,
   "checksTotal": 25,
-  "hardChecksPassed": false,
-  "hardFailures": [
-    "page-count-11"
-  ],
+  "hardChecksPassed": true,
+  "hardFailures": [],
   "readiness": {
-    "draft": true,
-    "readyForSubmission": false,
-    "placeholderCount": 1,
-    "placeholders": [
-      {
-        "section": "title-page",
-        "text": "[VERIFY — insert the public, no-password video URL here before submission]"
-      }
-    ],
+    "draft": false,
+    "readyForSubmission": true,
+    "placeholderCount": 0,
+    "placeholders": [],
     "draftNotePresent": false,
     "teamReported": {
       "registrationCompleted": true,
@@ -235,14 +228,13 @@
     ],
     "remainingBeforeSubmission": [
       "Confirm the title-page grades and name spellings (Samuel Adeniyi: Grade 11; Ethan Birchenall: Grade 12); grade sources are recorded in submission/README.md.",
-      "Paste the public, no-password video URL on the title page and confirm it opens in a private window.",
       "Have Samuel Adeniyi, Ethan Birchenall, and Kristie Bennett read the Section 6 role summaries and Section 10 acknowledgement; they are drawn only from the master brief's gate ownership and recorded receipts, with no invented personal experiences, and should be corrected if the team's own account differs.",
       "Add the live HTTPS URL if the site is deployed, or keep the NOT IMPLEMENTED label and [VERIFY] tag.",
       "Review every AI-assisted element against the guidebook rule that project content be original to the team, and check the official rules at si.gov (the October 2026 guidebook states that it does not replace them)."
     ]
   },
   "notes": [
-    "Built as a DRAFT: the PDF still contains 1 [VERIFY - ...] placeholder(s).",
+    "No placeholders or draft note remain.",
     "Numbers were checked against data/registry.json (the single source of truth) and the evidence JSON files.",
     "Prior-art search: recorded first pass on 2026-12-19 (OpenAlex, arXiv, targeted primary pages; evidence/prior_art_search_2026-12-19.md). It is not a systematic review, makes no priority claim, and that limitation is disclosed in Section 5.",
     "Team reported registration complete on 2026-12-19 (team-reported; not independently verified). Grade entries are sourced from school records/athletics listings and require team confirmation. Student role summaries are drafted from the master brief's gate ownership (Samuel: Gates 2-3; Ethan: Gates 5 and 7; shared: Gates 1, 4, 6, 8) and recorded receipts only; they state no invented personal experiences and await the team's review."

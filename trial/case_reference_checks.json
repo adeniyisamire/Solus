@@ -1,7 +1,7 @@
 {
   "schema": "solus.trial.case_reference_checks/1",
   "kind": "software reference check with synthetic inputs only; no participant data; not a trial result",
-  "checkedAt": "2026-12-20T17:05:45.183Z",
+  "checkedAt": "2026-12-22T22:12:33.113Z",
   "casesChecked": [
     "C1",
     "C2",

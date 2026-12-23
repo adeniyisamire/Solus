@@ -254,6 +254,18 @@ export function sigmoid(z) {
   return e / (1 + e);
 }
 
+/** Format a probability as a percent without rounding values just below 1 up to 100%. */
+export function formatProbabilityPercent(p) {
+  const x = Number(p);
+  if (!Number.isFinite(x)) return '—';
+  const v = Math.max(0, Math.min(1, x)) * 100;
+  if (v > 0 && v < 0.1) return `${v.toFixed(4)}%`;
+  let d = 1;
+  let s = v.toFixed(d);
+  while (x < 1 && Number(s) >= 100 && d < 8) { d += 1; s = v.toFixed(d); }
+  return `${s}%`;
+}
+
 /** Pure three-outcome mapping for a raw AI fake-class probability. */
 export function classifyAI(probability) {
   const p = Number(probability);
@@ -277,7 +289,7 @@ export function combineImageEvidence({ aiProbability, heuristic = null, width = 
   if (width && height && Math.min(width, height) < AI_MIN_SIDE) {
     return { verdict: 'cannot', aiClass: 'cannot', reason: `The image is ${width}×${height}; below the ${AI_MIN_SIDE}×${AI_MIN_SIDE} minimum for reliable AI preprocessing.` };
   }
-  const pct = `${(p * 100).toFixed(1)}%`;
+  const pct = formatProbabilityPercent(p);
   const aiClass = classifyAI(p);
   if (aiClass === 'detected') {
     const support = h.verdict === 'detected'
@@ -323,7 +335,7 @@ export function aggregateVideoEvidence(frames = []) {
   const cannotCount = n - detectedCount - clearCount;
   const heuristicFlagged = frames.filter((f) => f.heuristic?.verdict === 'detected').length;
   const meanP = mean(frames.map((f) => Number(f.probability)));
-  const pct = `${(meanP * 100).toFixed(1)}%`;
+  const pct = formatProbabilityPercent(meanP);
   const majority = Math.ceil(n / 2);
   const base = { score: meanP, detectedCount, clearCount, cannotCount, heuristicFlagged };
   if (detectedCount >= majority && detectedCount > clearCount) {

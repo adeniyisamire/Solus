@@ -1,5 +1,7 @@
 # Case matrix and answer key (facilitator only — do not show participants)
 
+> **ARCHIVED PRE-AI KIT — NOT RUN.** The planned 2026-12-21 trial was not run; no participant data exist. These static cases quote the archived checklist-only baseline (0/40 fakes detected; 53.8% abstention), not the current on-device AI benchmark added 2026-12-22. Do not reuse for new data collection without updating the displays, packet, and checks.
+
 **How to use this file.** Keep this page away from participants until after they click **Finish session** and read the debrief. It explains the six constructed cases, the best-supported answer for each, the common wrong turns, and how the instrument classifies action choices for analysis.
 
 **Honesty notes that apply to every case**
@@ -7,7 +9,7 @@
 - All six scenarios, people, accounts, files, and records are **constructed examples** written for this trial. Nothing described is a real incident.
 - The **Single Trust Score** values and labels are **fixed illustrative stimuli** for a generic composite-score display. They are not a real product, not a Solus output, and not a measurement.
 - The **Separated Evidence** cards are constructed to follow the documented labels and behavior of the Solus prototype. They are **static examples**, not live app output and not trial results.
-- The only measured benchmark numbers quoted in the displays are from the recorded System A held-out external benchmark: **n=80 face images (40 fake / 40 real)**, fixed rule detected **0 of 40 fake images**, abstained on **53.8%** overall (67.5% fake, 40.0% real), AUROC 0.73. The dataset has a disclosed class confound (all fakes were 1024×1024 JPEG; reals mixed PNG/JPEG at 333–1024 px). The prototype is **not a validated detector**.
+- The only measured benchmark numbers quoted in the displays are from the archived pre-AI checklist-only System A benchmark: **n=80 face images (40 fake / 40 real)**, fixed rule detected **0 of 40 fake images**, abstained on **53.8%** overall (67.5% fake, 40.0% real), AUROC 0.73. The dataset has a disclosed class confound (all fakes were 1024×1024 JPEG; reals mixed PNG/JPEG at 333–1024 px). The current AI pipeline's schema-2 benchmark postdates this kit. System A remains **BUILT NOT VALIDATED** in both cases.
 - The trial tests how people read the two display formats on these constructed cases. It does **not** measure detection accuracy.
 
 **How options are stored.** The instrument shuffles the order of diagnostic and action options every time a case is rendered, so never cue a participant by "A/B/C/D". The IDs below (`d1`–`d4`, `a1`–`a4`) are internal codes stored in the exports. The analyzer maps action options to `correct`, `over_trust`, `over_caution`, or `other`.

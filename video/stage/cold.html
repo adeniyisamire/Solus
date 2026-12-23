@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solus video — cold open</title>
+<style>
+@font-face { font-family: "Geist Variable"; font-weight: 100 900; font-display: block; src: url("/assets/fonts/geist-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: block; src: url("/assets/fonts/plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: block; src: url("/assets/fonts/plex-mono-500.woff2") format("woff2"); }
+:root { --bg:#06070a; --panel:#0b0d12; --line:rgba(255,255,255,.13); --text:#f4f6fa; --warm:#f5f2ec; --muted:#9aa3b5; --faint:#6e778a; --orange:#ff7943; --blue:#8bb4ff; --green:#7fe3b4; --amber:#ffc078; --red:#ff9c9c; --lav:#c9b8ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Geist Variable", "Segoe UI", sans-serif; }
+body { position: relative; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(52% 46% at 84% -6%, rgba(255,121,67,.16), transparent 64%),
+  radial-gradient(46% 40% at 2% 26%, rgba(95,135,255,.13), transparent 64%),
+  radial-gradient(40% 36% at 56% 108%, rgba(127,227,180,.08), transparent 70%),
+  var(--bg); }
+.bg::after { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px); background-size: 84px 84px; mask-image: radial-gradient(75% 80% at 50% 42%, #000 15%, transparent 92%); }
+.vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 220px 40px rgba(0,0,0,.55); }
+.top { position: absolute; top: 44px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 13px; font-size: 25px; font-weight: 600; letter-spacing: -.03em; color: var(--warm); }
+.brand .dot { width: 14px; height: 14px; border-radius: 3px; background: var(--orange); box-shadow: 0 0 24px rgba(255,121,67,.7); }
+.brand small { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 14px; letter-spacing: .04em; color: var(--faint); border-left: 1px solid var(--line); padding-left: 16px; margin-left: 6px; }
+.ep { font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.chapter { position: absolute; top: 114px; left: 72px; display: flex; align-items: center; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #c8c4c0; z-index: 5; }
+.chapter::before { content:""; width: 34px; height: 2px; background: var(--orange); }
+.chapter b { color: var(--orange); font-weight: 500; }
+.src { position: absolute; bottom: 34px; left: 72px; right: 72px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .02em; color: var(--faint); z-index: 6; display: flex; justify-content: space-between; align-items: center; }
+.src b { color: var(--muted); font-weight: 400; }
+
+.stage { position: absolute; inset: 0; }
+.pane { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease, transform .6s cubic-bezier(.22,.85,.3,1); }
+.pane.on { opacity: 1; }
+
+/* stats */
+#stats { display: flex; align-items: center; justify-content: center; gap: 44px; padding-top: 26px; }
+.stat { width: 820px; padding: 46px 52px 42px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(18,21,29,.93), rgba(9,11,16,.93)); box-shadow: 0 40px 90px rgba(0,0,0,.5); opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .55s ease, transform .65s cubic-bezier(.22,.85,.3,1); position: relative; overflow: hidden; }
+.stat.on { opacity: 1; transform: none; }
+.stat::before { content:""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); opacity: .9; }
+.stat .kick { font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+.stat .num { font-size: 176px; line-height: .95; font-weight: 580; letter-spacing: -.065em; color: var(--warm); margin: 26px 0 12px; font-variant-numeric: tabular-nums; }
+.stat .num em { font-style: normal; color: var(--accent); }
+.stat .label { font-size: 27px; line-height: 1.28; color: #d7dae2; letter-spacing: -.02em; max-width: 22ch; }
+.stat .label strong { color: var(--warm); font-weight: 600; }
+.stat .foot { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; font-size: 14.5px; line-height: 1.55; color: var(--faint); }
+.stat .foot b { color: var(--muted); font-weight: 400; }
+.stat.s1 { --accent: var(--orange); }
+.stat.s2 { --accent: var(--blue); }
+
+/* black-box dial */
+#dial { display: flex; align-items: center; justify-content: center; gap: 110px; }
+.dial-card { width: 700px; text-align: center; position: relative; }
+.dial-kick { font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.dial-wrap { position: relative; width: 360px; height: 360px; margin: 30px auto 12px; }
+.dial-wrap svg { width: 360px; height: 360px; transform: rotate(-135deg); }
+.dial-wrap .track { fill: none; stroke: rgba(255,255,255,.09); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 706.8 942.5; }
+.dial-wrap .fill { fill: none; stroke: var(--green); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 0 942.5; transition: stroke-dasharray 1.15s cubic-bezier(.2,.8,.2,1), stroke .3s; filter: drop-shadow(0 0 14px rgba(127,227,180,.35)); }
+.dial-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.dial-num b { font-size: 124px; font-weight: 600; letter-spacing: -.06em; color: var(--warm); line-height: 1; font-variant-numeric: tabular-nums; }
+.dial-num span { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .18em; color: var(--faint); margin-top: 8px; }
+.dial-label { font-size: 31px; color: #d7dae2; letter-spacing: -.025em; margin-top: 8px; }
+.dial-ill { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--faint); margin-top: 12px; letter-spacing: .06em; }
+.dial-card.glitch .dial-wrap { animation: shake .42s linear; }
+.dial-card.glitch .fill { stroke: var(--red) !important; }
+.dial-card.glitch .dial-num b { color: var(--red); }
+@keyframes shake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-9px,3px)} 40%{transform:translate(8px,-4px)} 60%{transform:translate(-6px,-2px)} 80%{transform:translate(5px,2px)} }
+.stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-7deg) scale(1.25); opacity: 0; border: 4px solid var(--red); color: var(--red); font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: .1em; padding: 12px 24px; border-radius: 10px; background: rgba(6,7,10,.82); transition: opacity .25s ease, transform .3s cubic-bezier(.2,1.4,.4,1); white-space: nowrap; }
+.stamp.on { opacity: 1; transform: translate(-50%,-50%) rotate(-7deg) scale(1); }
+.dial-why { width: 640px; display: flex; flex-direction: column; gap: 18px; }
+.why-row { display: flex; gap: 16px; align-items: center; padding: 20px 24px; border-radius: 14px; border: 1px solid var(--line); background: rgba(11,13,19,.86); font-size: 23px; color: #cfd4df; letter-spacing: -.015em; opacity: 0; transform: translateX(22px); transition: all .45s cubic-bezier(.2,.8,.2,1); }
+.why-row.on { opacity: 1; transform: none; }
+.why-row .x { font-family: "IBM Plex Mono", monospace; color: var(--red); font-size: 17px; letter-spacing: .08em; }
+.why-row .q { color: var(--muted); font-size: 19px; }
+.why-row.dim { opacity: .35 !important; }
+
+/* hero */
+#hero { display: flex; flex-direction: column; justify-content: center; padding: 0 132px; }
+.hero-kick { font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: .15em; text-transform: uppercase; color: #c8c4c0; display: flex; align-items: center; gap: 14px; opacity: 0; transform: translateY(14px); transition: all .5s ease; }
+.hero-kick::before { content:""; width: 42px; height: 2px; background: var(--orange); }
+.hero-kick.on { opacity: 1; transform: none; }
+h1 { margin: 24px 0 0; font-size: 168px; line-height: .92; letter-spacing: -.065em; font-weight: 560; color: var(--warm); opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .7s cubic-bezier(.22,.85,.3,1); }
+h1.on { opacity: 1; transform: none; }
+h1 em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--orange); letter-spacing: -.055em; }
+.hero-sub { font-size: 31px; line-height: 1.35; color: #b9bdc7; max-width: 44ch; margin-top: 34px; letter-spacing: -.02em; opacity: 0; transform: translateY(16px); transition: all .55s ease; }
+.hero-sub.on { opacity: 1; transform: none; }
+.chips3 { display: flex; gap: 18px; margin-top: 44px; }
+.chip3 { display: flex; align-items: center; gap: 14px; padding: 18px 26px; border-radius: 12px; border: 1px solid var(--line); background: rgba(12,15,22,.9); font-family: "IBM Plex Mono", monospace; font-size: 16.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--warm); opacity: 0; transform: translateY(18px) scale(.97); transition: all .5s cubic-bezier(.2,.9,.3,1); }
+.chip3.on { opacity: 1; transform: none; }
+.chip3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }
+.chip3 b { font-weight: 500; color: var(--c); margin-right: 2px; }
+.chip3.c1 { --c: var(--blue); } .chip3.c2 { --c: var(--amber); } .chip3.c3 { --c: var(--orange); }
+.hintbar { position: absolute; bottom: 92px; left: 72px; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.28); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="vignette"></div>
+<div class="top">
+  <div class="brand"><span class="dot"></span>Solus<small>Evidence, not assurances.</small></div>
+  <div class="ep">2027 Presidential SI Challenge · Trailblazer Track</div>
+</div>
+<div class="chapter"><b>01</b> Why this matters</div>
+
+<section id="stats" class="pane">
+  <div class="stat s1" id="stat1">
+    <div class="kick">Reported fraud losses · 2023</div>
+    <div class="num">$10B<em>+</em></div>
+    <div class="label">U.S. consumers reported losing <strong>over $10 billion</strong> to fraud in 2023.</div>
+    <div class="foot"><b>FTC press release, Feb 9, 2024 [1]</b><br>Up 14% from 2022 · not a Solus estimate</div>
+  </div>
+  <div class="stat s2" id="stat2">
+    <div class="kick">One deepfake video call · 2024</div>
+    <div class="num">$25M</div>
+    <div class="label">Lost by a multinational engineering firm in <strong>one deepfake video-call scam</strong>.</div>
+    <div class="foot"><b>CNN, Feb 4, 2024 [2]</b><br>Hong Kong · finance worker · reported case</div>
+  </div>
+</section>
+
+<section id="dial" class="pane">
+  <div class="dial-card" id="dialCard">
+    <div class="dial-kick">Most tools answer with…</div>
+    <div class="dial-wrap">
+      <svg viewBox="0 0 360 360"><circle class="track" cx="180" cy="180" r="150"/><circle class="fill" id="dialFill" cx="180" cy="180" r="150"/></svg>
+      <div class="dial-num"><b id="dialNum">0</b><span>TRUST SCORE</span></div>
+    </div>
+    <div class="dial-label">One confident number.</div>
+    <div class="dial-ill">Illustrative black box — not a Solus output, not a measurement.</div>
+    <div class="stamp" id="stamp">✕ EVIDENCE HIDDEN</div>
+  </div>
+  <div class="dial-why">
+    <div class="why-row" id="why1"><span class="x">?</span><span>What was actually measured?</span></div>
+    <div class="why-row" id="why2"><span class="x">?</span><span>What does it not prove? <span class="q">Which limits apply?</span></span></div>
+    <div class="why-row" id="why3"><span class="x">?</span><span>What can it not determine? <span class="q">Where must it abstain?</span></span></div>
+  </div>
+</section>
+
+<section id="hero" class="pane">
+  <div class="hero-kick" id="hk">Solus · narrow SI (Super Intelligence) for digital evidence</div>
+  <h1 id="h1">Evidence,<br><em>not assurances.</em></h1>
+  <div class="hero-sub" id="hs">Three separate questions about digital trust, answered on your device — with the evidence, the limits, and the abstentions kept visible.</div>
+  <div class="chips3">
+    <div class="chip3 c1" id="c1"><b>01</b><i></i>Here is the evidence</div>
+    <div class="chip3 c2" id="c2"><b>02</b><i></i>What it does not prove</div>
+    <div class="chip3 c3" id="c3"><b>03</b><i></i>What it cannot determine</div>
+  </div>
+</section>
+
+<div class="src">
+  <span id="srcLine"><b>Sources:</b> FTC [1] · CNN [2] · evidence object labels shown with the live build</span>
+  <span>Solus · live system demo · no benchmark images shown</span>
+</div>
+<div class="hintbar" id="hintbar">Pre-roll</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const timers = [];
+const T = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
+window.play = function () {
+  timers.forEach(clearTimeout); timers.length = 0;
+  // 0.0–1.0 pre-roll
+  T(950, () => { $('stats').classList.add('on'); $('hintbar').textContent = 'Two reported harms · sources on screen'; });
+  // s0a: 1.0–11.24 — first stat ~1.0, second stat ~6.3
+  T(1000, () => $('stat1').classList.add('on'));
+  T(6100, () => $('stat2').classList.add('on'));
+  // s0b: 11.24–21.10 — "most tools answer with one confident number" ≈ 11.24–13.95; "Solus answers differently" ≈ 13.95–14.95
+  T(11300, () => {
+    $('stats').classList.remove('on');
+    $('hintbar').textContent = 'An illustrative black box · not a Solus output';
+  });
+  T(11650, () => { $('dial').classList.add('on'); });
+  T(11900, () => {
+    const fill = $('dialFill'); const num = $('dialNum'); const start = performance.now();
+    const step = (now) => { const t = Math.min(1, (now - start) / 1100); const e = 1 - Math.pow(1 - t, 3); const v = Math.round(87 * e); num.textContent = String(v); fill.style.strokeDasharray = `${(706.8 * (v / 100)).toFixed(1)} 942.5`; if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  T(13300, () => { $('dialCard').classList.add('glitch'); $('stamp').classList.add('on'); });
+  T(13420, () => { $('why1').classList.add('on'); });
+  T(13660, () => { $('why2').classList.add('on'); });
+  T(13900, () => { $('why3').classList.add('on'); });
+  // hero appears as "Solus answers differently" lands (~14.5s); chips land with the three-part promise
+  T(14520, () => { $('dial').classList.remove('on'); $('hintbar').textContent = 'Solus answers differently'; });
+  T(14650, () => { $('hero').classList.add('on'); $('hk').classList.add('on'); });
+  T(14850, () => { $('h1').classList.add('on'); });
+  T(15150, () => { $('hs').classList.add('on'); });
+  T(15280, () => { $('c1').classList.add('on'); });
+  T(16650, () => { $('c2').classList.add('on'); });
+  T(18880, () => { $('c3').classList.add('on'); });
+};
+</script>
+</body>
+</html>

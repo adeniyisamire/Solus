@@ -10,16 +10,32 @@ import {
 } from './logs.js';
 import {
   analyzeImageFile, analyzeVideoFile, VERDICT, SUPPORTED_IMAGE, SUPPORTED_VIDEO,
-  AI_MODEL, AI_THRESHOLD_DETECTED, AI_THRESHOLD_CLEAR, MEDIA_MODEL_VERSION,
+  AI_MODEL, AI_THRESHOLD_DETECTED, AI_THRESHOLD_CLEAR, MEDIA_MODEL_VERSION, formatProbabilityPercent,
 } from './media.js';
 import {
   buildExplanation, verifyExplanation, answerQuestion, runAdversarialTests, EXPLANATION_VERSION,
 } from './explain.js';
 import { buildReport, reportToMarkdown, findCompositeKeys } from './report.js';
+import { LIMITS, REPORT_TYPES, preflightFile, validateReportDraft, formatLimit } from './validation.js';
 
 const THESIS = 'Solus separates media-manipulation, file-integrity, and authorized security evidence — and never collapses them into one trust score.';
+const BRAND_LOCKUP = 'SOLUS / Digital Trust. Cybersecurity. Intelligence.';
+const BETA_NOTICE = 'Public beta: prototype for evaluation. System A is BUILT, NOT VALIDATED. Do not submit sensitive files, logs, or personal data. Results are evidence for human review, never proof.';
 const RETENTION_DAYS = 7;
+const REPORT_RETENTION_DAYS = 90;
 const HISTORY_KEY = 'solus.history.v1';
+const OFFLINE_PACK_URLS = [
+  'assets/models/communityforensics-vit-int8.onnx',
+  'assets/vendor/ort/ort.wasm.min.js',
+  'assets/vendor/ort/ort-wasm-simd-threaded.mjs',
+  'assets/vendor/ort/ort-wasm-simd-threaded.wasm',
+];
+const FEEDBACK_DEFAULT = { type: 'bug', title: '', details: '', system: 'not_applicable', outcome: '', contact: '', consent: false, website: '' };
+const ADMIN_DEFAULT = {
+  checked: false, loading: false, available: true, authenticated: false, user: null, csrfToken: null,
+  reports: [], counts: {}, total: 0, filterStatus: '', filterType: '', q: '', audit: [], showAudit: false,
+  error: '', notice: '', submitting: false,
+};
 const DEMO_MEDIA = {
   real: {
     label: 'Load demo real portrait',
@@ -62,7 +78,13 @@ const state = {
   verifyMediaFile: null,
   busy: '',
   error: '',
+  logError: '',
   verifyError: '',
+  betaInfoOpen: false,
+  feedback: { draft: { ...FEEDBACK_DEFAULT }, busy: false, error: '', field: '', reference: '' },
+  admin: { ...ADMIN_DEFAULT },
+  currentRoute: null,
+  offlinePack: 'idle',
 };
 
 /* ------------------------------ helpers ------------------------------ */
@@ -74,10 +96,55 @@ const shortHash = (h, n = 16) => h ? `${h.slice(0, n)}…` : '—';
 
 function toast(msg) {
   const box = $('#toast');
+  if (!box) return;
   const div = document.createElement('div');
   div.textContent = msg;
   box.appendChild(div);
-  setTimeout(() => div.remove(), 3200);
+  setTimeout(() => div.remove(), 3800);
+}
+
+let liveTimer = null;
+function announce(msg) {
+  const live = $('#live');
+  if (!live) return;
+  live.textContent = '';
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => { live.textContent = String(msg || ''); }, 30);
+}
+
+async function readApiJson(res) {
+  let data = null;
+  try { data = await res.json(); } catch { data = null; }
+  return data;
+}
+
+function reportTypeLabel(type) {
+  return REPORT_TYPES.find((t) => t.value === type)?.label || 'Report';
+}
+
+const REPORT_STATUSES = Object.freeze([
+  { value: 'new', label: 'New' },
+  { value: 'triaged', label: 'Triaged' },
+  { value: 'planned', label: 'Planned' },
+  { value: 'in_progress', label: 'In progress' },
+  { value: 'resolved', label: 'Resolved' },
+  { value: 'closed', label: 'Closed' },
+]);
+function reportStatusLabel(status) {
+  return REPORT_STATUSES.find((s) => s.value === status)?.label || status || 'New';
+}
+function statusTone(status) {
+  if (status === 'resolved') return 'ok';
+  if (status === 'closed') return 'neutral';
+  if (status === 'in_progress' || status === 'planned' || status === 'triaged') return 'warn';
+  return 'info';
+}
+function fieldError(field, id) {
+  return state.feedback.field === field && state.feedback.error
+    ? `<p class="field-error" id="${id}">${esc(state.feedback.error)}</p>` : '';
+}
+function invalidAttr(field) {
+  return state.feedback.field === field ? ' aria-invalid="true"' : '';
 }
 
 function download(filename, text, type = 'application/octet-stream') {
@@ -393,6 +460,7 @@ function startOrbit() {
     if (!btn) return;
     btn.textContent = paused ? 'Resume motion' : 'Pause motion';
     btn.setAttribute('aria-label', paused ? 'Resume the hero animation' : 'Pause the hero animation');
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
   }
   function setPaused(next) {
     paused = !!next;
@@ -437,19 +505,24 @@ function viewHome() {
   return `
   <section class="hero">
     <div class="hero-copy">
+      <div class="brand-lockup" data-brand-lockup>SOLUS / Digital Trust. Cybersecurity. Intelligence.</div>
+      <div class="beta-disclaimer" role="note" aria-label="Public beta notice">
+        <span class="beta-pill">PUBLIC BETA</span>
+        <span>${esc(BETA_NOTICE)}</span>
+      </div>
       <div class="eyebrow">Solus · narrow SI for digital evidence</div>
       <h1><span class="hero-line">Evidence,</span><span class="hero-line">not <em>assurances.</em></span></h1>
       <p class="lede">Three separate questions about digital trust — media manipulation, file integrity, and defensive log patterns — answered separately, on your device, with the limits stated.</p>
       <div class="thesis-box">${esc(THESIS)}</div>
       <div class="btn-row">
-        <a class="btn primary" href="#/console">Open the Evidence Console <span aria-hidden="true">→</span></a>
-        <a class="btn" href="#/verify">Verify a Trust Card</a>
-        <a class="btn ghost" href="#/how">How it works</a>
+        <a class="btn primary" href="#/dashboard">Open local dashboard <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#/console">Evidence Console</a>
+        <a class="btn ghost" href="#/verify">Verify a Trust Card</a>
       </div>
       <div class="hero-flags" aria-label="System properties">
-        <span>ON-DEVICE AI</span><span>NO CLOUD</span><span>NO LLM</span><span>NO UPLOADS</span><span>NO COMPOSITE SCORE</span>
+        <span>ON-DEVICE AI</span><span>NO CLOUD INFERENCE</span><span>NO LLM</span><span>NO FILE UPLOADS</span><span>NO COMPOSITE SCORE</span>
       </div>
-      <p class="hint">Runs entirely in your browser. No accounts, no telemetry. Every claim on this site matches the numbers registry; anything not yet measured says so.</p>
+      <p class="hint">Media and logs are read and analyzed in your browser. No account is needed for analysis. Optional text feedback is sent to the beta server only when you explicitly choose to submit it. Every claim on this site matches the numbers registry; anything not yet measured says so.</p>
     </div>
     <div class="hero-visual">
       <div class="hero-stage">
@@ -599,7 +672,7 @@ function viewHome() {
     <div class="card" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
       <div>
         <h3 style="margin-bottom:4px">Try the real thing — not a video of it.</h3>
-        <p class="small muted" style="margin:0">Upload media, sign and verify a Trust Card, and run the log rules on labeled synthetic logs. All of it executes locally in this page.</p>
+        <p class="small muted" style="margin:0">Choose a local media file, sign and verify a Trust Card, and run the log rules on labeled synthetic logs. All of it executes locally in this page.</p>
       </div>
       <div class="btn-row">
         <a class="btn primary" href="#/console">Open Evidence Console</a>
@@ -682,7 +755,7 @@ function viewHow() {
 
   <section class="section">
     <div class="section-head"><div><h2>What each system cannot establish</h2></div></div>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table><caption class="sr-only">Questions each Solus system answers and does not answer</caption>
       <thead><tr><th>Question</th><th>System A · Media</th><th>System B · Provenance</th><th>System C · Security</th></tr></thead>
       <tbody>
         <tr><td>Is the media manipulated?</td><td>Gives an on-device AI + checklist verdict or abstains</td><td>Does not answer this at all</td><td>Does not answer this at all</td></tr>
@@ -716,7 +789,7 @@ function renderMediaResult(m) {
   const ai = m.ai || {};
   const hasAi = ai.status === 'ok' && Number.isFinite(Number(ai.probability));
   const probTxt = hasAi ? Number(ai.probability).toFixed(6) : 'Not computed';
-  const probPct = hasAi ? `${(Number(ai.probability) * 100).toFixed(3)}%` : '—';
+  const probPct = hasAi ? formatProbabilityPercent(ai.probability) : '—';
   const logitTxt = hasAi && ai.logit !== undefined && ai.logit !== null ? Number(ai.logit).toFixed(4) : '—';
   const heur = m.heuristic || {};
   const aiTiming = hasAi && ai.inferenceMs !== undefined
@@ -725,7 +798,7 @@ function renderMediaResult(m) {
   const framesHtml = m.frames?.length ? `
     <div class="panel" style="margin-top:12px">
       <h3>Sampled video frames</h3>
-      <div class="table-wrap"><table><thead><tr><th>Time (s)</th><th class="num">AI fake prob.</th><th>AI class</th><th>Checklist verdict</th><th class="num">Inference ms</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">Sampled video frames with separate AI probability, class, checklist verdict, and inference time</caption><thead><tr><th>Time (s)</th><th class="num">AI fake prob.</th><th>AI class</th><th>Checklist verdict</th><th class="num">Inference ms</th></tr></thead><tbody>
         ${m.frames.map((f) => `<tr><td>${esc(f.time)}</td><td class="num">${Number(f.probability).toFixed(6)}</td><td>${esc(f.classification)}</td><td>${esc(f.verdict)}</td><td class="num">${f.inferenceMs !== undefined ? esc(f.inferenceMs) : '—'}</td></tr>`).join('')}
       </tbody></table></div>
       <p class="hint">Sampled frames only; audio is not analyzed. Video detection has not been benchmarked.</p>
@@ -776,7 +849,7 @@ function renderMediaResult(m) {
     <div class="panel" style="margin-top:12px">
       <h3>Supporting signal checks — separate from the AI <span class="tag">A-EV-1 … A-EV-4</span></h3>
       <p class="small" style="margin:0 0 8px"><strong>Checklist verdict:</strong> ${esc(heur.verdict || 'not run')} · <strong>Checklist score</strong> ${heur.score === null || heur.score === undefined ? 'not computed' : esc(heur.score)} · <strong>Notable signals</strong> ${esc(m.notableCount ?? heur.notableCount ?? 0)}. ${esc(heur.reason || '')}</p>
-      ${m.signals?.length ? `<div class="table-wrap"><table><thead><tr><th>ID</th><th>Supporting signal</th><th>Observed</th><th class="num">Norm.</th></tr></thead><tbody>
+      ${m.signals?.length ? `<div class="table-wrap"><table><caption class="sr-only">Observed signal checklist rows</caption><thead><tr><th>ID</th><th>Supporting signal</th><th>Observed</th><th class="num">Norm.</th></tr></thead><tbody>
         ${m.signals.map((s) => `<tr><td class="mono tiny">${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.value)}</td><td class="num">${esc(s.normalized)}</td></tr>`).join('')}
       </tbody></table></div>
       <div class="tiny muted" style="margin-top:8px">${m.signals.map((s) => `<p style="margin:0 0 4px"><strong>${esc(s.id)}</strong> ${esc(s.plain)}</p>`).join('')}</div>`
@@ -900,7 +973,7 @@ function viewConsole() {
       <div><span class="system-label sys-a">1 · Media Security</span> <span class="tag unvalidated">PROTOTYPE · BUILT, NOT VALIDATED</span></div>
       <span class="tiny muted">System A only · local processing</span>
     </div>
-    <p class="small muted" style="margin-top:10px">Choose an image (JPEG, PNG, WebP) or a video (MP4, WebM, MOV). Nothing is uploaded. Audio is not analyzed.</p>
+    <p class="small muted" style="margin-top:10px">Choose an image (JPEG, PNG, WebP; up to ${formatLimit(LIMITS.imageBytes)}) or a video (MP4, WebM, MOV; up to ${formatLimit(LIMITS.videoBytes)}). File type and magic bytes are checked before reading. Nothing is uploaded. Audio is not analyzed.</p>
     <div class="grid two">
       <div>
         <label class="field" for="media-file">Media file</label>
@@ -918,7 +991,7 @@ function viewConsole() {
     </div>
     ${state.busy === 'media' ? `<div class="callout small" style="margin-top:10px" role="status">${esc(state.mediaStage || 'Preparing on-device analysis…')}</div>` : ''}
     ${state.error ? `<div class="callout" style="margin-top:10px;border-color:#7a2f2f;color:#ffb3b3">${esc(state.error)}</div>` : ''}
-    <div style="margin-top:14px">${m ? renderMediaResult(m) : '<div class="callout">No data for this system. Run a media check to see a System A verdict.</div>'}</div>
+    <div id="media-result" role="region" aria-label="System A media result" aria-live="polite" style="margin-top:14px">${m ? renderMediaResult(m) : '<div class="callout">No data for this system. Run a media check to see a System A verdict.</div>'}</div>
   </div>
 
   <div class="card section" id="sec-provenance">
@@ -944,12 +1017,13 @@ function viewConsole() {
       <div><span class="system-label sys-c">3 · Cybersecurity Monitoring</span> <span class="tag actual">BUILT AND VERIFIED</span></div>
       <span class="tiny muted">System C only · supplied logs, never live monitoring</span>
     </div>
-    <p class="small muted" style="margin-top:10px">Analyze only logs you are authorized to inspect. This tool does not scan networks, exploit anything, or monitor any system.</p>
+    <p class="small muted" style="margin-top:10px">Analyze only logs you are authorized to inspect. This tool does not scan networks, exploit anything, or monitor any system. Log files are limited to ${formatLimit(LIMITS.logFileBytes)}; pasted logs are limited to ${LIMITS.pastedLogChars.toLocaleString()} characters.</p>
     <div class="grid two">
       <div>
-        <label class="field" for="log-file">Log file (JSON Lines or CSV)</label>
-        <input type="file" id="log-file" accept=".jsonl,.json,.csv,.txt,application/json,text/csv" />
+        <label class="field" for="log-file">Log file (JSON Lines, JSON, CSV, or text)</label>
+        <input type="file" id="log-file" accept=".jsonl,.json,.csv,.txt,application/json,text/csv,text/plain" />
         <div class="hint">${state.pendingLogFile ? `Selected: <strong>${esc(state.pendingLogFile.name)}</strong> (${fmtBytes(state.pendingLogFile.size)})` : 'Required fields: event_id, timestamp, event_type, user.'}</div>
+        ${state.logError ? `<div class="callout error-callout small" role="alert" style="margin-top:8px">${esc(state.logError)}</div>` : ''}
         <div class="btn-row" style="margin-top:10px">
           <button class="btn primary" data-action="analyze-logs" ${state.pendingLogFile || state.pastedLogs.trim() ? '' : 'disabled'}>${state.busy === 'logs' ? 'Analyzing…' : 'Analyze logs'}</button>
           <button class="btn amber" data-action="load-sample-logs">${state.busy === 'sample' ? 'Loading…' : 'Load synthetic sample logs'}</button>
@@ -957,13 +1031,13 @@ function viewConsole() {
       </div>
       <div>
         <label class="field" for="pasted-logs">…or paste logs here</label>
-        <textarea id="pasted-logs" placeholder='{"event_id":"EVT-1","timestamp":"2026-11-22T10:00:00Z","event_type":"auth_failure","user":"u1","ip":"192.0.2.10"}'>${esc(state.pastedLogs)}</textarea>
-        <div class="hint">Pasted text stays in this browser tab and is treated as untrusted data.</div>
+        <textarea id="pasted-logs" maxlength="${LIMITS.pastedLogChars}" placeholder='{"event_id":"EVT-1","timestamp":"2026-11-22T10:00:00Z","event_type":"auth_failure","user":"u1","ip":"192.0.2.10"}'>${esc(state.pastedLogs)}</textarea>
+        <div class="hint">Pasted text stays in this browser tab, is treated as untrusted data, and is capped at ${LIMITS.pastedLogChars.toLocaleString()} characters.</div>
       </div>
     </div>
-    <div style="margin-top:14px">${renderSecurity(s)}</div>
+    <div id="security-result" role="region" aria-label="System C security result" aria-live="polite" style="margin-top:14px">${renderSecurity(s)}</div>
     ${s ? `<details class="details panel" style="margin-top:10px"><summary>Audit log (${s.audit.length} rows)</summary>
-      ${s.audit.length ? `<div class="table-wrap"><table><thead><tr><th>Alert</th><th>Rule</th><th>Window</th><th>Evidence IDs</th><th>Risk</th><th>Review</th><th>Data source</th></tr></thead><tbody>
+      ${s.audit.length ? `<div class="table-wrap"><table><caption class="sr-only">System C alert audit rows</caption><thead><tr><th>Alert</th><th>Rule</th><th>Window</th><th>Evidence IDs</th><th>Risk</th><th>Review</th><th>Data source</th></tr></thead><tbody>
       ${s.audit.map((r) => `<tr><td class="mono tiny">${esc(r.alertId)}</td><td>${esc(r.ruleId)} v${esc(r.ruleVersion)}</td><td class="tiny">${esc(fmtTime(r.eventWindow[0]))} → ${esc(fmtTime(r.eventWindow[1]))}</td><td class="mono tiny">${esc(r.evidenceEventIds.slice(0, 4).join(', '))}${r.evidenceEventIds.length > 4 ? '…' : ''}</td><td>${esc(r.risk)}</td><td>${esc(r.reviewStatus)}</td><td class="tiny">${esc(r.dataSource)}</td></tr>`).join('')}
       </tbody></table></div>` : '<p class="small muted">No alerts, so no alert audit rows.</p>'}
     </details>` : ''}
@@ -1017,7 +1091,7 @@ function viewConsole() {
     <div class="section-head"><div><div class="eyebrow">Privacy-conscious history</div><h2>Recent results on this device</h2><p>Summaries only — never file contents. Kept for ${RETENTION_DAYS} days in this browser and deleted automatically after that.</p></div>
       <div class="btn-row"><button class="btn small" data-action="export-history">Export history</button><button class="btn small danger" data-action="delete-history">Delete all history</button></div>
     </div>
-    ${state.history.length ? `<div class="table-wrap"><table><thead><tr><th>When</th><th>System</th><th>Result</th><th>Detail</th></tr></thead><tbody>
+    ${state.history.length ? `<div class="table-wrap"><table><caption class="sr-only">Local result history for this browser</caption><thead><tr><th>When</th><th>System</th><th>Result</th><th>Detail</th></tr></thead><tbody>
       ${state.history.map((h) => `<tr><td class="tiny nowrap">${esc(fmtTime(h.at))}</td><td><span class="tag">${esc(h.system)}</span></td><td>${esc(h.title)}</td><td class="small muted">${esc(h.detail)}</td></tr>`).join('')}
     </tbody></table></div>` : '<div class="callout small">No history yet. Results you generate appear here.</div>'}
   </section>`;
@@ -1032,7 +1106,7 @@ function renderVerifyResult() {
       <span class="system-label sys-b">System B status</span>
       <h3 style="margin-top:8px">${esc(p.status.label)}</h3>
       <p class="sub" style="margin:0 0 10px">${esc(p.fileName || '')} ${p.reason ? `· ${esc(p.reason)}` : ''}</p>
-      <div class="table-wrap"><table><thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">Trust Card verification checks</caption><thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody>
         ${p.checks.map((c) => `<tr><td>${esc(c.name)}</td><td><span class="badge ${c.pass ? 'ok' : 'bad'}">${c.pass ? 'pass' : 'fail'}</span></td><td class="small muted">${esc(c.detail)}</td></tr>`).join('')}
       </tbody></table></div>
       <p class="small" style="margin:10px 0 4px"><strong>What it proves:</strong> ${esc(p.status.proves)}</p>
@@ -1062,7 +1136,7 @@ function viewVerify() {
       <p class="small muted">Choose any file. Solus hashes it and signs a versioned record. The card proves integrity at signing time; it does not assess content.</p>
       <label class="field" for="create-file">File to register</label>
       <input type="file" id="create-file" />
-      <div class="hint">${state.createFile ? `Selected: <strong>${esc(state.createFile.name)}</strong> (${fmtBytes(state.createFile.size)})` : 'No file selected yet.'}</div>
+      <div class="hint">${state.createFile ? `Selected: <strong>${esc(state.createFile.name)}</strong> (${fmtBytes(state.createFile.size)})` : `No file selected yet. Files up to ${formatLimit(LIMITS.signFileBytes)} can be signed in this browser.`}</div>
       <div class="btn-row" style="margin-top:10px">
         <button class="btn primary" data-action="create-card" ${state.createFile && key ? '' : 'disabled'}>${state.busy === 'create' ? 'Signing…' : 'Create Trust Card'}</button>
       </div>
@@ -1079,21 +1153,21 @@ function viewVerify() {
       <div>
         <label class="field" for="verify-card-file">Trust Card file (.json)</label>
         <input type="file" id="verify-card-file" accept=".json,application/json" />
-        <div class="hint">${state.verifyCardFile ? `Selected: <strong>${esc(state.verifyCardFile.name)}</strong>` : 'No card selected.'}</div>
+        <div class="hint">${state.verifyCardFile ? `Selected: <strong>${esc(state.verifyCardFile.name)}</strong>` : `No card selected. JSON files up to ${formatLimit(LIMITS.trustCardBytes)}.`}</div>
       </div>
       <div>
         <label class="field" for="verify-media-file">Media file to check</label>
         <input type="file" id="verify-media-file" />
-        <div class="hint">${state.verifyMediaFile ? `Selected: <strong>${esc(state.verifyMediaFile.name)}</strong> (${fmtBytes(state.verifyMediaFile.size)})` : 'No file selected.'}</div>
+        <div class="hint">${state.verifyMediaFile ? `Selected: <strong>${esc(state.verifyMediaFile.name)}</strong> (${fmtBytes(state.verifyMediaFile.size)})` : `No file selected. Files up to ${formatLimit(LIMITS.verifyMediaBytes)}.`}</div>
       </div>
     </div>
-    ${state.verifyError ? `<div class="callout" style="margin-top:10px;border-color:#7a2f2f;color:#ffb3b3">${esc(state.verifyError)}</div>` : ''}
+    ${state.verifyError ? `<div class="callout error-callout" role="alert" style="margin-top:10px">${esc(state.verifyError)}</div>` : ''}
     <div class="btn-row" style="margin-top:12px">
       <button class="btn primary" data-action="verify-card" ${state.busy === 'verify' ? 'disabled' : ''}>${state.busy === 'verify' ? 'Verifying…' : 'Verify'}</button>
       ${state.lastSigned ? `<button class="btn" data-action="verify-last">Verify latest signed card against its file</button>` : ''}
       <button class="btn ghost" data-action="prepare-demo">Prepare a synthetic demo card</button>
     </div>
-    ${renderVerifyResult()}
+    <div id="verify-result" role="region" aria-label="System B verification result" aria-live="polite">${renderVerifyResult()}</div>
   </div>
 
   <div class="card section">
@@ -1107,14 +1181,14 @@ function viewVerify() {
         <button class="btn small" data-action="tamper-schema">Unsupported schema → verify</button>
       </div>
     </div>
-    ${state.tamperResults.length ? `<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Test</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead><tbody>
+    ${state.tamperResults.length ? `<div class="table-wrap" style="margin-top:12px"><table><caption class="sr-only">Tamper test results</caption><thead><tr><th>Test</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead><tbody>
       ${state.tamperResults.map((t) => `<tr><td>${esc(t.name)}</td><td class="small muted">${esc(t.expected)}</td><td class="small muted">${esc(t.observed)}</td><td><span class="badge ${t.pass ? 'ok' : 'bad'}">${t.pass ? 'pass' : 'fail'}</span></td></tr>`).join('')}
     </tbody></table></div>` : '<p class="hint" style="margin-top:10px">No tamper test run yet in this session.</p>'}
   </div>
 
   <section class="section">
     <div class="section-head"><div><h2>The five provenance statuses</h2><p>Each status maps to one and only one meaning. An unavailable verifier is never a pass.</p></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Status</th><th>What it means</th><th>What it does not mean</th></tr></thead><tbody>
+    <div class="table-wrap"><table><caption class="sr-only">Trust Card verification status meanings</caption><thead><tr><th>Status</th><th>What it means</th><th>What it does not mean</th></tr></thead><tbody>
       ${Object.values(STATUS).map((s) => `<tr><td><span class="badge ${s.tone === 'ok' ? 'ok' : s.tone === 'bad' ? 'bad' : s.tone === 'warn' ? 'warn' : 'neutral'}">${esc(s.short)}</span></td><td class="small">${esc(s.proves)}</td><td class="small muted">${esc(s.doesNotProve)}</td></tr>`).join('')}
     </tbody></table></div>
   </section>`;
@@ -1129,7 +1203,7 @@ function viewBenchmarks() {
   const sysTable = (sys) => {
     const rows = entries.filter((e) => e.system === sys);
     if (!rows.length) return '<p class="small muted">No registry entries.</p>';
-    return `<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>Status</th><th>Source / date</th></tr></thead><tbody>
+    return `<div class="table-wrap"><table><caption class="sr-only">Numbers registry entries with status and source</caption><thead><tr><th>Metric</th><th>Value</th><th>Status</th><th>Source / date</th></tr></thead><tbody>
       ${rows.map((e) => `<tr><td><strong>${esc(e.metric)}</strong><div class="tiny muted">${esc(e.notes)}</div></td><td>${esc(e.value)}</td><td><span class="tag ${statusClass(e.status)}">${esc(e.status)}</span></td><td class="tiny muted">${esc(e.source)}<br>${esc(e.date ? fmtTime(e.date) : '')}</td></tr>`).join('')}
     </tbody></table></div>`;
   };
@@ -1173,7 +1247,7 @@ function viewBenchmarks() {
       <div class="card tight"><div class="tiny muted">SPECIFICITY · FIXED RULE</div><div class="stat" style="color:var(--green)">${f2(mm.specificity)}</div><div class="tiny muted">${mm.fp} of ${mm.classes.real_negative} real images flagged · FP ${mm.fp} · abstained ${pct1(mm.abstention.overall)}</div></div>
     </div>
     <div class="grid two" style="margin-top:14px">
-      <div class="table-wrap"><table><thead><tr><th>At the fixed rule (positive = Detected)</th><th class="num">Value</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">System A fixed-rule classification results at the pre-set thresholds</caption><thead><tr><th>At the fixed rule (positive = Detected)</th><th class="num">Value</th></tr></thead><tbody>
         <tr><td>AI cutoffs (fixed in code before this run)</td><td class="num">detected ≥ ${AI_THRESHOLD_DETECTED.toFixed(2)} · clear ≤ ${AI_THRESHOLD_CLEAR.toFixed(2)}</td></tr>
         <tr><td>True positives / false positives</td><td class="num">${mm.tp} / ${mm.fp}</td></tr>
         <tr><td>False negatives / true negatives</td><td class="num">${mm.fn} / ${mm.tn}</td></tr>
@@ -1182,7 +1256,7 @@ function viewBenchmarks() {
         <tr><td>Specificity / FPR / FNR</td><td class="num">${f2(mm.specificity)} / ${f2(mm.fpr)} / ${f2(mm.fnr)}</td></tr>
         <tr><td>Abstention overall (coverage)</td><td class="num">${pct1(mm.abstention.overall)} (${pct1(mm.abstention.coverage)} decided; selective risk ${pct1(mm.abstention.selectiveRiskAmongDecided)})</td></tr>
       </tbody></table></div>
-      <div class="table-wrap"><table><thead><tr><th>Three outcomes by true class</th><th class="num">Detected</th><th class="num">No detection</th><th class="num">Cannot determine</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">System A outcomes by true class</caption><thead><tr><th>Three outcomes by true class</th><th class="num">Detected</th><th class="num">No detection</th><th class="num">Cannot determine</th></tr></thead><tbody>
         <tr><td>Fake / deepfake (n=${mm.classes.fake_positive})</td><td class="num">${mm.outcomes.fake.detected}</td><td class="num">${mm.outcomes.fake.clear}</td><td class="num">${mm.outcomes.fake.cannot}</td></tr>
         <tr><td>Real (n=${mm.classes.real_negative})</td><td class="num">${mm.outcomes.real.detected}</td><td class="num">${mm.outcomes.real.clear}</td><td class="num">${mm.outcomes.real.cannot}</td></tr>
       </tbody></table>
@@ -1220,7 +1294,7 @@ function viewBenchmarks() {
     <div class="section-head"><div><span class="system-label sys-b">System B · Trust Card</span><h2 style="margin-top:10px">Deterministic tamper and verification tests</h2>
       <p>${esc(r?.runtime || '')} · ${esc(r?.ranAt ? fmtTime(r.ranAt) : '')} · <code>evidence/test_receipt.json</code></p></div></div>
     <div class="grid two">
-      <div class="table-wrap"><table><thead><tr><th>Case</th><th>Expected status</th><th>Result</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">Trust Card tamper test cases</caption><thead><tr><th>Case</th><th>Expected status</th><th>Result</th></tr></thead><tbody>
         <tr><td>Valid card + matching file</td><td>Valid signature and matching hash</td><td><span class="badge ok">pass</span></td></tr>
         <tr><td>Modified file</td><td>File integrity mismatch</td><td><span class="badge ok">pass</span></td></tr>
         <tr><td>Tampered signed field (name, timestamp, hash)</td><td>Invalid signature</td><td><span class="badge ok">pass</span></td></tr>
@@ -1247,7 +1321,7 @@ function viewBenchmarks() {
       <div class="card tight"><div class="tiny muted">LATENCY (DESKTOP)</div><div style="font-size:1.6rem;font-weight:750">${b.performance.medianLatencyMs.toFixed(2)} ms</div><div class="tiny muted">median · P95 ${b.performance.p95LatencyMs.toFixed(2)} ms</div></div>
     </div>
     <div class="grid two" style="margin-top:14px">
-      <div class="table-wrap"><table><thead><tr><th>Metric</th><th class="num">Validation (days 1–21)</th><th class="num">Held-out test (days 22–28)</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">System C log benchmark metrics for validation and held-out test windows</caption><thead><tr><th>Metric</th><th class="num">Validation (days 1–21)</th><th class="num">Held-out test (days 22–28)</th></tr></thead><tbody>
         <tr><td>Events analyzed in window</td><td class="num">${b.dataset.trainEvents}</td><td class="num">${b.dataset.testEvents}</td></tr>
         <tr><td>Labeled scenarios</td><td class="num">${b.validation.scenariosTotal}</td><td class="num">${b.test.scenariosTotal}</td></tr>
         <tr><td>Alerts</td><td class="num">${b.validation.alerts}</td><td class="num">${b.test.alerts}</td></tr>
@@ -1255,7 +1329,7 @@ function viewBenchmarks() {
         <tr><td>Precision</td><td class="num">${b.validation.precision.toFixed(2)}</td><td class="num">${b.test.precision.toFixed(2)}</td></tr>
         <tr><td>Recall</td><td class="num">${b.validation.recall.toFixed(2)}</td><td class="num">${b.test.recall.toFixed(2)}</td></tr>
       </tbody></table></div>
-      <div class="table-wrap"><table><thead><tr><th>Scenario type</th><th class="num">Validation detected</th><th class="num">Held-out detected</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">System C detection by scenario type</caption><thead><tr><th>Scenario type</th><th class="num">Validation detected</th><th class="num">Held-out detected</th></tr></thead><tbody>
         ${['brute_force', 'spray', 'unusual_login', 'config_change', 'bulk_access'].map((t) => {
           const v = valByType[t], tt = testByType[t];
           const unseen = t === 'config_change' ? ' <span class="tag planned">UNSEEN IN TUNING</span>' : '';
@@ -1271,7 +1345,7 @@ function viewBenchmarks() {
     <div class="section-head"><div><span class="system-label sys-d">System D · Explanation</span><h2 style="margin-top:10px">Adversarial and citation tests</h2>
       <p>Template-only engine. No language model is used, so no generated sentence can introduce an unsupported fact.</p></div></div>
     <div class="grid two">
-      <div class="table-wrap"><table><thead><tr><th>Adversarial case</th><th>Input</th><th>Expected</th><th>Result</th></tr></thead><tbody>
+      <div class="table-wrap"><table><caption class="sr-only">System D adversarial refusal cases</caption><thead><tr><th>Adversarial case</th><th>Input</th><th>Expected</th><th>Result</th></tr></thead><tbody>
         ${(adv?.cases || []).map((c) => `<tr><td class="tiny mono">${esc(c.id)} · ${esc(c.kind)}</td><td class="small">${esc(c.input)}</td><td>Refuse</td><td><span class="badge ${c.pass ? 'ok' : 'bad'}">${c.pass ? 'refused' : 'failed'}</span></td></tr>`).join('') || '<tr><td colspan="4" class="small muted">Adversarial results not loaded.</td></tr>'}
       </tbody></table></div>
       <div class="card tight">
@@ -1299,7 +1373,7 @@ function viewBenchmarks() {
 
   <section class="section">
     <div class="section-head"><div><h2>Whole-suite receipt</h2><p>${esc(reg('suite.total'))} <span class="tag actual">ACTUAL</span> · composite-score keys found: ${esc(reg('suite.separation'))}</p></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Group</th><th>Passed</th><th>Total</th></tr></thead><tbody>
+    <div class="table-wrap"><table><caption class="sr-only">Self-test receipt groups</caption><thead><tr><th>Group</th><th>Passed</th><th>Total</th></tr></thead><tbody>
       ${(r?.groups || []).map((g) => `<tr><td>${esc(g.group)}</td><td>${g.passed}</td><td>${g.total}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="hint">Reproduce: <code>node tests/run_tests.mjs</code>, <code>node tests/bench_logs.mjs</code>, and <code>node tests/bench_media.mjs</code> from the <code>solus/</code> folder.</p>
@@ -1311,18 +1385,19 @@ function viewPrivacy() {
   return `
   <div class="eyebrow">Privacy &amp; safety</div>
   <h1>Local first. Defensive only. No absolute promises.</h1>
-  <p class="lede takeaway">Takeaway: files and logs stay in this browser tab; Solus has no server, no accounts, no analytics, and no offensive-security capability.</p>
+  <p class="lede takeaway">Takeaway: files and logs stay in your browser tab and are never uploaded. Only optional text feedback you explicitly submit goes to the public-beta server; there are no public accounts, no analytics, and no offensive-security capability.</p>
   <div class="grid two section">
     <div class="card"><h3>Processing and file handling</h3><ul class="small muted">
-      <li>Media analysis, hashing, signing, verification, and log analysis run in your browser. Files are read locally and are never uploaded. The System A vision model and ONNX Runtime WebAssembly files are bundled with this site and cached by the service worker, so AI inference works offline too.</li>
+      <li>Media analysis, hashing, signing, verification, and log analysis run in your browser. Files are read locally and are never uploaded. The System A vision model and ONNX Runtime WebAssembly files are bundled with this site and cached on demand by the service worker, so AI inference works offline too.</li>
       <li>Media is not stored by the app. Results history stores a short text summary only, never file contents.</li>
       <li>Log text is treated as untrusted data. Instructions embedded in log messages are never executed.</li>
-      <li>After its own static files load, the page makes no network calls; there is no telemetry and no inference server. A service worker caches only this site’s own files (including the model and runtime) so it can open and run offline; nothing is sent anywhere.</li>
+      <li>Analysis makes no network calls after its own static files load; there is no telemetry and no inference server. The optional feedback form and admin sign-in call only this site’s same-origin beta API when you use them. A service worker caches only this site’s own files so the app can open and run offline; <code>/api/</code> responses are never cached.</li>
     </ul></div>
     <div class="card"><h3>What is stored, and for how long</h3><ul class="small muted">
       <li><strong>History:</strong> result summaries in <code>localStorage</code>, kept ${RETENTION_DAYS} days, removable at any time in the Console.</li>
       <li><strong>Demo signing key:</strong> an Ed25519 key pair in IndexedDB for this origin. The private key is never exported by the page; Android Keystore storage is PLANNED.</li>
-      <li>No cookies, no accounts, no subscriptions, no third-party scripts or fonts.</li>
+      <li><strong>Optional feedback:</strong> if you press “Send report”, the text fields you typed plus the page name go to the same-origin beta server and are stored for up to ${REPORT_RETENTION_DAYS} days. No files, logs, or analysis results are attached automatically. Your IP address is held in memory for rate limiting only and is not stored with the report.</li>
+      <li><strong>No visitor accounts or visitor cookies; no subscriptions, third-party scripts, fonts, or analytics.</strong> The only cookie is an admin-only session cookie set after an administrator signs in to the local beta server.</li>
     </ul></div>
     <div class="card"><h3>Defensive-only firewall</h3><ul class="small muted">
       <li>Analyzes only logs the user supplies and is authorized to inspect. Synthetic or public data is labelled wherever shown.</li>
@@ -1337,7 +1412,7 @@ function viewPrivacy() {
       <li>No claim of SOC 2, ISO 27001, NIST, HIPAA, or GDPR compliance is made. This is a prototype.</li>
     </ul></div>
   </div>
-  <div class="callout section"><strong>Threat model in one paragraph:</strong> Solus assumes files, cards, and logs can be maliciously crafted; that metadata can be stripped or forged; that a signed card may be replayed with a different file; and that an attacker may place instructions inside log fields. It defends with local processing, SHA-256 + Ed25519 verification, strict schema checks, template-only explanations, and abstention when evidence is weak. It does not defend against a compromised device, a coerced signer, or a validly signed lie.</div>`;
+  <div class="callout section"><strong>Threat model in one paragraph:</strong> Solus assumes files, cards, logs, and feedback text can be maliciously crafted; that metadata can be stripped or forged; that a signed card may be replayed with a different file; and that an attacker may place instructions inside log fields. It defends with local processing, file preflight and size caps, SHA-256 + Ed25519 verification, strict schema checks, template-only explanations, escaped output, parameterized queries, CSRF-protected admin actions, rate limits, and abstention when evidence is weak. It does not defend against a compromised device, a coerced signer, or a validly signed lie.</div>`;
 }
 
 function viewLimits() {
@@ -1409,7 +1484,7 @@ function viewDownload() {
   return `
   <div class="eyebrow">Download &amp; install</div>
   <h1>Install Solus on your phone. Use it in airplane mode.</h1>
-  <p class="lede takeaway">Takeaway: Solus is an installable offline web app for iPhone, iPad, and Android — no app store, no account, no uploads; native store builds are not implemented.</p>
+  <p class="lede takeaway">Takeaway: Solus is an installable offline web app for iPhone, iPad, and Android — no app store, no account, and no file uploads; native store builds are not implemented.</p>
   <div class="grid two section">
     <div class="card amber-top">
       <span class="system-label sys-b">iPhone &amp; iPad</span>
@@ -1417,7 +1492,7 @@ function viewDownload() {
       <ol class="small muted">
         <li>Open this site in <strong>Safari</strong> on iOS or iPadOS (HTTPS in production; <code>localhost</code> for local testing).</li>
         <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
-        <li>Open <strong>Solus</strong> from the Home Screen once while online so the service worker can cache the site, including the bundled AI model and runtime.</li>
+        <li>Open <strong>Solus</strong> from the Home Screen once while online so the service worker can cache the core app, then open <strong>Dashboard</strong> and press <strong>Save AI pack for offline use</strong> (about 23 MB) — or run one online Media check — to cache the model and runtime.</li>
         <li>Turn on <strong>Airplane Mode</strong>, reopen Solus, and run a Media check with the on-device model, a Trust Card verification, and the synthetic log sample.</li>
       </ol>
       <p class="hint">Runs standalone with its own icon and dark status bar; data stays in that app’s local storage. On-device Safari installation has not been tested in this build environment <span class="tag verify">VERIFY ON DEVICE</span>; the offline web app itself is tested (see receipt).</p>
@@ -1428,7 +1503,7 @@ function viewDownload() {
       <ol class="small muted">
         <li>Open this site in Chrome on Android (HTTPS required).</li>
         <li>Tap the menu → <strong>Install app</strong> (or <strong>Add to Home screen</strong>).</li>
-        <li>Open it once online to cache the static files (including the ~23 MB AI model), then turn on Airplane Mode and reopen it.</li>
+        <li>Open it once online to cache the core static files, then press <strong>Save AI pack for offline use</strong> on the Dashboard (or run one online Media check) to cache the ~23 MB AI model and runtime. Turn on Airplane Mode and reopen it.</li>
         <li>Run the same three acceptance checks: Media (on-device AI), Trust Card, synthetic logs.</li>
       </ol>
       <p class="hint">The installed app is the same local-first web app. No APK is downloaded. Tested in desktop Chrome with the network disabled; a physical Android device run is still <span class="tag verify">VERIFY ON DEVICE</span>.</p>
@@ -1439,8 +1514,8 @@ function viewDownload() {
       <h3>What works offline</h3>
       <ul class="small muted">
         <li>Every page, style, font, and script is served from this site only — no CDN.</li>
-        <li>A service worker caches the app shell, the numbers registry, the evidence files, the bundled synthetic log sample, the demo media samples, and the on-device AI model + ONNX Runtime WebAssembly files, so airplane mode still opens the app and runs all four systems — including real AI media analysis.</li>
-        <li>File analysis still happens on your device; offline or online, nothing is uploaded.</li>
+        <li>A service worker first caches a small core (app shell, fonts, numbers registry, evidence files, synthetic log sample, demo media samples) so the site opens without the network. The large on-device AI model + ONNX Runtime WebAssembly files are cached on first AI analysis, or explicitly when you press <strong>Save AI pack for offline use</strong> on the Dashboard, so airplane mode can also run real AI media analysis.</li>
+        <li>File analysis still happens on your device; offline or online, your files and logs are never uploaded. The feedback and admin endpoints are never cached by the service worker.</li>
       </ul>
       <p class="hint">Offline receipt: <code>evidence/pwa_offline_test.json</code> (headless Chrome, network disabled after first load). Reproduce with <code>node tests/test_pwa.mjs</code>.</p>
     </div>
@@ -1454,13 +1529,448 @@ function viewDownload() {
     </div>
   </div>
   <section class="section">
-    <div class="callout"><strong>Run it locally:</strong> from the <code>solus/</code> folder run <code>python serve.py</code> and open <code>http://127.0.0.1:8080/</code>. Service workers and Home Screen installs require HTTPS in production (browsers treat localhost as secure).</div>
+    <div class="callout"><strong>Run it locally:</strong> from the <code>solus/</code> folder run <code>node server.mjs</code> and open <code>http://127.0.0.1:8080/</code>. That starts the public-beta server with the optional text-only feedback form and admin inbox. For a static-only preview without the beta API, run <code>python serve.py</code>. Service workers and Home Screen installs require HTTPS in production (browsers treat localhost as secure).</div>
+  </section>`;
+}
+
+/* ------------------------------ views: LOCAL-SESSION DASHBOARD ------------------------------ */
+function offlinePackLabel() {
+  if (state.offlinePack === 'ready') return 'AI pack saved offline';
+  if (state.offlinePack === 'caching') return 'Saving AI pack…';
+  if (state.offlinePack === 'unavailable') return 'Offline storage unavailable';
+  return 'Save AI pack for offline use';
+}
+function offlinePackCard() {
+  const ready = state.offlinePack === 'ready';
+  const busy = state.offlinePack === 'caching';
+  const unavailable = state.offlinePack === 'unavailable';
+  return `
+    <div class="card pack-card">
+      <div>
+        <span class="system-label sys-a">Optional offline AI pack</span>
+        <h3 style="margin-top:8px">The shell is cached now. The 38 MB AI pack loads only when needed.</h3>
+        <p class="small muted" style="margin:0">Every page, font, data registry, evidence file, and demo sample is part of the small core offline cache. The on-device ViT-Small model (about 23 MB) and ONNX Runtime files are runtime-cached on first AI analysis, or you can save them now for airplane-mode AI use. ${ready ? 'The full AI pack is currently cached on this device.' : ''}</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn ${ready ? '' : 'amber'}" data-action="cache-ai-pack" ${ready || busy || unavailable ? 'disabled' : ''}>${offlinePackLabel()}</button>
+      </div>
+    </div>`;
+}
+function viewDashboard() {
+  const m = state.media;
+  const p = state.provenance;
+  const s = state.security;
+  const exp = state.explanation;
+  const expCheck = exp ? verifyExplanation(exp) : null;
+  const any = !!(m || p || s || exp);
+  return `
+  <div class="eyebrow">Local session dashboard</div>
+  <h1>Three systems. Three separate answers. <em>No merged score.</em></h1>
+  <p class="lede takeaway">Takeaway: this dashboard shows only results produced in this browser tab — media (A), provenance (B), and security logs (C) — plus the explanation layer (D). Missing results stay <code>null</code> and are never shown as a pass.</p>
+  <div class="callout section" role="note"><strong>${BRAND_LOCKUP}</strong><br><span class="small">${esc(BETA_NOTICE)}</span></div>
+
+  <section class="section" aria-labelledby="dash-heading">
+    <div class="section-head"><div><div class="eyebrow">Session overview</div><h2 id="dash-heading">Separated evidence, at a glance</h2><p>Each card reads only its own system result. There is no combined trust, authenticity, or risk score.</p></div></div>
+    <div class="dash-grid" data-dashboard>
+      <article class="card blue-top dash-card" data-system="A" data-result="${m ? 'present' : 'null'}">
+        <div class="dash-head"><span class="system-label sys-a">System A · Media manipulation</span><span class="badge ${m ? toneClass(m.tone) : 'neutral'}">${m ? 'RESULT PRESENT' : 'NULL'}</span></div>
+        <h3>${m ? esc(m.verdictLabel) : 'No data for this system.'}</h3>
+        ${m ? `
+          <dl class="kv dash-kv">
+            <dt>AI fake-class probability</dt><dd>${m.ai?.status === 'ok' ? `${esc(formatProbabilityPercent(m.ai.probability))} <span class="tiny muted">(uncalibrated)</span>` : 'Not computed'}</dd>
+            <dt>Checklist (separate)</dt><dd>${esc(m.heuristic?.verdict || 'not run')} · score ${m.heuristic?.score === null || m.heuristic?.score === undefined ? 'not computed' : esc(m.heuristic.score)}</dd>
+            <dt>File</dt><dd>${esc(m.fileName || '—')}</dd>
+            <dt>Status</dt><dd><span class="tag unvalidated">BUILT, NOT VALIDATED</span></dd>
+          </dl>
+          <p class="hint">Evidence for review, never proof of manipulation or authenticity. AI and checklist are never averaged.</p>
+        ` : `<p class="small muted"><span class="mono">null</span> — run a media check in the Console. A missing result is not a clear result.</p>`}
+        <div class="dash-foot"><a class="btn small" href="#/console">Open Media console</a></div>
+      </article>
+
+      <article class="card amber-top dash-card" data-system="B" data-result="${p ? 'present' : 'null'}">
+        <div class="dash-head"><span class="system-label sys-b">System B · File provenance</span><span class="badge ${p ? toneClass(p.status?.tone) : 'neutral'}">${p ? 'RESULT PRESENT' : 'NULL'}</span></div>
+        <h3>${p ? esc(p.status.label) : 'No data for this system.'}</h3>
+        ${p ? `
+          <dl class="kv dash-kv">
+            <dt>File</dt><dd>${esc(p.fileName || '—')}</dd>
+            <dt>Trust Card</dt><dd class="mono tiny">${esc(p.recordId || 'none')}</dd>
+            <dt>Computed SHA-256</dt><dd class="mono tiny break">${esc(p.computedHash || '—')}</dd>
+            <dt>Key fingerprint</dt><dd class="mono tiny break">${esc(p.fingerprint || '—')}</dd>
+          </dl>
+          <p class="hint">A valid card means the file matches its signed record. It does not prove the content is true or unmanipulated.</p>
+        ` : `<p class="small muted"><span class="mono">null</span> — create or verify a Trust Card. Missing provenance is never shown as valid or invalid.</p>`}
+        <div class="dash-foot"><a class="btn small" href="#/verify">Open Trust Card tool</a></div>
+      </article>
+
+      <article class="card green-top dash-card" data-system="C" data-result="${s ? 'present' : 'null'}">
+        <div class="dash-head"><span class="system-label sys-c">System C · Security logs</span><span class="badge ${s ? (s.status === 'high' ? 'bad' : s.status === 'review' ? 'warn' : s.status === 'none' ? 'ok' : 'neutral') : 'neutral'}">${s ? 'RESULT PRESENT' : 'NULL'}</span></div>
+        <h3>${s ? esc(s.statusLabel) : 'No data for this system.'}</h3>
+        ${s ? `
+          <dl class="kv dash-kv">
+            <dt>Events analyzed</dt><dd>${esc(s.eventsAnalyzed)}</dd>
+            <dt>Alerts for review</dt><dd>${esc(s.alerts.length)}</dd>
+            <dt>Data source</dt><dd>${esc(s.dataSource)}</dd>
+            <dt>Rule version</dt><dd>${esc(s.ruleVersion)}</dd>
+          </dl>
+          <p class="hint">Alerts are questions for a human reviewer, not confirmed attacks. Only logs you are authorized to inspect should be used.</p>
+        ` : `<p class="small muted"><span class="mono">null</span> — load the synthetic sample or paste authorized logs in the Console. No alerts is not proof of no incident.</p>`}
+        <div class="dash-foot"><a class="btn small" href="#/console">Open log console</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="dash-grid dash-grid-2">
+      <article class="card dash-card" data-system="D" data-result="${exp ? 'present' : 'null'}">
+        <div class="dash-head"><span class="system-label sys-d">System D · Explanation layer</span><span class="badge ${expCheck ? (expCheck.pass ? 'ok' : 'bad') : 'neutral'}">${exp ? (expCheck.pass ? 'EVIDENCE-BOUND CHECK PASSED' : 'CHECK FAILED') : 'NULL'}</span></div>
+        <h3>${exp ? esc(exp.whatHappened) : 'No explanation selected.'}</h3>
+        <p class="small muted">${exp ? `Target: System ${esc(exp.system)} · Template ${esc(exp.version)} · ${esc(exp.evidenceIds?.length || 0)} evidence ID(s).` : 'Run a check, then select “Explain this alert” or inspect the generated explanation. System D restates recorded evidence only.'}</p>
+        <p class="hint">No language model is called. System D refuses combined scores, identity claims, and truth verdicts.</p>
+      </article>
+      <article class="card dash-card">
+        <div class="dash-head"><span class="system-label">Session controls</span><span class="badge neutral">LOCAL ONLY</span></div>
+        <h3>Your files never enter this dashboard state.</h3>
+        <p class="small muted">Results are held in memory for this tab; only short history summaries are kept for ${RETENTION_DAYS} days and can be deleted at any time. Exporting creates a separated JSON or Markdown report on your device.</p>
+        <div class="btn-row" style="margin-top:12px">
+          ${any ? '<button class="btn small danger" data-action="reset-session">Clear session results</button>' : ''}
+          <a class="btn small" href="#/feedback">Report a bug or result</a>
+          <a class="btn small ghost" href="#/console">Open Evidence Console</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">${offlinePackCard()}</section>`;
+}
+
+/* ------------------------------ views: FEEDBACK ------------------------------ */
+function viewFeedback() {
+  const f = state.feedback;
+  if (f.reference) {
+    return `
+    <div class="eyebrow">Public beta feedback</div>
+    <h1>Report received.</h1>
+    <div class="card success-card section" role="status" tabindex="-1">
+      <span class="badge ok">REPORT STORED</span>
+      <h2 style="margin-top:12px">Reference <span class="mono">${esc(f.reference)}</span></h2>
+      <p class="lede">Your text report was stored for beta triage. Save this reference if you want to follow up. Only the fields you submitted and the page name were sent — no files, logs, or analysis results.</p>
+      <p class="small muted">Reports are kept for up to ${REPORT_RETENTION_DAYS} days and can be deleted by the administrator. This prototype makes no response-time or resolution guarantee.</p>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn primary" data-action="feedback-reset">Send another report</button>
+        <a class="btn" href="#/dashboard">Back to dashboard</a>
+      </div>
+    </div>`;
+  }
+  const d = f.draft;
+  return `
+  <div class="eyebrow">Public beta feedback</div>
+  <h1>Report a bug, request a feature, or share a result.</h1>
+  <p class="lede takeaway">Takeaway: analysis stays on your device. This form sends only the text you type, only when you press “Send report”.</p>
+  <div class="callout section" role="note">
+    <strong>Do not include files, logs, personal data, or secrets.</strong> No file attachments are accepted and no analysis data is attached automatically. Reports are stored on the beta server in a local SQLite database for up to ${REPORT_RETENTION_DAYS} days. Your IP address is used in memory for rate limiting only and is not stored with the report.
+  </div>
+  <form class="card feedback-form section" data-form="feedback" novalidate>
+    <div class="hp-field" aria-label="Spam check">
+      <label for="fb-website">Leave this field empty</label>
+      <input type="text" id="fb-website" name="website" tabindex="-1" autocomplete="off" value="${esc(d.website || '')}" />
+    </div>
+    ${f.error ? `<div class="callout error-callout" role="alert">${esc(f.error)}</div>` : ''}
+    <div class="form-grid">
+      <div>
+        <label class="field" for="fb-type">Report type</label>
+        <select id="fb-type" name="type"${invalidAttr('type')} aria-describedby="fb-type-hint">
+          ${REPORT_TYPES.map((t) => `<option value="${esc(t.value)}" ${d.type === t.value ? 'selected' : ''}>${esc(t.label)}</option>`).join('')}
+        </select>
+        <p class="hint" id="fb-type-hint">Bug, feature request, observed result, or general feedback.</p>
+      </div>
+      <div>
+        <label class="field" for="fb-system">System (required for result reports)</label>
+        <select id="fb-system" name="system"${invalidAttr('system')}>
+          ${[['not_applicable', 'Not applicable'], ['A', 'System A · Media'], ['B', 'System B · Trust Card'], ['C', 'System C · Logs'], ['D', 'System D · Explanation']].map(([v, l]) => `<option value="${v}" ${d.system === v ? 'selected' : ''}>${l}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="field" for="fb-title">Title</label>
+      <input type="text" id="fb-title" name="title" maxlength="${LIMITS.reportTitle}" value="${esc(d.title)}" autocomplete="off" required${invalidAttr('title')} aria-describedby="fb-title-hint fb-title-error" />
+      <p class="hint" id="fb-title-hint">3–${LIMITS.reportTitle} characters. Summarize the issue without personal data.</p>
+      ${fieldError('title', 'fb-title-error')}
+    </div>
+    <div style="margin-top:14px">
+      <label class="field" for="fb-outcome">Observed result (required for result reports)</label>
+      <textarea id="fb-outcome" name="outcome" maxlength="${LIMITS.reportOutcome}" rows="2" placeholder="What did you expect, and what happened instead? Do not paste logs or file contents."${invalidAttr('outcome')}>${esc(d.outcome)}</textarea>
+      ${fieldError('outcome', 'fb-outcome-error')}
+    </div>
+    <div style="margin-top:14px">
+      <label class="field" for="fb-details">Details</label>
+      <textarea id="fb-details" name="details" maxlength="${LIMITS.reportDetails}" rows="6" placeholder="Steps to reproduce, browser/OS, or the feature you need. Text only — never include sensitive data." required${invalidAttr('details')}>${esc(d.details)}</textarea>
+      <p class="hint">10–${LIMITS.reportDetails} characters. Plain text only; HTML is displayed escaped in the admin view.</p>
+      ${fieldError('details', 'fb-details-error')}
+    </div>
+    <div style="margin-top:14px">
+      <label class="field" for="fb-contact">Contact (optional)</label>
+      <input type="text" id="fb-contact" name="contact" maxlength="${LIMITS.reportContact}" value="${esc(d.contact)}" autocomplete="off" placeholder="Only if you want a follow-up; stored with this report"${invalidAttr('contact')} />
+      ${fieldError('contact', 'fb-contact-error')}
+    </div>
+    <label class="check-row" for="fb-consent">
+      <input type="checkbox" id="fb-consent" name="consent" ${d.consent ? 'checked' : ''}${invalidAttr('consent')} />
+      <span>I confirm this report contains no files, logs, personal data, or secrets, and I consent to Solus storing this text to triage the public beta.</span>
+    </label>
+    ${fieldError('consent', 'fb-consent-error')}
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn primary" type="submit" ${f.busy ? 'disabled' : ''}>${f.busy ? 'Sending…' : 'Send report'}</button>
+      <span class="hint" style="margin:0">Text only · explicit consent required · rate limited</span>
+    </div>
+  </form>
+  <p class="hint">The beta API runs locally with <code>node server.mjs</code>. On a static-only host, feedback submission is disabled while all local analysis still works.</p>`;
+}
+
+/* ------------------------------ views: ADMIN ------------------------------ */
+async function refreshOfflinePack() {
+  if (!('caches' in window)) { state.offlinePack = 'unavailable'; return; }
+  try {
+    const keys = await caches.keys();
+    for (const key of keys.filter((k) => k.startsWith('solus-offline-'))) {
+      const cache = await caches.open(key);
+      const hits = await Promise.all(OFFLINE_PACK_URLS.map((u) => cache.match(new URL(u, location.href).href)));
+      if (hits.every(Boolean)) { state.offlinePack = 'ready'; return; }
+    }
+    if (state.offlinePack !== 'caching') state.offlinePack = 'idle';
+  } catch { if (state.offlinePack !== 'caching') state.offlinePack = 'idle'; }
+}
+
+async function cacheAiPack() {
+  if (state.offlinePack === 'caching' || state.offlinePack === 'ready') return;
+  if (!('serviceWorker' in navigator)) {
+    state.offlinePack = 'unavailable';
+    rerender();
+    toast('Offline caching is unavailable in this browser.');
+    return;
+  }
+  state.offlinePack = 'caching';
+  rerender();
+  announce('Saving the AI model and runtime for offline use.');
+  try {
+    await navigator.serviceWorker.ready;
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sw = navigator.serviceWorker.controller || reg?.active || reg?.waiting || reg?.installing;
+    if (!sw) throw new Error('Service worker is not ready yet.');
+    const reply = await new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => reject(new Error('Timed out while saving the AI pack.')), 120000);
+      channel.port1.onmessage = (ev) => { clearTimeout(timer); resolve(ev.data); };
+      sw.postMessage({ type: 'SOLUS_CACHE_AI_PACK' }, [channel.port2]);
+    });
+    if (!reply?.ok) throw new Error(reply?.error || 'The AI pack could not be downloaded.');
+    state.offlinePack = 'ready';
+    toast(`AI pack saved for offline use (${reply.count} files).`);
+    announce('AI pack saved for offline use.');
+  } catch (err) {
+    state.offlinePack = 'idle';
+    toast(`Could not save the AI pack: ${err?.message || err}`);
+  }
+  rerender();
+}
+
+async function loadAdminReports() {
+  const a = state.admin;
+  a.loading = true;
+  try {
+    const params = new URLSearchParams();
+    if (a.filterStatus) params.set('status', a.filterStatus);
+    if (a.filterType) params.set('type', a.filterType);
+    if (a.q) params.set('q', a.q);
+    const res = await fetch(`api/admin/reports${params.toString() ? `?${params}` : ''}`, { credentials: 'same-origin', cache: 'no-store' });
+    const data = await readApiJson(res);
+    if (res.status === 401) {
+      a.authenticated = false; a.user = null; a.csrfToken = null; a.reports = []; a.counts = {}; a.total = 0; a.audit = [];
+      a.error = 'Session expired. Sign in again.';
+    } else if (!res.ok || !data?.ok) {
+      a.error = data?.error || 'Could not load reports.';
+    } else {
+      a.reports = data.reports || []; a.counts = data.counts || {}; a.total = data.total || 0; a.error = '';
+    }
+  } catch {
+    a.available = false;
+    a.error = 'Admin API is unavailable. Run the local public-beta server (node server.mjs) to use reporting.';
+  } finally { a.loading = false; }
+}
+
+async function loadAdminAudit() {
+  const a = state.admin;
+  if (!a.authenticated) return;
+  try {
+    const res = await fetch('api/admin/audit', { credentials: 'same-origin', cache: 'no-store' });
+    const data = await readApiJson(res);
+    if (res.status === 401) { a.authenticated = false; a.error = 'Session expired. Sign in again.'; }
+    else if (res.ok && data?.ok) a.audit = data.entries || [];
+    else a.error = data?.error || 'Could not load the audit log.';
+  } catch { a.error = 'Could not load the audit log.'; }
+}
+
+async function checkAdminSession() {
+  const a = state.admin;
+  if (a.checked || a.loading) return;
+  a.loading = true; a.error = '';
+  try {
+    const res = await fetch('api/admin/session', { credentials: 'same-origin', cache: 'no-store' });
+    const data = await readApiJson(res);
+    if (res.ok && data?.authenticated) {
+      a.available = true; a.authenticated = true; a.user = data.user; a.csrfToken = data.csrfToken;
+      await loadAdminReports();
+    } else if (res.ok && data && data.authenticated === false) {
+      a.available = true; a.authenticated = false;
+    } else if (res.status === 401) {
+      a.available = true; a.authenticated = false;
+    } else {
+      a.available = false;
+      a.error = 'Admin API is unavailable in this static preview. Run node server.mjs locally to use the reporting backend.';
+    }
+  } catch {
+    a.available = false;
+    a.error = 'Admin API is unavailable. Run the local public-beta server (node server.mjs) to use reporting.';
+  }
+  a.checked = true; a.loading = false;
+  if (currentRoute() === 'admin') rerender();
+  else if (currentRoute() === 'feedback' && a.available) rerender();
+}
+
+function adminLoginView() {
+  const a = state.admin;
+  return `
+  <div class="eyebrow">Admin · Public beta triage</div>
+  <h1>Sign in to review feedback reports.</h1>
+  <p class="lede takeaway">Single-admin beta dashboard. No public accounts exist. Sessions use an HttpOnly, SameSite=Strict cookie; state-changing requests also require a CSRF token.</p>
+  ${a.error ? `<div class="callout error-callout section" role="alert">${esc(a.error)}</div>` : ''}
+  <form class="card admin-login section" data-form="admin-login" novalidate>
+    <div>
+      <label class="field" for="admin-username">Admin username</label>
+      <input type="text" id="admin-username" name="username" autocomplete="username" maxlength="32" required />
+    </div>
+    <div>
+      <label class="field" for="admin-password">Password</label>
+      <input type="password" id="admin-password" name="password" autocomplete="current-password" maxlength="200" required />
+    </div>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn primary" type="submit" ${a.submitting ? 'disabled' : ''}>${a.submitting ? 'Signing in…' : 'Sign in'}</button>
+      <a class="btn ghost" href="#/home">Back to site</a>
+    </div>
+    <p class="hint">Create an admin locally with <code>SOLUS_ADMIN_PASSWORD="…" node server.mjs --create-admin &lt;name&gt;</code>. Passwords are stored only as salts and scrypt hashes; no default credentials exist.</p>
+  </form>`;
+}
+
+function adminReportCard(r) {
+  return `
+  <details class="panel report-item" data-report-id="${esc(r.id)}">
+    <summary>
+      <span class="mono tiny">${esc(r.id)}</span>
+      <span class="badge ${statusTone(r.status)}">${esc(reportStatusLabel(r.status))}</span>
+      <span class="badge info">${esc(reportTypeLabel(r.type))}</span>
+      <strong>${esc(r.title)}</strong>
+      <span class="tiny muted">${esc(fmtTime(r.createdAt))}</span>
+    </summary>
+    <div class="report-body">
+      <dl class="kv">
+        <dt>System</dt><dd>${esc(r.system === 'not_applicable' ? 'Not applicable' : `System ${r.system}`)}</dd>
+        <dt>Details</dt><dd class="prewrap">${esc(r.details)}</dd>
+        <dt>Observed result</dt><dd class="prewrap">${r.outcome ? esc(r.outcome) : '<span class="muted">—</span>'}</dd>
+        <dt>Contact</dt><dd class="break">${r.contact ? esc(r.contact) : '<span class="muted">—</span>'}</dd>
+        <dt>Submitted from page</dt><dd>${r.page ? esc(r.page) : '<span class="muted">—</span>'}</dd>
+        <dt>Created / updated</dt><dd class="tiny">${esc(fmtTime(r.createdAt))} · ${esc(fmtTime(r.updatedAt))}</dd>
+      </dl>
+      <div class="admin-edit">
+        <div>
+          <label class="field" for="admin-status-${esc(r.id)}">Status</label>
+          <select id="admin-status-${esc(r.id)}">${REPORT_STATUSES.map((s) => `<option value="${s.value}" ${r.status === s.value ? 'selected' : ''}>${s.label}</option>`).join('')}</select>
+        </div>
+        <div>
+          <label class="field" for="admin-note-${esc(r.id)}">Internal admin note (not shown to the reporter)</label>
+          <textarea id="admin-note-${esc(r.id)}" maxlength="2000" rows="2">${esc(r.adminNote || '')}</textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn small primary" data-action="admin-update" data-id="${esc(r.id)}">Save changes</button>
+          <button class="btn small danger" data-action="admin-delete" data-id="${esc(r.id)}">Delete report</button>
+        </div>
+      </div>
+    </div>
+  </details>`;
+}
+
+function viewAdmin() {
+  const a = state.admin;
+  if (!a.checked) {
+    return `<div class="eyebrow">Admin</div><h1>Admin dashboard</h1><div class="card section" role="status">Checking admin session…</div>`;
+  }
+  if (!a.available) {
+    return `
+    <div class="eyebrow">Admin · Public beta triage</div>
+    <h1>Admin API unavailable here.</h1>
+    <div class="card section" role="alert">
+      <p class="small">${esc(a.error || 'The reporting backend is not reachable.')}</p>
+      <p class="small muted">The analysis tools remain fully usable without a backend. Start the local public-beta server with <code>node server.mjs</code> to enable text feedback, sign-in, and the admin dashboard.</p>
+      <div class="btn-row"><a class="btn" href="#/home">Back to site</a><button class="btn ghost" data-action="admin-retry">Retry</button></div>
+    </div>`;
+  }
+  if (!a.authenticated) return adminLoginView();
+  const total = a.total ?? a.reports.length;
+  return `
+  <div class="eyebrow">Admin · Public beta triage</div>
+  <h1>Feedback inbox <span class="tag actual">SIGNED IN</span></h1>
+  <p class="lede takeaway">Signed in as <strong>${esc(a.user?.username || 'admin')}</strong>. Reports are stored in local SQLite; text fields are rendered escaped. Delete removes a report permanently and writes an audit entry.</p>
+
+  <div class="card admin-toolbar section">
+    <form class="admin-filter" data-form="admin-filter">
+      <div>
+        <label class="field" for="admin-filter-status">Status</label>
+        <select id="admin-filter-status">${[['', 'All statuses'], ...REPORT_STATUSES.map((s) => [s.value, s.label])].map(([v, l]) => `<option value="${v}" ${a.filterStatus === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      </div>
+      <div>
+        <label class="field" for="admin-filter-type">Type</label>
+        <select id="admin-filter-type">${[['', 'All types'], ...REPORT_TYPES.map((t) => [t.value, t.label])].map(([v, l]) => `<option value="${v}" ${a.filterType === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      </div>
+      <div class="admin-search">
+        <label class="field" for="admin-filter-q">Search</label>
+        <input type="text" id="admin-filter-q" maxlength="80" placeholder="Reference, title, or details" value="${esc(a.q)}" autocomplete="off" />
+      </div>
+      <div class="btn-row">
+        <button class="btn small primary" type="submit">Apply filters</button>
+        <button class="btn small ghost" type="button" data-action="admin-clear-filters">Clear</button>
+      </div>
+    </form>
+    <div class="admin-meta">
+      <div class="chips" aria-label="Report counts by status">
+        <span class="chip static">Total ${esc(total)}</span>
+        ${REPORT_STATUSES.map((s) => `<span class="chip static">${esc(s.label)} ${esc(a.counts[s.value] || 0)}</span>`).join('')}
+      </div>
+      <div class="btn-row">
+        <button class="btn small" data-action="admin-refresh">Refresh</button>
+        <button class="btn small" data-action="admin-toggle-audit" aria-expanded="${a.showAudit ? 'true' : 'false'}" aria-controls="admin-audit">${a.showAudit ? 'Hide' : 'Show'} audit log</button>
+        <button class="btn small ghost" data-action="admin-logout">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  ${a.error ? `<div class="callout error-callout section" role="alert">${esc(a.error)}</div>` : ''}
+  ${a.notice ? `<div class="callout success-callout section" role="status">${esc(a.notice)}</div>` : ''}
+
+  <section class="section" aria-label="Reports">
+    ${a.reports.length ? `<div class="report-list">${a.reports.map(adminReportCard).join('')}</div>` : '<div class="callout">No reports match these filters yet. New text feedback submitted from the Feedback page appears here.</div>'}
+  </section>
+
+  <section class="section" id="admin-audit" ${a.showAudit ? '' : 'hidden'}>
+    <div class="panel">
+      <h3>Audit log (latest 100 actions)</h3>
+      ${a.audit.length ? `<div class="table-wrap"><table><caption class="sr-only">Latest admin audit log entries</caption><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
+        ${a.audit.map((e) => `<tr><td class="tiny nowrap">${esc(fmtTime(e.at))}</td><td>${esc(e.actor)}</td><td><span class="mono tiny">${esc(e.action)}</span></td><td class="mono tiny">${esc(e.targetId || '—')}</td><td class="small muted">${esc(e.detail || '—')}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="small muted">No audit entries loaded.</p>'}
+    </div>
   </section>`;
 }
 
 /* ------------------------------ router ------------------------------ */
 const ROUTES = {
-  home: { title: 'Solus — Evidence, not assurances.', render: viewHome },
+  home: { title: 'Solus — Digital Trust. Cybersecurity. Intelligence.', render: viewHome },
+  dashboard: { title: 'Local dashboard · Solus', render: viewDashboard },
   how: { title: 'How it works · Solus', render: viewHow },
   console: { title: 'Evidence Console · Solus', render: viewConsole },
   verify: { title: 'Trust Card · Solus', render: viewVerify },
@@ -1469,6 +1979,8 @@ const ROUTES = {
   limits: { title: 'Limits · Solus', render: viewLimits },
   about: { title: 'About · Solus', render: viewAbout },
   download: { title: 'Download · Solus', render: viewDownload },
+  feedback: { title: 'Feedback · Solus', render: viewFeedback },
+  admin: { title: 'Admin · Solus', render: viewAdmin },
 };
 
 function currentRoute() {
@@ -1480,6 +1992,8 @@ function currentRoute() {
 function render({ keepScroll = false } = {}) {
   stopOrbit();
   const route = currentRoute();
+  const previous = state.currentRoute;
+  state.currentRoute = route;
   const app = $('#app');
   app.innerHTML = `<div class="view">${ROUTES[route].render()}</div>`;
   document.title = ROUTES[route].title;
@@ -1488,8 +2002,20 @@ function render({ keepScroll = false } = {}) {
     else a.removeAttribute('aria-current');
   });
   if (route === 'home') startOrbit();
-  if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  else app.querySelectorAll('input, textarea').forEach((el) => { if (el.id === 'pasted-logs' || el.id === 'ask-input') el.dataset.keep = '1'; });
+  if (route === 'admin' && !state.admin.checked) checkAdminSession();
+  if (route === 'dashboard' && state.offlinePack !== 'caching') {
+    const before = state.offlinePack;
+    refreshOfflinePack().then(() => {
+      if (currentRoute() === 'dashboard' && state.offlinePack !== before) rerender();
+    });
+  }
+  if (!keepScroll) {
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    if (previous && previous !== route) {
+      app.focus({ preventScroll: true });
+      announce(`${ROUTES[route].title} loaded`);
+    }
+  }
 }
 
 function rerender() { render({ keepScroll: true }); }
@@ -1522,6 +2048,15 @@ async function analyzePendingMedia() {
   const file = state.pendingMedia;
   if (!file) return;
   state.error = '';
+  const pre = await preflightFile(file, 'media');
+  if (!pre.ok) {
+    state.pendingMedia = null;
+    state.error = pre.error;
+    state.busy = '';
+    rerender();
+    announce(`Media check not started: ${pre.error}`);
+    return;
+  }
   state.busy = 'media';
   state.mediaStage = 'Preparing on-device analysis…';
   rerender();
@@ -1542,8 +2077,13 @@ async function analyzePendingMedia() {
     state.explanationTarget = { system: 'A' };
     const probTxt = result.ai?.status === 'ok' ? `AI fake prob ${Number(result.ai.probability).toFixed(4)}` : `AI ${result.ai?.status || 'n/a'}`;
     addHistory({ system: 'A', title: result.verdictLabel, tone: result.tone, detail: `${result.fileName} · ${probTxt}` });
+    announce(`Media analysis complete. System A verdict: ${result.verdictLabel}`);
+    refreshOfflinePack().then(() => {
+      if (currentRoute() === 'dashboard' && state.offlinePack === 'ready') rerender();
+    });
   } catch (err) {
     state.error = `Analysis failed: ${err?.message || err}`;
+    announce(`Media analysis failed: ${err?.message || err}`);
   }
   state.mediaStage = '';
   state.busy = '';
@@ -1563,8 +2103,10 @@ function runLogAnalysis(text, dataSource, label) {
     state.explanation = makeSecurityExplanation(result);
     state.explanationTarget = { system: 'C' };
     addHistory({ system: 'C', title: result.statusLabel, tone: result.status === 'high' ? 'bad' : result.status === 'review' ? 'warn' : 'ok', detail: `${label} · ${result.eventsAnalyzed} events · ${result.alerts.length} alert(s) · ${dataSource}` });
+    announce(`Log analysis complete. System C verdict: ${result.statusLabel}. ${result.alerts.length} alert(s) for human review.`);
   } catch (err) {
     state.error = `Log analysis failed: ${err?.message || err}`;
+    announce(`Log analysis failed: ${err?.message || err}`);
   }
   state.busy = '';
   rerender();
@@ -1591,7 +2133,7 @@ async function handleAction(action, el) {
         runLogAnalysis(text, 'SYNTHETIC DATA', 'synthetic sample logs');
       } catch (err) {
         state.busy = '';
-        state.error = `Could not load the synthetic sample: ${err.message}. Serve the folder over HTTP (python serve.py).`;
+        state.error = `Could not load the synthetic sample: ${err.message}. Serve the folder over HTTP (node server.mjs or python serve.py).`;
         rerender();
       }
       break;
@@ -1600,9 +2142,22 @@ async function handleAction(action, el) {
       let text = state.pastedLogs;
       let label = 'pasted logs';
       let dataSource = 'USER-PROVIDED LOGS';
+      state.logError = '';
       if (state.pendingLogFile) {
+        const pre = await preflightFile(state.pendingLogFile, 'log');
+        if (!pre.ok) {
+          state.logError = pre.error;
+          rerender();
+          announce(`Log analysis not started: ${pre.error}`);
+          break;
+        }
         text = await state.pendingLogFile.text();
         label = state.pendingLogFile.name;
+      } else if (text.length > LIMITS.pastedLogChars) {
+        state.logError = `Pasted logs are limited to ${LIMITS.pastedLogChars.toLocaleString()} characters.`;
+        rerender();
+        announce(state.logError);
+        break;
       }
       if (!text.trim()) { toast('Choose a log file or paste logs first.'); break; }
       runLogAnalysis(text, dataSource, label);
@@ -1661,9 +2216,10 @@ async function handleAction(action, el) {
     case 'reset-session': {
       state.media = null; state.provenance = null; state.security = null; state.explanation = null;
       state.pendingMedia = null; state.pendingLogFile = null; state.pastedLogs = ''; state.askAnswer = null; state.askDraft = '';
-      state.error = ''; state.adversarial = null;
+      state.error = ''; state.logError = ''; state.verifyError = ''; state.adversarial = null; state.mediaStage = '';
       rerender();
       toast('Session results cleared.');
+      announce('Session results cleared.');
       break;
     }
     case 'export-history':
@@ -1688,6 +2244,9 @@ async function handleAction(action, el) {
     }
     case 'create-card': {
       if (!state.createFile || !state.key) break;
+      state.verifyError = '';
+      const pre = await preflightFile(state.createFile, 'sign');
+      if (!pre.ok) { state.verifyError = pre.error; rerender(); announce(pre.error); break; }
       state.busy = 'create';
       rerender();
       try {
@@ -1696,8 +2255,10 @@ async function handleAction(action, el) {
         state.lastSigned = { card, bytes, name: state.createFile.name, type: state.createFile.type || 'application/octet-stream' };
         state.tamperResults = [];
         toast('Trust Card created and signed.');
+        announce('Trust Card created and signed.');
       } catch (err) {
         state.verifyError = `Could not create a Trust Card: ${err?.message || err}`;
+        announce(state.verifyError);
       }
       state.busy = '';
       rerender();
@@ -1728,15 +2289,27 @@ async function handleAction(action, el) {
       try {
         let card = null;
         if (state.verifyCardFile) {
-          try { card = JSON.parse(await state.verifyCardFile.text()); }
-          catch { state.verifyError = 'The Trust Card file is not valid JSON.'; }
+          const cardPre = await preflightFile(state.verifyCardFile, 'trustcard');
+          if (!cardPre.ok) state.verifyError = cardPre.error;
+          else {
+            try { card = JSON.parse(await state.verifyCardFile.text()); }
+            catch { state.verifyError = 'The Trust Card file is not valid JSON.'; }
+          }
         }
-        const mediaBytes = state.verifyMediaFile ? new Uint8Array(await state.verifyMediaFile.arrayBuffer()) : new Uint8Array();
+        let mediaBytes = new Uint8Array();
+        if (state.verifyMediaFile) {
+          const mediaPre = await preflightFile(state.verifyMediaFile, 'verify-media');
+          if (!mediaPre.ok) state.verifyError = mediaPre.error;
+          else mediaBytes = new Uint8Array(await state.verifyMediaFile.arrayBuffer());
+        }
         if (card || !state.verifyError) {
           await recordVerification(card, mediaBytes, state.verifyMediaFile?.name || '');
+        } else {
+          announce(`Verification not started: ${state.verifyError}`);
         }
       } catch (err) {
         state.verifyError = `Verification failed: ${err?.message || err}`;
+        announce(state.verifyError);
       }
       state.busy = '';
       rerender();
@@ -1785,6 +2358,49 @@ async function handleAction(action, el) {
       const res = await verifyTrustCard({ ...base.card, schema: 'solus.trustcard/99' }, base.bytes);
       recordTamper('Unsupported record schema (v99)', 'unavailable', res);
       rerender();
+      break;
+    }
+
+    /* -------- Public-beta actions -------- */
+    case 'cache-ai-pack':
+      await cacheAiPack();
+      break;
+    case 'feedback-reset': {
+      Object.assign(state.feedback, { draft: { ...FEEDBACK_DEFAULT }, busy: false, error: '', field: '', reference: '' });
+      rerender();
+      $('#fb-title')?.focus();
+      break;
+    }
+    case 'admin-update': {
+      const id = el.dataset.id;
+      if (id) await adminUpdate(id, el);
+      break;
+    }
+    case 'admin-delete': {
+      const id = el.dataset.id;
+      if (id) await adminDelete(id);
+      break;
+    }
+    case 'admin-logout':
+      await adminLogout();
+      break;
+    case 'admin-refresh':
+      await adminRefresh();
+      break;
+    case 'admin-toggle-audit': {
+      const a = state.admin;
+      a.showAudit = !a.showAudit;
+      if (a.showAudit) await loadAdminAudit();
+      rerender();
+      break;
+    }
+    case 'admin-clear-filters':
+      await adminClearFilters();
+      break;
+    case 'admin-retry': {
+      Object.assign(state.admin, ADMIN_DEFAULT);
+      rerender();
+      checkAdminSession();
       break;
     }
     default: break;
@@ -1837,35 +2453,309 @@ function recordTamper(name, expected, res) {
   addHistory({ system: 'B', title: pass ? 'Tamper test passed' : 'Tamper test FAILED', tone: pass ? 'ok' : 'bad', detail: `${name} → ${res.status.short}` });
 }
 
+/* ------------------------------ feedback + admin handlers ------------------------------ */
+function captureFeedbackDraft() {
+  const d = { ...state.feedback.draft };
+  const read = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) d[key] = el.type === 'checkbox' ? el.checked : el.value;
+  };
+  read('fb-website', 'website'); read('fb-type', 'type'); read('fb-system', 'system');
+  read('fb-title', 'title'); read('fb-outcome', 'outcome'); read('fb-details', 'details');
+  read('fb-contact', 'contact'); read('fb-consent', 'consent');
+  return d;
+}
+
+const FEEDBACK_FIELD_IDS = { type: 'fb-type', system: 'fb-system', title: 'fb-title', outcome: 'fb-outcome', details: 'fb-details', contact: 'fb-contact', consent: 'fb-consent' };
+
+function setFeedbackError(error, field = '') {
+  state.feedback.error = error;
+  state.feedback.field = field;
+  rerender();
+  const focusId = field ? FEEDBACK_FIELD_IDS[field] : '';
+  if (focusId) document.getElementById(focusId)?.focus();
+  if (error) announce(`Report not sent: ${error}`);
+}
+
+async function submitFeedback() {
+  const f = state.feedback;
+  if (f.busy) return;
+  const draft = captureFeedbackDraft();
+  f.draft = draft;
+  const check = validateReportDraft(draft);
+  if (!check.ok) { setFeedbackError(check.error, check.field); return; }
+  f.busy = true; f.error = ''; f.field = '';
+  rerender();
+  announce('Sending your text report.');
+  try {
+    const res = await fetch('api/reports', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: draft.type, title: draft.title, details: draft.details, system: draft.system,
+        outcome: draft.outcome, contact: draft.contact, consent: draft.consent === true,
+        website: draft.website || '', page: (location.hash || '#/feedback').split('?')[0].slice(0, 120),
+      }),
+    });
+    const data = await readApiJson(res);
+    if (res.ok && data?.ok && data.reference) {
+      f.reference = String(data.reference);
+      f.draft = { ...FEEDBACK_DEFAULT };
+      f.busy = false;
+      rerender();
+      $('.success-card')?.focus();
+      announce(`Report stored. Reference ${f.reference}.`);
+      return;
+    }
+    if (res.status === 429) setFeedbackError(data?.error || 'Too many reports from this connection. Try again later.');
+    else if (res.status === 404 || res.status === 405 || res.status === 501) setFeedbackError('The beta feedback API is not available on this host. On a static-only host, feedback is disabled while local analysis still works.');
+    else setFeedbackError(data?.error || `The report was not sent (HTTP ${res.status}).`);
+  } catch {
+    setFeedbackError('The beta server could not be reached, so the report was not sent. All local analysis still works offline.');
+  }
+  f.busy = false;
+  rerender();
+}
+
+function reopenReport(id) {
+  const el = document.querySelector(`details[data-report-id="${id}"]`);
+  if (el) { el.open = true; el.scrollIntoView({ block: 'nearest' }); }
+}
+
+function handleAdminAuthFailure(message) {
+  const a = state.admin;
+  a.authenticated = false; a.user = null; a.csrfToken = null; a.reports = []; a.counts = {}; a.total = 0; a.audit = [];
+  a.error = message; a.checked = true; a.available = true;
+}
+
+async function adminLogin() {
+  const a = state.admin;
+  if (a.submitting) return;
+  const username = ($('#admin-username')?.value || '').trim();
+  const password = $('#admin-password')?.value || '';
+  if (!username || !password) {
+    a.error = 'Enter the admin username and password.';
+    rerender();
+    (username ? $('#admin-password') : $('#admin-username'))?.focus();
+    return;
+  }
+  a.submitting = true; a.error = ''; a.notice = '';
+  rerender();
+  try {
+    const res = await fetch('api/admin/login', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await readApiJson(res);
+    a.submitting = false;
+    if (res.ok && data?.ok) {
+      a.available = true; a.authenticated = true; a.user = data.user; a.csrfToken = data.csrfToken;
+      a.checked = true; a.error = ''; a.notice = '';
+      await loadAdminReports();
+      if (a.showAudit) await loadAdminAudit();
+      rerender();
+      announce('Signed in to the admin dashboard.');
+      return;
+    }
+    a.error = data?.error || `Sign-in failed (HTTP ${res.status}).`;
+    rerender();
+    $('#admin-password')?.focus();
+    return;
+  } catch {
+    a.submitting = false; a.available = false;
+    a.error = 'Admin API is unavailable. Run the local public-beta server (node server.mjs) to use reporting.';
+  }
+  rerender();
+}
+
+async function adminUpdate(id, el) {
+  const a = state.admin;
+  const details = el.closest('details');
+  const status = details?.querySelector('select')?.value;
+  const adminNote = details?.querySelector('textarea')?.value ?? '';
+  if (!a.csrfToken) { a.error = 'Session token missing. Sign in again.'; rerender(); return; }
+  a.error = ''; a.notice = '';
+  try {
+    const res = await fetch(`api/admin/reports/${encodeURIComponent(id)}`, {
+      method: 'PATCH', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': a.csrfToken },
+      body: JSON.stringify({ status, adminNote }),
+    });
+    const data = await readApiJson(res);
+    if (res.status === 401) { handleAdminAuthFailure('Session expired. Sign in again.'); rerender(); return; }
+    if (!res.ok || !data?.ok) {
+      a.error = data?.error || `Could not update the report (HTTP ${res.status}).`;
+      rerender(); reopenReport(id);
+      return;
+    }
+    a.notice = `Saved ${id} as ${reportStatusLabel(data.report?.status || status)}.`;
+    await loadAdminReports();
+    if (a.showAudit) await loadAdminAudit();
+    announce(a.notice);
+  } catch {
+    a.error = 'Could not reach the beta server. The change was not saved.';
+  }
+  rerender();
+  reopenReport(id);
+}
+
+async function adminDelete(id) {
+  const a = state.admin;
+  if (!a.csrfToken) { a.error = 'Session token missing. Sign in again.'; rerender(); return; }
+  if (!confirm(`Delete report ${id} permanently? This cannot be undone.`)) return;
+  a.error = ''; a.notice = '';
+  try {
+    const res = await fetch(`api/admin/reports/${encodeURIComponent(id)}`, {
+      method: 'DELETE', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'X-CSRF-Token': a.csrfToken },
+    });
+    const data = await readApiJson(res);
+    if (res.status === 401) { handleAdminAuthFailure('Session expired. Sign in again.'); rerender(); return; }
+    if (!res.ok || !data?.ok) {
+      a.error = data?.error || `Could not delete the report (HTTP ${res.status}).`;
+    } else {
+      a.notice = `Deleted ${id}. The deletion was written to the audit log.`;
+      await loadAdminReports();
+      if (a.showAudit) await loadAdminAudit();
+      announce(a.notice);
+    }
+  } catch {
+    a.error = 'Could not reach the beta server. The report was not deleted.';
+  }
+  rerender();
+}
+
+async function adminLogout() {
+  const a = state.admin;
+  try {
+    const res = await fetch('api/admin/logout', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'X-CSRF-Token': a.csrfToken || '' },
+    });
+    if (res.status === 401) { handleAdminAuthFailure('Session already expired. Sign in again.'); rerender(); return; }
+    if (!res.ok) { const data = await readApiJson(res); a.error = data?.error || 'Could not sign out.'; rerender(); return; }
+  } catch {
+    a.error = 'Could not reach the beta server; you may still be signed in.';
+    rerender();
+    return;
+  }
+  Object.assign(a, ADMIN_DEFAULT, { checked: true, available: true, error: '', notice: '' });
+  rerender();
+  announce('Signed out.');
+}
+
+async function adminRefresh() {
+  const a = state.admin;
+  a.error = ''; a.notice = '';
+  await loadAdminReports();
+  if (a.showAudit) await loadAdminAudit();
+  rerender();
+}
+
+async function adminApplyFilters() {
+  const a = state.admin;
+  a.filterStatus = $('#admin-filter-status')?.value || '';
+  a.filterType = $('#admin-filter-type')?.value || '';
+  a.q = ($('#admin-filter-q')?.value || '').trim().slice(0, 80);
+  a.error = '';
+  await loadAdminReports();
+  rerender();
+}
+
+async function adminClearFilters() {
+  const a = state.admin;
+  a.filterStatus = ''; a.filterType = ''; a.q = ''; a.error = '';
+  await loadAdminReports();
+  rerender();
+}
+
 /* ------------------------------ delegated events ------------------------------ */
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
   e.preventDefault();
-  handleAction(el.dataset.action, el);
+  handleAction(el.dataset.action, el).catch((err) => {
+    console.error('[solus] action failed:', err?.message || err);
+    toast('That action could not be completed.');
+  });
 });
 
-document.addEventListener('change', (e) => {
+document.addEventListener('change', async (e) => {
   const id = e.target.id;
   if (id === 'media-file') {
-    state.pendingMedia = e.target.files?.[0] || null;
-    state.media = null;
-    state.explanation = null;
-    state.explanationTarget = null;
-    state.mediaStage = '';
-    state.error = '';
+    const file = e.target.files?.[0] || null;
+    state.error = ''; state.mediaStage = '';
+    if (!file) {
+      state.pendingMedia = null; state.media = null; state.explanation = null; state.explanationTarget = null;
+      rerender();
+      return;
+    }
+    const pre = await preflightFile(file, 'media');
+    if (!pre.ok) {
+      state.pendingMedia = null; state.error = pre.error;
+      rerender();
+      announce(`File rejected: ${pre.error}`);
+      return;
+    }
+    state.pendingMedia = file;
+    state.media = null; state.explanation = null; state.explanationTarget = null;
     rerender();
   }
-  else if (id === 'log-file') { state.pendingLogFile = e.target.files?.[0] || null; rerender(); }
-  else if (id === 'create-file') { state.createFile = e.target.files?.[0] || null; rerender(); }
-  else if (id === 'verify-card-file') { state.verifyCardFile = e.target.files?.[0] || null; rerender(); }
-  else if (id === 'verify-media-file') { state.verifyMediaFile = e.target.files?.[0] || null; rerender(); }
+  else if (id === 'log-file') {
+    const file = e.target.files?.[0] || null;
+    state.logError = '';
+    if (file) {
+      const pre = await preflightFile(file, 'log');
+      if (!pre.ok) { state.pendingLogFile = null; state.logError = pre.error; rerender(); announce(`Log file rejected: ${pre.error}`); return; }
+    }
+    state.pendingLogFile = file;
+    rerender();
+  }
+  else if (id === 'create-file') {
+    const file = e.target.files?.[0] || null;
+    state.verifyError = '';
+    if (file) {
+      const pre = await preflightFile(file, 'sign');
+      if (!pre.ok) { state.createFile = null; state.verifyError = pre.error; rerender(); return; }
+    }
+    state.createFile = file;
+    rerender();
+  }
+  else if (id === 'verify-card-file') {
+    const file = e.target.files?.[0] || null;
+    state.verifyError = '';
+    if (file) {
+      const pre = await preflightFile(file, 'trustcard');
+      if (!pre.ok) { state.verifyCardFile = null; state.verifyError = pre.error; rerender(); announce(state.verifyError); return; }
+    }
+    state.verifyCardFile = file;
+    rerender();
+  }
+  else if (id === 'verify-media-file') {
+    const file = e.target.files?.[0] || null;
+    state.verifyError = '';
+    if (file) {
+      const pre = await preflightFile(file, 'verify-media');
+      if (!pre.ok) { state.verifyMediaFile = null; state.verifyError = pre.error; rerender(); return; }
+    }
+    state.verifyMediaFile = file;
+    rerender();
+  }
+  else if (id === 'fb-type' || id === 'fb-system' || id === 'fb-consent') {
+    const key = { 'fb-type': 'type', 'fb-system': 'system', 'fb-consent': 'consent' }[id];
+    state.feedback.draft[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  }
 });
 
 document.addEventListener('input', (e) => {
   const id = e.target.id;
-  if (id === 'pasted-logs') { state.pastedLogs = e.target.value; syncLogButton(); }
+  if (id === 'pasted-logs') { state.pastedLogs = e.target.value; state.logError = ''; syncLogButton(); }
   else if (id === 'ask-input') { state.askDraft = e.target.value; }
+  else if (id === 'fb-title' || id === 'fb-outcome' || id === 'fb-details' || id === 'fb-contact' || id === 'fb-website') {
+    const key = { 'fb-title': 'title', 'fb-outcome': 'outcome', 'fb-details': 'details', 'fb-contact': 'contact', 'fb-website': 'website' }[id];
+    state.feedback.draft[key] = e.target.value;
+  }
 });
 
 function syncLogButton() {
@@ -1873,13 +2763,22 @@ function syncLogButton() {
   if (btn) btn.disabled = !(state.pendingLogFile || state.pastedLogs.trim());
 }
 
-document.addEventListener('submit', (e) => {
-  const form = e.target.closest('[data-form="ask"]');
+document.addEventListener('submit', async (e) => {
+  const form = e.target.closest('[data-form]');
   if (!form) return;
   e.preventDefault();
-  state.askDraft = $('#ask-input')?.value ?? state.askDraft;
-  state.askAnswer = answerQuestion(state.askDraft, { explanation: state.explanation });
-  rerender();
+  const kind = form.dataset.form;
+  if (kind === 'ask') {
+    state.askDraft = $('#ask-input')?.value ?? state.askDraft;
+    state.askAnswer = answerQuestion(state.askDraft, { explanation: state.explanation });
+    rerender();
+  } else if (kind === 'feedback') {
+    await submitFeedback();
+  } else if (kind === 'admin-login') {
+    await adminLogin();
+  } else if (kind === 'admin-filter') {
+    await adminApplyFilters();
+  }
 });
 
 window.addEventListener('hashchange', () => render());

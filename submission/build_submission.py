@@ -512,7 +512,7 @@ def main() -> int:
         ("System A abstention/selective risk (registry A.abstention)", "0.0% overall (0.0% fake, 0.0% real); coverage 100.0%; error among 80 decided: 0.0%"),
         ("System A AI probability ranges (registry A.probabilities)", "Fake mean 0.9989, min 0.9588, max 1.0000. Real mean 0.0038, median 0.000006, max 0.1388"),
         ("System A calibration (registry A.calibration)", "ECE 0.0025; Brier 0.0003"),
-        ("System A latency (registry A.latency)", "end-to-end median 807.4 ms, P95 1925.3 ms; AI inference median 724.4 ms, P95 1734.6 ms; model load 476 ms + warm-up 1331 ms"),
+        ("System A latency (registry A.latency)", "end-to-end median 2563.2 ms, P95 2766.0 ms; AI inference median 2270.4 ms, P95 2460.1 ms; model load 1378 ms + warm-up 3886 ms"),
         ("System A AI detected threshold", "at least 0.65"),
         ("System A AI clear threshold", "at most 0.35"),
         ("System A AI abstention minimum", "under 64 pixels a side"),
@@ -569,7 +569,7 @@ def main() -> int:
     expect(reg.get("A.heldout") == "AUROC 1.00 (95% CI 1.00–1.00); AUPRC 1.00 (95% CI 1.00–1.00)", "registry A.heldout equals the PDF string")
     expect(reg.get("A.abstention") == "abstained 0.0% overall (0.0% fake, 0.0% real); coverage 100.0%; error among decided 0.0%", "registry A.abstention carries 0.0%, 100.0%, 0.0%")
     expect(reg.get("A.calibration") == "ECE (10 bins) 0.0025; Brier 0.0003", "registry A.calibration carries ECE 0.0025 and Brier 0.0003")
-    expect(reg.get("A.latency") == "end-to-end median 807.4 ms; P95 1925.3 ms · AI inference median 724.4 ms; P95 1734.6 ms · model load 476 ms + warm-up 1331 ms", "registry A.latency carries 807.4 / 1925.3, 724.4 / 1734.6, 476 + 1331 ms")
+    expect(reg.get("A.latency") == "end-to-end median 2563.2 ms; P95 2766.0 ms · AI inference median 2270.4 ms; P95 2460.1 ms · model load 1378 ms + warm-up 3886 ms", "registry A.latency carries 2563.2 / 2766.0, 2270.4 / 2460.1, 1378 + 3886 ms")
     expect(reg.get("A.baseline") == "AUROC 0.73; AUPRC 0.69; TP 0/40 detected; FP 0; recall 0.00; precision undefined (0/0); abstained 53.8%", "registry A.baseline carries the archived negative result")
     expect(mm["n"] == 80 and mm["classes"] == {"fake_positive": 40, "real_negative": 40}, "evidence n=80, 40 fake / 40 real")
     expect(abs(mm["auroc"] - 1.0) < 1e-9 and abs(mm["auprc"] - 1.0) < 1e-9 and mm["aurocCI95"] == [1, 1] and mm["auprcCI95"] == [1, 1], "evidence AUROC 1.0 / AUPRC 1.0 with CI [1, 1]")
@@ -580,7 +580,7 @@ def main() -> int:
     expect(round(ps["fake"]["mean"], 4) == 0.9989 and round(ps["fake"]["min"], 4) == 0.9588 and round(ps["fake"]["max"], 4) == 1.0 and round(ps["real"]["mean"], 4) == 0.0038 and abs(ps["real"]["median"] - 6e-06) < 1e-9 and round(ps["real"]["max"], 4) == 0.1388, "evidence probability ranges 0.9989 / 0.9588 / 1.0 fake and 0.0038 / 0.000006 / 0.1388 real")
     expect(abs(mm["calibrationDiagnosticOnly"]["ece10"] - 0.0025) < 1e-9 and abs(mm["calibrationDiagnosticOnly"]["brier"] - 0.0003) < 1e-9, "evidence ECE 0.0025; Brier 0.0003")
     lat = mm["latencyMs"]
-    expect(round(lat["endToEnd"]["median"], 1) == 807.4 and lat["endToEnd"]["p95"] == 1925.3 and round(lat["inference"]["median"], 1) == 724.4 and lat["inference"]["p95"] == 1734.6 and lat["modelLoadMs"] == 476 and lat["warmupInferenceMs"] == 1331, "evidence latency 807.4/1925.3 end-to-end, 724.4/1734.6 inference, load 476 + warm-up 1331")
+    expect(round(lat["endToEnd"]["median"], 1) == 2563.2 and lat["endToEnd"]["p95"] == 2766 and round(lat["inference"]["median"], 1) == 2270.4 and lat["inference"]["p95"] == 2460.1 and lat["modelLoadMs"] == 1378 and lat["warmupInferenceMs"] == 3886, "evidence latency 2563.2/2766.0 end-to-end, 2270.4/2460.1 inference, load 1378 + warm-up 3886")
     expect(media["thresholdPolicy"]["aiDetected"].startswith("fake-class probability >= 0.65") and media["thresholdPolicy"]["aiClear"].startswith("fake-class probability <= 0.35") and "below 64 px" in media["thresholdPolicy"]["cannot"], "evidence AI thresholds 0.65 / 0.35 and 64 px minimum")
     expect(media["pipeline"].find("Python model-selection pass over the same 80 manifest images") >= 0, "evidence pipeline discloses the Python selection pass over the same 80 images")
     expect(media["measuredAt"].startswith("2026-12-22") and media["dataset"]["revision"] == "4939e63b0c3ba595eaa11c35ac33a50ac01646e0", "evidence measuredAt 2026-12-22 and dataset revision 4939e63b...")

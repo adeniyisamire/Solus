@@ -1,7 +1,7 @@
 {
   "schema": "solus.pwa_offline_test/1",
-  "ranAt": "2026-12-22T19:16:21.345Z",
-  "what": "Installable offline web app (PWA): static manifest/service-worker checks, then a headless-Chrome load with a fresh profile, a wait for the service worker to cache the app shell, the local HTTP server shut down AND the page network stack set offline, followed by a reload and offline interactions.",
+  "ranAt": "2026-12-23T01:02:51.011Z",
+  "what": "Installable offline web app (PWA): static manifest/service-worker checks (small core PRECACHE, lazy AI pack), then a headless-Chrome load with a fresh profile, a wait for the service worker to cache the core shell, proof the AI pack is not fetched at install, explicit warm-up of the AI pack via the dashboard button, then the local HTTP server shut down AND the page network stack set offline, followed by a reload and offline interactions including real on-device AI inference.",
   "caveat": "Desktop headless Chrome on Windows. Not a physical iPhone, iPad, or Android device; Safari Home Screen install, Android install prompt and phone rendering are not tested here.",
   "browser": "Chrome/159.0.8154.108",
   "runtime": {
@@ -9,11 +9,11 @@
     "os": "win32 10.0.26300",
     "arch": "x64"
   },
-  "precacheEntries": 30,
+  "precacheEntries": 27,
   "offlineHomeReloaded": true,
   "summary": {
-    "passed": 27,
-    "total": 27,
+    "passed": 35,
+    "total": 35,
     "allPassed": true
   },
   "checks": [
@@ -45,7 +45,7 @@
     {
       "name": "service worker PRECACHE list found",
       "pass": true,
-      "detail": "30 entries"
+      "detail": "27 entries"
     },
     {
       "name": "every precached URL exists on disk",
@@ -53,9 +53,24 @@
       "detail": "all present"
     },
     {
-      "name": "key offline assets (incl. on-device AI model, ORT WASM runtime, demo samples) are precached",
+      "name": "core offline assets (shell, fonts, registry, synthetic logs, validation, demo samples) are precached",
       "pass": true,
-      "detail": "shell, fonts, registry, logs, model, runtime, samples"
+      "detail": "27 core entries"
+    },
+    {
+      "name": "heavy AI pack (model + ORT runtime, ~38 MB) is excluded from install-time PRECACHE",
+      "pass": true,
+      "detail": "not in install precache"
+    },
+    {
+      "name": "OPTIONAL_PACK lists the on-device AI model and ORT runtime, all present on disk",
+      "pass": true,
+      "detail": "4 pack files"
+    },
+    {
+      "name": "service worker bumps its cache name, skips /api/, and handles the explicit warm message",
+      "pass": true,
+      "detail": "solus-offline-v5; /api/ skipped; SOLUS_CACHE_AI_PACK handled"
     },
     {
       "name": "Content-Security-Policy allows WebAssembly for the local ONNX runtime and no remote scripts",
@@ -85,12 +100,37 @@
     {
       "name": "service worker is active with a controller",
       "pass": true,
-      "detail": "scope http://127.0.0.1:54957/"
+      "detail": "scope http://127.0.0.1:56061/"
     },
     {
-      "name": "app shell, AI model, and ORT runtime are cached for offline use",
+      "name": "core app shell is cached at install",
       "pass": true,
-      "detail": "solus-offline-v3 holds 30 cached responses"
+      "detail": "solus-offline-v5 holds 27 cached responses (27/27 core assets present)"
+    },
+    {
+      "name": "AI model and ORT runtime are NOT downloaded until needed (lazy AI pack)",
+      "pass": true,
+      "detail": "0/4 AI pack files cached after boot; 27 core responses"
+    },
+    {
+      "name": "dashboard: Systems A, B, C render as separate null cards before any analysis",
+      "pass": true,
+      "detail": "A:null, B:null, C:null"
+    },
+    {
+      "name": "dashboard: System D explanation card starts null (missing result is never a pass)",
+      "pass": true,
+      "detail": "D:null"
+    },
+    {
+      "name": "dashboard: offline pack card asks before caching the AI pack",
+      "pass": true,
+      "detail": "Save AI pack for offline use"
+    },
+    {
+      "name": "dashboard \"Save AI pack for offline use\" warms the AI model and ORT runtime into the service-worker cache",
+      "pass": true,
+      "detail": "4/4 pack files cached in solus-offline-v5; 31 responses total; button \"AI pack saved offline\""
     },
     {
       "name": "local test server was shut down before the offline reload",
@@ -125,12 +165,12 @@
     {
       "name": "offline on-device AI model runs on bundled real portrait → clear",
       "pass": true,
-      "detail": "{\"verdict\":\"No manipulation detected by the available checks.\",\"cls\":\"clear\",\"probText\":\"0.000042 (0.004%)\",\"prob\":0.000042,\"timing\":\"713.2 ms inference · 5.2 ms preprocess · model load 382 ms\",\"checklist\":\"cannot\",\"checklistScore\":\"0.478\",\"noAverage\":true,\"done\":true}"
+      "detail": "{\"verdict\":\"No manipulation detected by the available checks.\",\"cls\":\"clear\",\"probText\":\"0.000042 (0.0042%)\",\"prob\":0.000042,\"timing\":\"808.2 ms inference · 6.2 ms preprocess · model load 429 ms\",\"checklist\":\"cannot\",\"checklistScore\":\"0.478\",\"noAverage\":true,\"done\":true}"
     },
     {
       "name": "offline on-device AI model runs on bundled synthetic face → detected",
       "pass": true,
-      "detail": "{\"verdict\":\"Evidence of manipulation detected.\",\"cls\":\"detected\",\"probText\":\"0.999998 (100.000%)\",\"prob\":0.999998,\"timing\":\"736.9 ms inference · 4.2 ms preprocess · model load 382 ms\",\"checklist\":\"clear\",\"checklistScore\":\"0.106\",\"noAverage\":true,\"done\":true}"
+      "detail": "{\"verdict\":\"Evidence of manipulation detected.\",\"cls\":\"detected\",\"probText\":\"0.999998 (99.9998%)\",\"prob\":0.999998,\"timing\":\"723.6 ms inference · 4.1 ms preprocess · model load 429 ms\",\"checklist\":\"clear\",\"checklistScore\":\"0.106\",\"noAverage\":true,\"done\":true}"
     },
     {
       "name": "offline AI outputs stay uncalibrated probabilities, separate from checklist, never merged",
@@ -145,7 +185,7 @@
     {
       "name": "offline Benchmarks page renders cached System A AI evidence, archived baseline, and limits",
       "pass": true,
-      "detail": "rendered 9608 chars: {\"hasA\":true,\"hasVal\":true,\"hasConf\":true,\"hasBaseline\":true,\"hasHonest\":true,\"len\":9608}"
+      "detail": "rendered 10018 chars: {\"hasA\":true,\"hasVal\":true,\"hasConf\":true,\"hasBaseline\":true,\"hasHonest\":true,\"len\":10018}"
     },
     {
       "name": "no uncaught page exceptions during the test",

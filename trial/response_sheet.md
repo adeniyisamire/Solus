@@ -1,5 +1,7 @@
 # Paper response sheet and run log
 
+> **ARCHIVED PRE-AI KIT — NOT RUN (2026-12-22).** The planned 2026-12-21 trial was not run; no participant data exist. This sheet is retained only as part of the unrun historical kit.
+
 **Print one copy for Monday.** Keep it with the facilitator, not with the participant. Write only session codes and issue notes — never participants' names, emails, or other identifiers.
 
 ## Session header
