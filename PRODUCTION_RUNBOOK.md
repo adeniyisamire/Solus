@@ -11,7 +11,7 @@
 | Version | `1.1.0-beta.1` | Same app build |
 | Location | GitHub Pages, allowlisted `dist/` — <https://adeniyisamire.github.io/Solus/> | Not deployed (needs Node 22.5+ host, persistent disk, HTTPS proxy) |
 | Feedback/Admin | Unavailable (static GitHub Pages; clear notice shown) | Text-only feedback + single-admin triage inbox |
-| Private-file exposure | **Removed** — old root-upload workflow replaced by `dist/`-only workflow (commit `4850401`, run `51226597352`); old private URLs verified 404. Public repository history/old clones remain public. | Allowlist server + `dist/`-only proxy required |
+| Private-file exposure | **Removed** — old root-upload workflow replaced by `dist/`-only workflow (commit `4850401`, run `51226597352`; launch commit `639630e`, run `51232130725`, success 2026-12-23T02:52:23Z); old private URLs verified 404. Public repository history/old clones remain public. | Allowlist server + `dist/`-only proxy required |
 | SP / cache | `solus-offline-v7`; 31 core + 4 optional AI-pack files | Same |
 | Status | **Live and externally rechecked** (2026-12-23 UTC; R21–R22) | Not deployed; requires separate owner approval and infrastructure |
 
@@ -38,7 +38,7 @@ Do not mix modes by publishing the repository root. The root contains private wo
    ```powershell
    python tools/stage_public.py
    ```
-   Expected: 49 files, 39.97 MB (41,914,115 bytes), only root public files (`index.html`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `_headers`), `data/registry.json`, `data/logs_sample.jsonl`, five public evidence JSONs, and `assets/**` (including `assets/launch/**`). Confirm none of `submission/`, `trial/`, `tests/`, `tools/`, `docs/`, `benchmark_media/`, `video/`, `server.mjs`, `package.json`, `var/`, databases, or dotfiles are present.
+   Expected: 49 files, 39.91 MB (41,844,431 bytes), only root public files (`index.html`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `_headers`), `data/registry.json`, `data/logs_sample.jsonl`, five public evidence JSONs, and `assets/**` (including `assets/launch/**`). Confirm none of `submission/`, `trial/`, `tests/`, `tools/`, `docs/`, `benchmark_media/`, `video/`, `server.mjs`, `package.json`, `var/`, databases, or dotfiles are present.
 4. Build/verify the intended release archive (`Solus_Full_Project.zip` for the private working record, `Solus_Website.zip` for the site repository subset) and record SHA-256 values before upload. Never upload benchmark images (`../solus-benchmark-cache/`).
 5. **Legacy Pages exposure is remediated** by the `dist/`-only workflow (see `SECURITY_REVIEW.md`). Never restore the old root-upload workflow. For social launch steps, use `SOCIAL_LAUNCH_PLAYBOOK.md` (dry-run default; owner confirmation required).
 
@@ -68,7 +68,7 @@ The repo already contains `netlify.toml`, `vercel.json`, `_headers`, and `tools/
 
 - The corrected `.github/workflows/pages.yml` runs self-tests, stages `dist/`, and uploads **only** `dist/`. It is an artifact-based Pages workflow (configure Pages source as GitHub Actions where applicable) and supports `workflow_dispatch`.
 - GitHub Pages cannot set the full custom header suite; CSP is also enforced by the `<meta http-equiv>` tag. HSTS/COOP/CORP headers are not guaranteed there. If the full header checklist is required, use A1 or Mode B instead.
-- Pushing the corrected workflow to `main` replaced the legacy root-upload deployment (commit `4850401`; run `51226597352` succeeded 2026-12-23T02:18:21Z). The repository itself remains public unless changed to private; see `SECURITY_REVIEW.md`.
+- Pushing the corrected workflow to `main` replaced the legacy root-upload deployment (commit `4850401`; run `51226597352` succeeded 2026-12-23T02:18:21Z). The launch/social commit `639630e` was deployed by run `51232130725` (success 2026-12-23T02:52:23Z). The repository itself remains public unless changed to private; see `SECURITY_REVIEW.md`.
 - Verified after deployment: old private URLs return 404, `/` serves the beta shell with sole-creator credit, and `/sw.js` reports `solus-offline-v7`. Any future push to `main` re-deploys `dist/`; recheck old private paths after changes.
 
 ### Static-only behavior
@@ -232,9 +232,9 @@ The earlier request mentioned December 25, 2026 at 03:14 for deployment. **No ti
 |---|---|
 | Live URL | <https://adeniyisamire.github.io/Solus/> |
 | Mode / host | Mode A static / GitHub Pages project site (`main` → `.github/workflows/pages.yml`, `dist/` only) |
-| Commit / artifact SHA-256 | Workflow remediation `4850401` (run `51226597352`, success 2026-12-23T02:18:21Z) + launch/sole-creator commit on `main` (R21–R22); archive/artifact hashes are in `C:\Users\Adeni\Downloads\Solus_SHA256SUMS.txt` (outside archives) |
+| Commit / artifact SHA-256 | Workflow remediation `4850401` (run `51226597352`, success 2026-12-23T02:18:21Z) + launch/sole-creator commit `639630e` (run `51232130725`, success 2026-12-23T02:52:23Z; R21–R22); archive/artifact hashes are in `C:\Users\Adeni\Downloads\Solus_SHA256SUMS.txt` (outside archives) |
 | Deploy date/time + timezone + operator | 2026-12-23 UTC; owner-authorized deployment verified by the agent |
-| Local tests passed | 177/177, 107/107, 35/35 (PWA v6), 89/89, 10/10 social publisher, trial software 470/0, reference 66/66 |
-| Live checks passed | public routes/assets 200, old private paths 404, OG/Twitter/canonical + sole-creator copy, `sw.js` v6, launch kit/assets 200 (R21–R22) |
+| Local tests passed | 177/177, 107/107, 35/35 (PWA v7), 89/89, 10/10 social publisher, trial software 470/0, reference 66/66 |
+| Live checks passed | public routes/assets 200, old private paths 404, OG/Twitter/canonical + sole-creator copy, `sw.js` v7, launch kit/assets 200 (R21–R22) |
 | Rollback artifact saved | External archive hashes in `C:\Users\Adeni\Downloads\Solus_SHA256SUMS.txt`; repo history retains prior commits |
 | Known exceptions/limits | Mode B not deployed; GitHub Pages lacks `/api/` and HSTS/COOP/CORP headers (meta CSP applies); no custom domain; social posting not connected; repository history remains public |

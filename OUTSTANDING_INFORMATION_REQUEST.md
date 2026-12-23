@@ -1,6 +1,6 @@
 # Outstanding information request — Solus final readiness
 
-**As of:** 2026-12-23 UTC (deployment + launch pass; UTC receipts 2026-12-23 02:27–02:45).
+**As of:** 2026-12-23 UTC (deployment + launch pass; UTC receipts 2026-12-23 02:48–02:54).
 **Purpose:** one-page list of what only the team/owner can provide or authorize. Items marked **P0** block final review or submission. Do not send passwords, API keys, private keys, or full identity documents in chat.
 
 ## P0 — needed now for submission review
@@ -39,7 +39,7 @@ Existing master: 42,205,476 bytes, 3:54.63, SHA-256 `2863f37282ea804916a70b805e1
 ## P1 — deployment, security, and email decisions
 
 ### 5. Deployment and remaining hosting decisions
-- [x] **Done (owner-authorized):** the legacy root-upload Pages exposure was replaced by the allowlisted `dist/`-only workflow (commit `4850401`, run `51226597352` succeeded 2026-12-23T02:18:21Z). The current beta is **live** at <https://adeniyisamire.github.io/Solus/>, and old private URLs were externally verified 404. The launch/sole-creator update and `#/share` hub were verified live (R21–R22).
+- [x] **Done (owner-authorized):** the legacy root-upload Pages exposure was replaced by the allowlisted `dist/`-only workflow (commit `4850401`, run `51226597352` succeeded 2026-12-23T02:18:21Z). The current beta is **live** at <https://adeniyisamire.github.io/Solus/>, and old private URLs were externally verified 404. The launch/sole-creator commit `639630e` (Pages run `51232130725`, success 2026-12-23T02:52:23Z) and `#/share` hub were verified live (R21–R22).
 - [ ] Remaining: decide whether to deploy Mode B (`server.mjs` feedback/admin) and/or a custom domain; choose host/domain/operator if so. GitHub Pages is static-only (no `/api/`, limited headers). The repository history is still public; decide repo visibility and enable MFA/branch protection/ruleset/Actions limits (do not send secrets).
 - [ ] The static beta is already live; if a different host/domain or a timed redeploy is still wanted (earlier request mentioned “December 25, 2026 at 03:14”), confirm timezone and details. No scheduled job exists.
 - [ ] GitHub owner actions (do **not** send secrets): enable MFA, review sessions/keys/tokens, enable branch protection/ruleset on `main`, restrict Actions, and decide repo visibility. Report what was done; do not paste recovery codes or tokens.
@@ -52,7 +52,7 @@ Existing master: 42,205,476 bytes, 3:54.63, SHA-256 `2863f37282ea804916a70b805e1
 - [ ] If any public launch announcement is wanted, define **opt-in** recipients and an approved channel/message; no USA-wide mass email, purchased list, or unsolicited campaign exists or will be sent without compliant infrastructure and consent.
 
 ### 7. Social-media connection and launch
-- [x] **Built and verified:** `#/share` launch hub (six channels, UTM links, QR/cards/carousel, copy/native share, no auto-post), `assets/launch/launch-kit.json` (sole creator **Samuel Adeniyi**), `tools/social_publish.mjs` (dry-run default; X/LinkedIn/Instagram APIs; manual-only slots refused), `.github/workflows/social-publish.yml` (default `publish=false`, `social` environment, optional schedule off unless repo variables enable it). 10/10 social tests pass with mocked fetch; **nothing has been posted or scheduled**, and no account/token/app exists.
+- [x] **Built and verified:** `#/share` launch hub (six channels, UTM links, QR/cards/carousel, copy/native share, no auto-post), `assets/launch/launch-kit.json` (v1.1.0, benefit-led copy, sole creator **Samuel Adeniyi**, internal caveat), `tools/social_publish.mjs` (dry-run default; X/LinkedIn/Instagram APIs; manual-only slots refused), `.github/workflows/social-publish.yml` (default `publish=false`, `social` environment, optional schedule off unless repo variables enable it). 10/10 social tests pass with mocked fetch; **nothing has been posted or scheduled**, and no account/token/app exists.
 - [ ] **Posting order:** complete and confirm the competition submission first; only then post.
 - [ ] Read `SOCIAL_LAUNCH_PLAYBOOK.md` (live beta and legacy remediation prerequisites are now satisfied). Choose the official **Samuel Adeniyi** accounts (plus an adult/school-staff reviewer for the school/club note), and either post manually from `#/share` (recommended) or create owner-controlled developer apps/tokens for API posting. Do not send passwords, session cookies, recovery codes, or private keys in chat.
 - [ ] For API posting: store `X_*`, `LINKEDIN_ACCESS_TOKEN`/`LINKEDIN_AUTHOR_URN`, `INSTAGRAM_USER_ID`/`META_ACCESS_TOKEN` only in GitHub secrets/env vars, configure the `social` environment, dry-run first, and explicitly confirm each `PUBLISH <slot>`.
@@ -66,5 +66,5 @@ Existing master: 42,205,476 bytes, 3:54.63, SHA-256 `2863f37282ea804916a70b805e1
 
 ## What is already done and does not need user input
 
-- Local beta code/UI/accessibility/error handling/offline/AI/PWA/server/security tests (177/177, 107/107, 35/35, 89/89), social publisher tests 10/10, trial software tests (470 ok, 66/66); staged `dist/` (49 files, 39.97 MB); live static beta on GitHub Pages with old private paths verified 404; sole-creator public site + `#/share` launch hub + launch assets; dry-run publisher and owner-gated workflow; updated documentation; team-confirmed current packet/video reviews (outdated-content warnings remain); security review; production runbook; email plan; social launch playbook; evidence receipts; ZIP archives with SHA-256.
+- Local beta code/UI/accessibility/error handling/offline/AI/PWA/server/security tests (177/177, 107/107, 35/35, 89/89), social publisher tests 10/10, trial software tests (470 ok, 66/66); staged `dist/` (49 files, 39.91 MB); live static beta on GitHub Pages with old private paths verified 404; sole-creator public site + `#/share` launch hub + launch assets; dry-run publisher and owner-gated workflow; updated documentation; team-confirmed current packet/video reviews (outdated-content warnings remain); security review; production runbook; email plan; social launch playbook; evidence receipts; fresh ZIP archives with external SHA-256 hashes (`Solus_SHA256SUMS.txt`).
 - Nothing below requires fabrication or guesswork: where the record lacks proof (registration acceptance, eligibility, physical-device install, real trial, Mode B production deployment, actual social posting), the documents say so plainly.

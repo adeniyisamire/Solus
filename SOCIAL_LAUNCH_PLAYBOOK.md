@@ -114,7 +114,7 @@ node tools/social_publish.mjs --slot day0-x
 
 | Item | State |
 |---|---|
-| Live beta URL and `#/share` hub on allowlisted `dist/` | **Deployed and live-verified** (see `evidence/receipts.md` R21/R22; details in `DEPLOY.md`) |
+| Live beta URL and `#/share` hub on allowlisted `dist/` | **Deployed and live-verified** (launch commit `639630e`, Pages run `51232130725`; see `evidence/receipts.md` R21/R22; details in `DEPLOY.md`) |
 | Launch kit + 11 generated images, QR, carousel | **Built and locally verified** (benefit-led copy and assets); 10/10 `tests/test_social.mjs`; 12 launch self-tests |
 | Publisher dry-run, mocked X/LinkedIn/Instagram publish, schedule gating | **Tested with mocked fetch**; no live API call has been made |
 | Social accounts, app review, tokens, live posting | **Not done — owner action**; no accounts or tokens exist in this workspace |

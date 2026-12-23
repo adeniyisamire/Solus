@@ -65,7 +65,7 @@ Static hosting (analysis app only; feedback/admin disabled) publishes the staged
 
 To host the **feedback inbox as well**, deploy `server.mjs` on a Node 22.5+ host with a persistent disk behind HTTPS. See `DEPLOY.md` and `PRODUCTION_RUNBOOK.md` for both paths, DNS/TLS, headers, backups, verification, and rollback.
 
-**Current deployment status (2026-12-23 UTC): the public beta (`dist/`, static Mode A) is LIVE at <https://adeniyisamire.github.io/Solus/>.** Commit `4850401` replaced the old root-upload workflow with the allowlisted `dist/`-only workflow (Actions run `51226597352` succeeded 2026-12-23T02:18:21Z; launch/sole-creator update deployed and verified after it). Old private paths such as `/submission/...pdf`, `/tests/`, `/trial/`, and `/evidence/receipts.md` return 404. Mode B (`server.mjs` feedback/admin), a custom domain, a Solus email mailbox, social posting, and any user campaign do not exist. `DEPLOY.md` and `SECURITY_REVIEW.md` record this openly.
+**Current deployment status (2026-12-23 UTC): the public beta (`dist/`, static Mode A) is LIVE at <https://adeniyisamire.github.io/Solus/>.** Commit `4850401` replaced the old root-upload workflow with the allowlisted `dist/`-only workflow (Actions run `51226597352` succeeded 2026-12-23T02:18:21Z; launch commit `639630e` was deployed by run `51232130725`, success 2026-12-23T02:52:23Z, and verified live). Old private paths such as `/submission/...pdf`, `/tests/`, `/trial/`, and `/evidence/receipts.md` return 404. Mode B (`server.mjs` feedback/admin), a custom domain, a Solus email mailbox, social posting, and any user campaign do not exist. `DEPLOY.md` and `SECURITY_REVIEW.md` record this openly.
 
 ## Archived unrun pre-AI trial kit (planned Dec 21, 2026; NOT RUN)
 
