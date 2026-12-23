@@ -1,0 +1,20 @@
+const {chromium}=require('/opt/node-tools/node_modules/playwright');const P='/home/user/campaign/p/';
+const css=p=>p.addStyleTag({content:'.site-header,header,[class*=toast]{display:none!important} *{animation:none!important;transition:none!important}'});
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const mk=async sw=>{const c=await b.newContext({viewport:{width:430,height:900},deviceScaleFactor:2.5,isMobile:true,hasTouch:true,serviceWorkers:sw,acceptDownloads:true});return [c,await c.newPage()]};
+const one=async()=>{const [c,p]=await mk('block');const click=a=>p.locator(`[data-action="${a}"]`).first().click();const el=async(n,l)=>{await p.waitForTimeout(300);await l.first().screenshot({path:P+n+'.png'})};
+ await p.goto('http://localhost:8099/#/verify');await p.waitForTimeout(1500);await css(p);
+ await p.setInputFiles('#create-file','/tmp/o/sample-invoice.txt');await p.waitForTimeout(300);await click('create-card');await p.waitForTimeout(800);
+ const [d]=await Promise.all([p.waitForEvent('download'),click('download-card')]);await d.saveAs('/tmp/card.json');
+ for(const [n,dir] of [['q_ok','o'],['q_bad','n']]){await p.setInputFiles('#verify-card-file','/tmp/card.json');await p.setInputFiles('#verify-media-file',`/tmp/${dir}/sample-invoice.txt`);await p.waitForTimeout(200);await click('verify-card');await p.waitForTimeout(800);await el(n,p.locator('#verify-result'));console.log(n,(await p.locator('#verify-result').innerText()).split('\n')[1])}
+ await p.goto('about:blank');await p.goto('http://localhost:8099/#/console');await p.waitForTimeout(1200);await css(p);await click('load-sample-logs');await p.waitForTimeout(1500);
+ await p.locator('[data-action="explain-alert"]').first().click();await p.waitForTimeout(400);
+ await p.locator('.chip[data-q^="Why was"]').click();await p.waitForTimeout(400);await el('d_why',p.locator('.panel').filter({hasText:'Ask about the recorded evidence'}));
+ console.log('WHY',(await p.locator('.panel').filter({hasText:'Ask about the recorded evidence'}).first().innerText()).slice(-420));await c.close()};
+const off=async()=>{const [c,p]=await mk('allow');await p.goto('http://localhost:8099/#/dashboard');await p.waitForTimeout(3500);
+ console.log('btns',await p.evaluate(()=>[...document.querySelectorAll('button')].map(b=>b.dataset.action+':'+b.innerText.trim()).filter(x=>/pack|offline/i.test(x)).join(' / ')));
+ await p.locator('button',{hasText:/AI pack/i}).first().click();await p.waitForFunction(()=>/saved|ready/i.test([...document.querySelectorAll('button')].map(b=>b.innerText).filter(t=>/pack/i.test(t)).join()),null,{timeout:60000}).catch(()=>console.log('label wait timeout'));
+ await c.setOffline(true);await p.reload();await p.waitForTimeout(1500);console.log('online?',await p.evaluate(()=>navigator.onLine),'fetch',await p.evaluate(()=>fetch('/nope-'+Date.now()).then(r=>r.status).catch(e=>'FAILED')));
+ await p.goto('http://localhost:8099/#/console');await p.waitForTimeout(1000);await css(p);await p.locator('[data-action="load-demo-synthetic"]').click();await p.waitForTimeout(700);await p.locator('[data-action="analyze-media"]').click();await p.waitForSelector('#media-result .verdict',{timeout:60000});await p.waitForTimeout(500);
+ console.log('OFFLINE',(await p.locator('#media-result .verdict').first().innerText()).slice(0,120));await p.locator('#media-result .verdict').first().screenshot({path:P+'o_verdict.png'});await c.close()};
+await Promise.all([one(),off()]);await b.close()})();
